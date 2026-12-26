@@ -94,6 +94,10 @@ input[type=checkbox] { width: 16px; height: 16px; margin: 4px 0; accent-color: #
 .builds { display: grid; gap: 2px; padding: 0 8px 10px; border-bottom: 1px solid var(--edge); }
 .builds button { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; text-align: left; background: none; padding: 7px 10px 8px; } .builds button:hover { background: rgb(255 255 255 / .06); } .builds button[aria-selected=true] { background: rgb(255 255 255 / .12); }
 .builds strong { font-weight: 600; grid-column: 1; } .builds .mark { grid-column: 1; color: var(--dim); } .builds em { grid-column: 2; grid-row: 1 / 3; align-self: center; font-style: normal; font-size: 11.5px; color: #dcd9d3; text-align: right; max-width: 108px; }
+.swaps { display: grid; gap: 9px; padding: 2px 14px 13px 18px; border-bottom: 1px solid var(--edge); overflow-y: auto; flex: 0 0 auto; max-height: 55%; scrollbar-width: thin; } .swaps p { margin: 0; }
+.kind h3 { margin: 0 0 4px; font-size: 12px; font-weight: 400; color: var(--dim); } .kind > div { display: flex; flex-wrap: wrap; gap: 5px; }
+.kind button { padding: 4px 10px 5px; background: rgb(255 255 255 / .06); box-shadow: inset 0 0 0 1px transparent; } .kind button:hover:enabled { background: rgb(255 255 255 / .13); } .kind button.read { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .34); }
+.kind button[aria-pressed=true], .kind button[aria-pressed=true]:hover:enabled { background: #ece7de; color: #1a1a1c; font-weight: 600; opacity: 1; } .about .sum { padding-top: 9px; color: #cfccc6; }
 .mark::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 7px; background: #77736d; } .mark.w1::before { background: #cfc9be; } .mark.w2::before { background: #e9b44c; } .mark.w3::before { background: #e0584d; }
 .about { overflow-y: auto; padding: 14px 18px 20px; scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / .2) transparent; }
 .about p { margin: 0; } .about .dim { color: var(--dim); } .about code { font: 12px Consolas, monospace; overflow-wrap: anywhere; }
