@@ -33,7 +33,7 @@ function desk(): Desk & { notes: Map<string, string> } {
 }
 
 /** A mock printer that stands still and hot with filament in it, and everything it's told, in order. */
-async function printer(id: string, hot = true) {
+async function printer(id: string, hot = true, macros = true) {
   const mock = new MockServer({ speed: 40 }), m = mock.machine, said: string[] = [];
   m.stop(); m.state = 'standby';
   if (hot) { m.temps.extruder = m.targets.extruder = 255; m.temps.heater_bed = m.targets.heater_bed = 100; }
@@ -48,6 +48,7 @@ async function printer(id: string, hot = true) {
   let queue = Promise.resolve();
   const moonraker = createServer((req, res) => {
     const answer = (result: unknown) => { res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify({ result })); };
+    if (req.url === '/printer/objects/list') { answer({ objects: ['extruder', ...(macros ? ['gcode_macro LOAD_FILAMENT', 'gcode_macro UNLOAD_FILAMENT'] : [])] }); return; }
     if (req.url!.startsWith('/printer/objects/query')) { answer({ status: { extruder: { target: m.targets.extruder }, heater_bed: { target: m.targets.heater_bed }, print_stats: { state: m.state } } }); return; }
     let body = ''; req.on('data', (d) => { body += d; });
     req.on('end', () => { const { script } = JSON.parse(body) as { script: string }; said.push(...script.split('\n')); queue = queue.then(async () => { for (const l of script.split('\n')) await run(l); answer('ok'); }); });
@@ -80,6 +81,20 @@ const FIT = (part: string) => [
   'load_filament ABS', 'M109 S255', 'LOAD_FILAMENT', 'M400',
   'M106 S0', 'M104 S255', 'M140 S100',
 ];
+
+test("a config without filament macros gets plain moves, none over Klipper's own limit of 50 mm", { timeout: 60000 }, async () => {
+  const p = await printer('stock', true, false);
+  try {
+    const { hands, link } = await p.open(desk());
+    link.hello!.materials = { ABS: 255 };
+    await hands.fit('a4t-g2', () => {});
+    assert.equal(hands.refused, null); assert.equal(hands.loaded?.[1].material, 'ABS');
+    assert.ok(!p.said.some((l) => /_FILAMENT$/.test(l)));
+    const moves = p.said.filter((l) => l.startsWith('G1')).map((l) => Number(/E(-?\d+)/.exec(l)![1]));
+    assert.ok(moves[0] === -50 && moves.slice(1).every((e) => e > 0) && moves.every((e) => Math.abs(e) <= 50), moves.join());
+    assert.equal(p.said.filter((l) => l.startsWith('SAVE')).length, p.said.filter((l) => l.startsWith('RESTORE')).length);
+  } finally { p.close(); }
+});
 
 test('parts are fitted to a hot, loaded printer twice in a row, in the right order', { timeout: 60000 }, async () => {
   const p = await printer('a'), d = desk();

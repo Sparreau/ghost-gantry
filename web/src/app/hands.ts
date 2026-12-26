@@ -6,7 +6,7 @@
 // says how far a job got, for when the page is closed or switched to another printer halfway.
 import type { LiveClient } from '../live/client.ts';
 import type { Reply } from '../live/protocol.ts';
-import { gcode, heaters, type Heaters, type SimPrinter } from './printers.ts';
+import { filament, gcode, heaters, type Heaters, type SimPrinter } from './printers.ts';
 
 export type Job = 'filament' | 'parts' | 'plate';
 export interface Filament { material: string; color: string }
@@ -223,9 +223,10 @@ export class Hands {
     const [tool, { material, color }] = there;
     await this.heat(material);
     this.at(`pulling the ${material} out`); this.note!.out = { material, color, tool }; this.desk.write(this.printer.id, this.note);
+    const pull = await filament(this.printer, 'UNLOAD');
     for (let tries = 1; ; tries++) {
       // Without M400, Klipper answers before the move is done.
-      await this.run('UNLOAD_FILAMENT\nM400');
+      await this.run(`${pull}\nM400`);
       await seconds(this.pause / 3);
       try { await this.link.do('unload_filament', { tool: Number(tool) }); break; } catch (e) { if (tries === 3 || !/grips|is moving/.test(why(e))) throw e; }
     }
@@ -237,7 +238,7 @@ export class Hands {
     this.note!.out = null;
     await this.heat(material);
     this.at(`pushing the ${material} through`);
-    await this.run('LOAD_FILAMENT\nM400');
+    await this.run(`${await filament(this.printer, 'LOAD')}\nM400`);
   }
 
   private async heat(material: string) {
