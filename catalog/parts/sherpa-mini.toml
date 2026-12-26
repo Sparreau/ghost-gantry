@@ -9,7 +9,10 @@ mass = { g = 112, known = "derived", how = "12 g of printed parts from CAD, a 92
 
 [cad]
 file = "sherpa/sherpa_mini_release_2_rev1.STEP"
-note = "In its own coordinates: not placed yet."
+skip = ["housing_front_k", "idler_arm_long"]
+axes = "x -z y"
+origin = [4.3, -13.2, 6.0]
+note = "The filament's line is midway between the two mounting screws, where the groove in its gears is too."
 
 [[mounts_to]]
 mount = "extruder-sherpa-mini"

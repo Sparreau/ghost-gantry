@@ -1,0 +1,20 @@
+# The printer's own Stealthburner, with Voron's printhead for a Phaetus Rapido.
+base = "../parts.toml"
+name = "SIM voron-24, Phaetus Rapido hotend"
+remove = ["printhead", "hotend"]
+
+[[swap]]
+kind = "hotend mount"
+name = "Phaetus Rapido"
+model = "voron24-350-rapido"
+but = "The hotend is a plain shape drawn to fit its mount. Only the mount is the designer's."
+
+[[part]]
+id = "printhead"
+part = "sb-printhead-rapido"
+on = "carriage"
+
+[[part]]
+id = "hotend"
+part = "phaetus-rapido"
+on = "printhead"

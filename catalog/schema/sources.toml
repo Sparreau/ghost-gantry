@@ -137,7 +137,7 @@ name = "Sherpa Mini extruder"
 repo = "Annex-Engineering/Sherpa_Mini-Extruder"
 commit = "e95e98dcb83f523c33f022acfd5be4893082ae3c"
 date = "2024-03-12"
-license = "see repo LICENSE.md"
+license = "ANNEX Engineering License Agreement: personal, academic or non-commercial use only, with credit; what is made from it keeps the same license"
 files = ["CAD/sherpa_mini_release_2_rev1.STEP"]
 
 [ebb]

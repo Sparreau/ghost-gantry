@@ -1,0 +1,50 @@
+# ../toolhead-a4t's machine, with a Sherpa Mini. Same rules as ../voron24/machine.toml.
+like = "../toolhead-a4t/machine.toml"
+
+# ---- Sherpa Mini: 10 teeth on the motor, 50 on the shaft, whose drive gear turns the idler gear across the filament.
+# The drive gear is on the filament's left, so the motor turns the other way than a Clockwork 2's.
+
+[[motor]]
+id = "extruder"
+body = "toolhead"
+parts = 'NEMA14.*/motor$'
+axis = [0, -1, 0]
+turns = 1
+
+[[wheel]]
+id = "motor_gear"
+kind = "gear"
+body = "toolhead"
+shaft = "extruder"
+module = 0.5
+parts = '10T motor gear'
+axis = [0, -1, 0]
+[[wheel]]
+id = "shaft_gear"
+kind = "gear"
+body = "toolhead"
+shaft = "drive"
+meshes_with = "motor_gear"
+module = 0.5
+teeth = 50
+parts = 'sherpa_mini_gear_50t'
+axis = [0, -1, 0]
+with = ['drive_core[^/]*/(shaft|filament_gear|m3_set_screw)']
+[[wheel]]
+id = "idler_gear"
+kind = "gear"
+body = "toolhead"
+meshes_with = "shaft_gear"
+module = 0.5
+teeth = 17  # its groove for the filament has 100
+parts = 'idler_gear_assy[^/]*/idler_gear'
+axis = [0, -1, 0]
+
+# The A4T's cable, to the top of this mount's shorter arm.
+[[chain]]
+id = "umbilical"
+kind = "cable"
+width = 7
+from = { body = "gantry", beside = "z_chain", offset = [1, 6, 14], dir = [0, 0, 1] }
+to = { body = "toolhead", at = [-0.02, 45.8, 137.7], dir = [0, 0, 1] }
+slack = 1.25

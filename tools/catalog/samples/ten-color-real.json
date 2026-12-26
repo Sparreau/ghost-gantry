@@ -27,12 +27,13 @@
     -5,
     460
    ]
-  }
+  },
+  "swap": []
  },
  "verdict": {
   "connects": true,
   "buildable": true,
-  "text": "Goes together. 2 things likely to cause trouble, 1 to check by hand.",
+  "text": "Goes together. 2 things likely to cause trouble, 3 to check by hand.",
   "known": "guess"
  },
  "parts": [
@@ -903,6 +904,26 @@
   },
   {
    "level": "check",
+   "code": "clearance",
+   "title": "Only 0.6 mm between A4T cowling for Bambu-style hotends, Orbiter 2 spacing, Xol and the X extrusion and XY joints",
+   "why": "Closest to “XY Joint - Left” near X 0 to 0.1, Y 125.1 to 130.2. A printed part that's a little off could touch.",
+   "known": "derived",
+   "how": "Meshes from the parts' own CAD, moved over the full travel. Good to 0.2 mm if the parts are as drawn.",
+   "parts": [],
+   "check": "Power off, push the toolhead there by hand and look at the gap."
+  },
+  {
+   "level": "check",
+   "code": "clearance",
+   "title": "Printed Xol carriage v2 hangs only 1.2 mm above the nozzle's level",
+   "why": "Its lowest piece is 353620450. While a nozzle probe lifts the toolhead, the carriage comes closer to the bed still.",
+   "known": "derived",
+   "how": "Meshes from the parts' own CAD, moved over the full travel. Good to 0.2 mm if the parts are as drawn.",
+   "parts": [],
+   "check": "Use button-head screws there, and slide a feeler gauge under them with the nozzle on the bed."
+  },
+  {
+   "level": "check",
    "code": "stand-in",
    "title": "Bambu-style hotend (unknown maker) is a stand-in",
    "why": "A copy of the Bambu Lab hotend, as several makers sell. Their sizes and rated temperatures differ.",
@@ -1034,8 +1055,252 @@
   "screws": []
  },
  "config": [],
- "clearance": null,
+ "clearance": {
+  "format": 1,
+  "key": "f044e2932df201d9",
+  "pairs": [
+   {
+    "with": "idlers",
+    "name": "front idlers",
+    "touches": false,
+    "gap": 5.49,
+    "far": false,
+    "looks": 465,
+    "part": "Crossbow filament cutter",
+    "solid": "Crossbow - Lever",
+    "against": "Beefy Front Idler for the 2.4, left (B belt)",
+    "against_solid": "V2_Housing",
+    "at": {
+     "x": [
+      0.0,
+      0.0
+     ],
+     "y": [
+      0.0,
+      0.1
+     ],
+     "z": [
+      28.1,
+      28.1
+     ]
+    },
+    "point": [
+     -41.9,
+     3.3,
+     92.0
+    ]
+   },
+   {
+    "with": "gantry",
+    "name": "Y extrusions, AB drives and Z joints",
+    "touches": false,
+    "gap": 4.06,
+    "far": false,
+    "looks": 625,
+    "part": "BTT EBB36 CAN V1.2",
+    "solid": "XH2.54-2P",
+    "against": "Voron 2.4 gantry",
+    "against_solid": "Cable Cover",
+    "at": {
+     "x": [
+      328.0,
+      330.0
+     ],
+     "y": [
+      335.0,
+      335.0
+     ],
+     "z": [
+      28.1,
+      28.1
+     ]
+    },
+    "point": [
+     328.3,
+     405.6,
+     103.5
+    ]
+   },
+   {
+    "with": "beam",
+    "name": "X extrusion and XY joints",
+    "touches": false,
+    "gap": 0.56,
+    "far": false,
+    "looks": 47,
+    "part": "A4T cowling for Bambu-style hotends, Orbiter 2 spacing, Xol",
+    "solid": "A4T Cowling - Bambulab",
+    "against": "Voron 2.4 gantry",
+    "against_solid": "XY Joint - Left",
+    "at": {
+     "x": [
+      0.0,
+      0.1
+     ],
+     "y": [
+      125.1,
+      130.2
+     ],
+     "z": [
+      28.1,
+      28.1
+     ]
+    },
+    "point": [
+     -33.8,
+     145.3,
+     79.3
+    ]
+   },
+   {
+    "with": "frame",
+    "name": "frame, panels and doors",
+    "touches": false,
+    "depends": false,
+    "gap": 11.93,
+    "room_at_y0": [
+     11.9,
+     17.0
+    ],
+    "lost": {
+     "y": [
+      0.0,
+      0.0
+     ]
+    },
+    "far": false,
+    "part": "A4T cowling for Bambu-style hotends, Orbiter 2 spacing, Xol",
+    "solid": "A4T Cowling - Bambulab",
+    "against": "Voron 2.4 frame, bed, panels and doors",
+    "against_solid": "Front Door Left"
+   },
+   {
+    "with": "top",
+    "name": "top of the frame, with Z at its limit",
+    "touches": false,
+    "gap": 10.63,
+    "far": false,
+    "looks": 509,
+    "part": "WristWatch G2 extruder",
+    "solid": "M3 Thumb Screw",
+    "against": "Voron 2.4 frame, bed, panels and doors",
+    "against_solid": "Z Tensioner 9mm",
+    "at": {
+     "x": [
+      330.0,
+      330.0
+     ],
+     "y": [
+      10.0,
+      15.1
+     ],
+     "z": [
+      460.0,
+      460.0
+     ]
+    },
+    "point": [
+     374.8,
+     19.8,
+     580.3
+    ]
+   },
+   {
+    "with": "bed",
+    "name": "bed",
+    "touches": false,
+    "gap": 1.21,
+    "far": false,
+    "flat": true,
+    "part": "Printed Xol carriage v2",
+    "solid": "353620450"
+   }
+  ],
+  "plugs": [],
+  "low": [
+   {
+    "part": "Printed Xol carriage v2",
+    "solid": "353620450",
+    "above_nozzle": 1.2,
+    "carriage": true
+   },
+   {
+    "part": "A4T cowling for Bambu-style hotends, Orbiter 2 spacing, Xol",
+    "solid": "A4T Cowling - Bambulab",
+    "above_nozzle": 2.0,
+    "carriage": false
+   },
+   {
+    "part": "Crossbow filament cutter",
+    "solid": "Crossbow - Main Body",
+    "above_nozzle": 66.0,
+    "carriage": false
+   },
+   {
+    "part": "A4T Crossbow holder for WristWatch G2",
+    "solid": "Crossbow cutter holder - WW-G2 (Oribiter2 Spacing)",
+    "above_nozzle": 66.0,
+    "carriage": false
+   },
+   {
+    "part": "WristWatch G2 extruder",
+    "solid": "Rear_Plate",
+    "above_nozzle": 74.8,
+    "carriage": false
+   },
+   {
+    "part": "A4T board mount for WristWatch G2",
+    "solid": "SHT36 Mount",
+    "above_nozzle": 77.3,
+    "carriage": false
+   }
+  ],
+  "model": "voron24-330-tall.glb",
+  "nozzle": {
+   "at": [
+    127.0,
+    136.04999999999998,
+    28.04
+   ],
+   "known": "derived"
+  },
+  "reach": {
+   "x": [
+    0,
+    330
+   ],
+   "y": [
+    0,
+    335
+   ],
+   "slack": [
+    4.6,
+    5.1
+   ]
+  },
+  "error": 0.2,
+  "not_checked": [
+   "Bambu-style hotend (unknown maker)",
+   "A4T hotend-fan duct for Bambu-style hotends",
+   "25 x 10 mm axial fan, 24 V",
+   "GDStime 4010 blower, 12,000 rpm, 24 V",
+   "Crossbow depressor arm for a standard Voron gantry",
+   "Belts, cable chains, wires and the umbilical",
+   "Anything added to the printer that isn't in its parts list"
+  ],
+  "lines": [
+   "Clears the front idlers by 5.5 mm.",
+   "Clears the Y extrusions, AB drives and Z joints by 4.1 mm.",
+   "Clears the X extrusion and XY joints by 0.6 mm.",
+   "Doors and frame: 11.9 to 17.0 mm of room in front of the toolhead at Y 0.",
+   "Clears the top of the frame, with Z at its limit by 10.6 mm.",
+   "Clears the bed by 1.2 mm with the nozzle on it: Printed Xol carriage v2 (353620450) is lowest.",
+   "Not checked: Bambu-style hotend (unknown maker); A4T hotend-fan duct for Bambu-style hotends; 25 x 10 mm axial fan, 24 V; GDStime 4010 blower, 12,000 rpm, 24 V; Crossbow depressor arm for a standard Voron gantry; Belts, cable chains, wires and the umbilical; Anything added to the printer that isn't in its parts list."
+  ]
+ },
  "check_by_hand": [
+  "Power off, push the toolhead there by hand and look at the gap.",
+  "Use button-head screws there, and slide a feeler gauge under them with the nozzle on the bed.",
   "Find the order, or photograph the hotend beside a ruler: overall length, screw holes and heat-sink height."
  ],
  "changes": null

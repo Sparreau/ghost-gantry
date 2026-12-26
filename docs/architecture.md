@@ -11,7 +11,7 @@ address, `http://127.0.0.1:28000`.
 | Container | What it is |
 |---|---|
 | `web` | The page, Mainsail for each printer, and the one way in: `web/server/serve.ts` passes everything else on |
-| `voron-24`, `ten-color`: one for each folder in `printers/` | `simd`, Klipper and Moonraker in one container, looked after by `docker/run.py`. On or off, and that's kept |
+| `voron-24`, `voron-250`, `ten-color`: one for each folder in `printers/` | `simd`, Klipper and Moonraker in one container, looked after by `docker/run.py`. On or off, and that's kept |
 | `quicklook` | Quick look, one at a time (`firmware/quicklook/inside.py`) |
 | `models` | Only when asked: `get-models.cmd` makes the 3D models in `local/models/` |
 
@@ -41,6 +41,7 @@ Each simulated printer has its own set of the first three, so several can run at
 |---|---|---|---|---|
 | `SIM voron-24` | 28200 | 27125 | 28080 | `gg-v24-*` |
 | `SIM ten-color` (a design) | 28220 | 27127 | 28082 | `gg-ten-*` |
+| `SIM voron-250` | 28240 | 27129 | 28084 | `gg-v250-*` |
 
 The web page in development: 28100 beads bench, 28101 scene, 28104 compare demo, 28112 CAD preview.
 
@@ -173,6 +174,11 @@ device with its pins and settings. `simd` reads only this. Pin numbers are writt
 - `printers/<name>/parts.toml` says what the printer is made of. It's separate from
   `build.toml`, which says what `simd` runs. A trial build, `printers/<name>/what-if/<trial>.toml`,
   names that one as its `base` and lists what it removes and adds.
+- **`[[swap]]` is what the page's Parts panel lists.** In `parts.toml` it gives the printer's own part a name for each
+  kind (toolhead, extruder, hotend mount, front idlers, carriage, cutter). A trial build has one for each kind it
+  changes: the one it's the choice for, with the `model` that draws it (a folder in `catalog/`) and `but`, what that
+  picture leaves out; and `also = true` for what comes with it. Each swap is a whole build that this has checked, so
+  choosing one takes the last one out.
 - `uv run python workshop.py --all --clearance` in `tools/catalog/` writes
   `local/catalog/<printer>/<real or trial>.json`, described by `catalog/schema/result.schema.json`,
   and a `.patch` for `printer.cfg` beside each trial. Finished examples for the web page, and
@@ -455,6 +461,8 @@ stops when its input closes, so nothing goes on if the server ends. `DW_SIMD_TAR
   marks; run it again after converting a model.
 - A frame's file is named by its size, `voron24-330.glb`. Swap files (`toolhead-a4t.glb`,
   `front-idlers-bfi-330.glb`) share the frame's origin.
+- A toolhead can be built on another: `[[include]]` takes groups from its `assembly.toml`, with a `move` if they sit
+  elsewhere, and `like` in its `machine.toml` takes everything that isn't said again.
 - Original CAD: `local/cad/<source>/`. Converted models: `local/models/`. Neither is ever in git: most of
   the CAD's licenses, or the lack of one, don't allow it here.
 
@@ -500,8 +508,9 @@ with its filament as far as the tip has come (`tubes`, written by `emu/make_lane
   card.
 - **One printer at a time.** `mount` in `app.ts` swaps in another without restarting: the old picture
   is held while the new one's shaders compile. `Printer.dispose` must free all it drew.
-- **Builds** come from the parts catalog's results in `local/catalog/<printer>/`. `src/app/builds.ts` says
-  which of them have a 3D model, and what about that model isn't right yet.
+- **Swaps** come from the parts catalog's results in `local/catalog/<printer>/`, `[[swap]]` among them: no build or
+  model is named in the page's code. One click in the Parts panel gives the simulator the parts, and the picture
+  follows; with no simulator running, only the picture changes.
 - **What's done by hand** is in `src/app/hands.ts`: changing filament or parts, taking the print off,
   breaking things. It obeys the simulator's refusals: it heats, unloads and waits for things to cool,
   as a person would. `src/app/readings.ts` finds which part is which motor, fan, heater or board.

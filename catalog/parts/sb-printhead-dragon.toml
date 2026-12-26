@@ -17,7 +17,8 @@ known = "derived"
 how = "Lower screw holes at X 16.25 on both sides, back face 14.6 mm behind the nozzle, in Voron's assembly."
 
 [[offers]]
-mount = "sb-hotend"
+mount = "sb-hotend-dragon"
+required = true
 known = "published"
 link = "stealthburner:STLs/Stealthburner/Printheads"
 

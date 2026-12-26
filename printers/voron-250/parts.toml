@@ -1,0 +1,124 @@
+# What the simulated voron-250 is made of: a standard Voron 2.4 with Voron's own parts. One [[part]] for
+# each piece; `on` is the piece it plugs into. `config` lists the printer.cfg sections that drive the part.
+printer = "voron-250"
+name = "SIM voron-250"
+
+[config]
+file = "printers/voron-250/config/printer.cfg"
+
+[size]
+bed = 250
+known = "derived"
+how = "A standard Voron size, picked for this example."
+
+[travel]
+x = [0, 250]
+y = [0, 250]
+z = [-5, 210]
+known = "derived"
+how = "position_min and position_max in printer.cfg."
+
+[[part]]
+id = "frame"
+part = "voron-24-frame"
+known = "derived"
+how = "A standard build."
+
+[[part]]
+id = "gantry"
+part = "voron-24-gantry"
+on = "frame"
+known = "derived"
+how = "A standard build."
+
+[[part]]
+id = "idler-left"
+part = "voron-24-front-idler-left"
+on = "gantry"
+known = "derived"
+how = "A standard build."
+
+[[part]]
+id = "idler-right"
+part = "voron-24-front-idler-right"
+on = "gantry"
+known = "derived"
+how = "A standard build."
+
+[[part]]
+id = "carriage"
+part = "voron-tap-r8"
+on = "gantry"
+config = ["probe"]
+known = "derived"
+how = "probe in printer.cfg."
+
+[[part]]
+id = "printhead"
+part = "sb-printhead-revo-voron"
+on = "carriage"
+known = "derived"
+how = "The Stealthburner's own printhead for this hotend."
+
+[[part]]
+id = "hotend"
+part = "revo-voron"
+on = "printhead"
+config = ["extruder"]
+known = "derived"
+how = "The hotend in Voron's own Stealthburner assembly."
+
+[[part]]
+id = "cover"
+part = "stealthburner-cover"
+on = "printhead"
+known = "derived"
+how = "A standard build."
+
+[[part]]
+id = "hotend-fan"
+part = "fan-4010-axial-24v"
+on = "cover"
+config = ["heater_fan hotend_fan"]
+known = "derived"
+how = "The Stealthburner's own parts list."
+
+[[part]]
+id = "part-fan"
+part = "fan-5015-blower-24v"
+on = "cover"
+config = ["fan"]
+known = "derived"
+how = "The Stealthburner's own parts list."
+
+[[part]]
+id = "lights"
+part = "leds-neopixel-3"
+on = "cover"
+config = ["neopixel sb_leds"]
+known = "derived"
+how = "Three lights in printer.cfg."
+
+[[part]]
+id = "extruder"
+part = "clockwork2"
+on = "printhead"
+config = ["extruder", "tmc2209 extruder"]
+known = "derived"
+how = "The Stealthburner's own extruder."
+
+[[part]]
+id = "toolboard"
+part = "ebb-sb2209-v10"
+on = "extruder"
+config = ["mcu EBBCan", "adxl345", "temperature_sensor toolhead_board"]
+known = "derived"
+how = "The pins in printer.cfg."
+
+[[part]]
+id = "mainboard"
+part = "octopus-v1"
+on = "frame"
+config = ["mcu"]
+known = "derived"
+how = "The pins in printer.cfg."

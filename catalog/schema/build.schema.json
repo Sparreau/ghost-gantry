@@ -19,6 +19,22 @@
     },
     "size": { "type": "object", "required": ["bed", "known"], "properties": { "bed": { "type": "number" }, "model": { "type": "string", "description": "The converted printer to check against, when it isn't voron24-<bed>, such as voron24-330-tall" } } },
     "travel": { "type": "object", "required": ["x", "y", "z", "known"] },
+    "swap": {
+      "type": "array",
+      "description": "Where the page's Parts panel lists it. In parts.toml: what the printer's own parts are called, once for each kind. In a trial build: every kind it changes",
+      "items": {
+        "type": "object",
+        "required": ["kind", "name"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": { "enum": ["toolhead", "extruder", "hotend mount", "front idlers", "carriage", "cutter"] },
+          "name": { "type": "string", "minLength": 3 },
+          "also": { "type": "boolean", "description": "It has this one too, but isn't the choice for it. Kinds left out keep the printer's own" },
+          "model": { "type": "string", "description": "The folder in catalog/ whose frame.toml draws it. Left out: no 3D model yet" },
+          "but": { "type": "string", "description": "What that picture gets wrong or leaves out" }
+        }
+      }
+    },
     "part": {
       "type": "array",
       "items": {

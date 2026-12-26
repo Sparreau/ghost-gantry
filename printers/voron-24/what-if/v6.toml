@@ -1,0 +1,20 @@
+# The printer's own Stealthburner, with Voron's printhead for an E3D V6.
+base = "../parts.toml"
+name = "SIM voron-24, E3D V6 hotend"
+remove = ["printhead", "hotend"]
+
+[[swap]]
+kind = "hotend mount"
+name = "E3D V6"
+model = "voron24-350-v6"
+but = "The hotend is a plain shape drawn to fit its mount. Only the mount is the designer's."
+
+[[part]]
+id = "printhead"
+part = "sb-printhead-v6"
+on = "carriage"
+
+[[part]]
+id = "hotend"
+part = "e3d-v6"
+on = "printhead"

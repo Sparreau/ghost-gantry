@@ -66,6 +66,7 @@ def result(b: builds.Build, cat: catalog.Catalog, travel: dict | None = None) ->
             "config": b.entry["config"],
             "size": {"bed": b.entry["size"]["bed"], **cat.claim(b.entry["size"])},
             "travel": {k: b.entry["travel"][k] for k in "xyz"},
+            "swap": b.swap,
         },
         "verdict": {
             "connects": not apart,

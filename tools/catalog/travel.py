@@ -7,7 +7,8 @@ known error, not a sample that could step over a contact.
 
 That bound is weak when a shape slides along a flat panel, where the gap stays the same for the
 whole trip. There the boxes around the solids give the exact answer, so each cell uses whichever
-bound is better.
+bound is better. Where neither settles a cell, `pair_by_pair` lets each pair of solids use its own: the
+flat panel its boxes, and the round part beside it the distance.
 """
 
 import heapq
@@ -106,6 +107,27 @@ def boxes_apart(a: Shape, b: Shape, c, h) -> float:
     return max(float(np.sqrt(least)), float(np.linalg.norm(whole)))
 
 
+def pair_by_pair(a: Shape, b: Shape, c, h, need: float, parts: dict) -> float:
+    """The solids can't be closer than this in the cell either: each pair counts by the better of the two bounds.
+
+    Pairs whose boxes stay `need` apart count by their boxes, and only the others are measured. At the
+    first that isn't `need` apart it gives up and says nothing (minus infinity): the rest could be nearer. `parts` keeps the shapes made for this, for the next cell.
+    """
+    lo, hi = a.los + c - h, a.his + c + h
+    d = np.sqrt((np.maximum(np.maximum(b.los - hi[:, None], lo[:, None] - b.his), 0) ** 2).sum(2))
+    loose = d < need
+    least = float(d[~loose].min(initial=np.inf))
+    for i in np.flatnonzero(loose.any(1)):
+        near = tuple(np.flatnonzero(loose[i]))
+        for key, whole, which in ((("a", i), a, (i,)), (("b", near), b, near)):
+            if key not in parts:
+                parts[key] = Shape([whole.solids[k] for k in which])
+        least = min(least, gap(parts["a", i], parts["b", near], c).gap - float(np.linalg.norm(h)))
+        if least < need:
+            return -np.inf
+    return least
+
+
 def contained(a: Shape, b: Shape, move) -> Near | None:
     """A solid wholly inside another: their surfaces don't cross, so the distance alone would miss it."""
     lo, hi = a.los + move, a.his + move
@@ -173,7 +195,7 @@ def sweep(a: Shape, b: Shape, lo, hi, tol: float = 0.1, cell: float = 0.5, far: 
     looks = 0
     best, best_at, best_near = np.inf, None, None
     count = itertools.count()
-    queue = []
+    queue, parts = [], {}
 
     def push(c, h):
         nonlocal looks, best, best_at, best_near
@@ -184,6 +206,8 @@ def sweep(a: Shape, b: Shape, lo, hi, tol: float = 0.1, cell: float = 0.5, far: 
         least = n.gap - np.linalg.norm(h)
         if least < min(best - tol, far):
             least = max(least, boxes_apart(a, b, c, h))
+        if best > 0 and least < (need := min(best - tol, far)):
+            least = max(least, pair_by_pair(a, b, c, h, need, parts))
         heapq.heappush(queue, (least, next(count), c, h, n))
 
     push((lo + hi) / 2, (hi - lo) / 2)

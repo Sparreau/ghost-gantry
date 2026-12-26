@@ -19,7 +19,8 @@ Each command is run from the repo's folder, and says more in its file's first li
 | Write what each model holds, in `local/models/README.md` | `uv run --project tools/cad python -I tools/cad/describe.py` |
 
 What goes into a model is in `catalog/<model>/`: `assembly.toml` lists the parts, `frame.toml` the size,
-and `catalog/sources.toml` where each file comes from and its license. `docs/architecture.md`,
+and `catalog/sources.toml` where each file comes from and its license. One toolhead can take groups from
+another's with `[[include]]`. `docs/architecture.md`,
 "Models", has the format.
 
 **Checks:** `check.py` finds parts that run into each other, `check_size.py` compares a resized frame with

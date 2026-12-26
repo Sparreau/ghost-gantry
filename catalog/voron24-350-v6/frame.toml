@@ -1,0 +1,6 @@
+# SIM voron-24 with the printhead for a V6. The same frame .glb as ../voron24-350.
+
+like = "../voron24-350/frame.toml"
+name = "voron24-350-v6"
+printers = ["voron-24"]
+toolhead = "../toolhead-v6/assembly.toml"

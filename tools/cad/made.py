@@ -6,6 +6,10 @@ right room; don't measure anything from them. Each is drawn in its own axes, in 
     blower-4010     40 x 40 x 10 mm blower, back at Z 0, inlet toward +Z, outlet toward -Y. The
                     impeller sits 4.06 mm to +X, and turns counterclockwise seen from +Z.
     bambu-hotend    A Bambu Lab style hotend, nozzle tip at the origin, 47.4 mm to its seat.
+    dragon-hotend   Phaetus Dragon, Phaetus Rapido and E3D V6 style hotends, nozzle tip at the origin. Drawn to
+    rapido-hotend   the pockets in Voron's printheads: widths, heights and screw places are the pocket's, and
+    v6-hotend       everything under the heat sink is a guess.
+    M3 standoff 20  A hexagon standoff, 5.5 mm wide, from Z 0 up.
     plate WxDxH     A block, centered on X and Y, from Z 0 up.
     M3x50 BHCS      A button head screw: head's underside at Z 0, shank toward -Z. Also SHCS, and M2, M2.5.
     M3 square nut   Centered, axis along Z.
@@ -112,6 +116,43 @@ def bambu_hotend() -> dict:
     return {"Heat sink": sink, "Heat break": neck, "Heater": heater, "Nozzle": nozzle}
 
 
+def v6_nozzle() -> dict:
+    """The usual nozzle and 23 x 16 x 11.5 mm block with its heater across the back."""
+    block = cut(box((-8.0, 15.0), (-8.0, 8.0), (5.0, 16.5)), across(3.0, (-9, 16), 5.0, 9.5), disk(3.0, (4, 17)))
+    nozzle = join(cone(0.5, 2.5, (0.0, 2.0)), hexagon(7.0, (2.0, 5.0)), disk(2.9, (5.0, 12.0)))
+    heater = across(2.9, (-10.0, 14.0), 5.0, 9.5)
+    return {"Heater": block, "Heater cartridge": heater, "Nozzle": cut(nozzle, disk(0.2, (-1, 3)), disk(1.0, (2, 13)))}
+
+
+def finned(wide: float, core: float, z, pitch: float, fin: float) -> object:
+    """A round heat sink with fins from one height to another."""
+    fins = [disk(wide, (h, min(h + fin, z[1]))) for h in np.arange(z[0], z[1] - 0.2, pitch)]
+    return join(disk(core, z), *fins)
+
+
+def v6_hotend() -> dict:
+    sink = join(finned(11.15, 6.5, (20.0, 46.0), 2.5, 1.0), disk(8.0, (49.7, 52.7)), disk(5.9, (46.0, 61.5)),
+                disk(8.0, (58.7, 61.4)))  # fmt: skip
+    return {"Heat sink": cut(sink, disk(2.0, (19, 62))), "Heat break": disk(1.5, (12.0, 20.0)), **v6_nozzle()}
+
+
+def dragon_hotend() -> dict:
+    around = [(s * 5.66, t * 5.66) for s in (-1, 1) for t in (-1, 1)]
+    sink = join(finned(11.0, 7.0, (22.0, 45.0), 2.6, 1.3), disk(11.0, (45.0, 49.5)))
+    sink = cut(sink, disk(2.0, (21, 50)), *(disk(1.05, (44, 50), at) for at in around))
+    legs = join(*(disk(0.9, (16.5, 22.0), at) for at in around), disk(1.5, (12.0, 22.0)))
+    return {"Heat sink": sink, "Heat break": legs, **v6_nozzle()}
+
+
+def rapido_hotend() -> dict:
+    around = [(4.36, 6.71), (-6.71, 4.36), (-4.36, -6.71), (6.71, -4.36)]
+    sink = join(finned(11.0, 7.5, (27.0, 46.0), 2.4, 1.2), disk(10.0, (46.0, 54.0)))
+    sink = cut(sink, disk(2.0, (26, 55)), *(disk(1.05, (48, 55), at) for at in around))
+    legs = join(*(disk(0.9, (21.0, 27.0), at) for at in around), disk(1.5, (12.0, 27.0)))
+    heater = cut(join(disk(9.0, (6.0, 21.0)), cone(6.0, 9.0, (4.6, 6.0))), disk(3.0, (4, 13)))
+    return {"Heat sink": sink, "Heat break": legs, "Heater": heater, "Nozzle": v6_nozzle()["Nozzle"]}
+
+
 def screw(size: str, length: float, head: str) -> dict:
     d, *heads = SCREWS[size]
     wide, high, key = heads[head == "SHCS"]
@@ -126,12 +167,19 @@ def screw(size: str, length: float, head: str) -> dict:
     return {f"{size}x{length:g} {head}": join(top, disk(d / 2, (-length, 0)))}
 
 
+HOTENDS = {"dragon-hotend": dragon_hotend, "rapido-hotend": rapido_hotend, "v6-hotend": v6_hotend}
+
+
 def build(name: str) -> Node:
     """The named stand-in as a tree of nodes, like xcaf.load gives for a STEP file."""
     if name == "blower-4010":
         parts = blower_4010()
     elif name == "bambu-hotend":
         parts = bambu_hotend()
+    elif name in HOTENDS:
+        parts = HOTENDS[name]()
+    elif m := re.fullmatch(r"M3 standoff ([\d.]+)", name):
+        parts = {name: cut(hexagon(5.5, (0, float(m[1]))), disk(1.25, (-1, float(m[1]) + 1)))}
     elif name == "M3 square nut":
         parts = {name: cut(box((-2.75, 2.75), (-2.75, 2.75), (-0.9, 0.9)), disk(1.25, (-2, 2)))}
     elif m := re.fullmatch(r"plate ([\d.]+)x([\d.]+)x([\d.]+)", name):

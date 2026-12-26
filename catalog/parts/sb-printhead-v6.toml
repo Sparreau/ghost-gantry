@@ -1,0 +1,38 @@
+id = "sb-printhead-v6"
+name = "Stealthburner printhead for E3D V6"
+kind = "toolhead-body"
+made = "printed"
+source = "stealthburner"
+tags = ["stealthburner"]
+about = "Front and rear halves that hold the hotend."
+mass = { g = 47.4, known = "derived", how = "53.14 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill" }
+
+[cad]
+file = "sb-printhead-v6/Stealthburner_Printhead_V6_R6.step"
+origin = [0, 14.6, 19.3]
+
+[[mounts_to]]
+mount = "cw2-tap-face"
+known = "derived"
+how = "Lower screw holes at X 16.25 on both sides, back face 14.6 mm behind the nozzle, in Voron's assembly."
+
+[[offers]]
+mount = "sb-hotend-v6"
+required = true
+known = "published"
+link = "stealthburner:STLs/Stealthburner/Printheads"
+
+[[offers]]
+mount = "sb-extruder"
+at = [0, 0, 0]
+known = "derived"
+how = "Placement in Voron's Stealthburner assembly."
+
+[[offers]]
+mount = "sb-front"
+at = [0, 0, 0]
+known = "derived"
+how = "Placement in Voron's Stealthburner assembly."
+
+[points]
+nozzle = { at = [0, -14.6, -19.3], known = "derived", how = "Nozzle tip at Z 0 and screws at Z 19.3 in Voron's Stealthburner assembly" }

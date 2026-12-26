@@ -1,5 +1,6 @@
-// The parts view: the builds the catalog knows, what it says about each, and buttons to try one.
-import { nameOf, own, worst, type Builds, type ConfigRow, type Finding, type Known, type Level, type Result } from '../app/builds';
+// The parts view: every kind of part that can be swapped, its choices, and what the catalog says about the
+// chosen one. A click on a choice swaps it, on the simulator if one runs, and in the picture if not.
+import { own, worst, type Builds, type ConfigRow, type Finding, type Known, type Level, type Result } from '../app/builds';
 import { el, put } from './dom';
 
 export interface PartsState {
@@ -33,7 +34,9 @@ const known = (k: Known | null) => (k ? [el('span', { className: `known ${k}`, t
 
 export class PartsPanel {
   readonly root = el('aside', { className: 'parts', hidden: true, 'aria-label': 'Parts' });
-  private list = el('div', { className: 'builds', role: 'listbox', 'aria-label': 'Builds' });
+  private list = el('div', { className: 'swaps' });
+  /** What the list was last drawn from, so a click never lands on a button that's just been replaced. */
+  private listed = '';
   private body = el('div', { className: 'about' });
   private state: PartsState | null = null;
   private chosen = 'real';
@@ -59,27 +62,58 @@ export class PartsPanel {
     this.state = s;
     if (this.root.hidden) return;
     const b = s.builds;
-    if (!b) { this.list.replaceChildren(); this.body.replaceChildren(el('p', { textContent: "Nobody has checked this printer's parts yet." })); this.drawn = ''; return; }
+    if (!b) { this.list.replaceChildren(); this.listed = ''; this.body.replaceChildren(el('p', { textContent: "Nobody has checked this printer's parts yet." })); this.drawn = ''; return; }
     if (!b.get(this.chosen)) this.chosen = b.real.build.id;
-    this.list.replaceChildren(...b.all.map((r) => {
-      const id = r.build.id, on = id === this.chosen, w = r.build.trial ? worst(r) : 0;
-      const tags = [id === s.fitted && s.live ? 'in the simulator' : '', id === s.pictured ? 'in the picture' : ''].filter(Boolean).join(', ');
-      return el('button', { type: 'button', role: 'option', 'aria-selected': String(on), onclick: () => { this.chosen = id; this.update(this.state!); } },
-        el('strong', { textContent: nameOf(r, s.design) }), el('span', { className: `mark w${w}`, textContent: r.build.trial ? sum(r) : own(s.design).what }), ...(tags ? [el('em', { textContent: tags[0].toUpperCase() + tags.slice(1) })] : []));
-    }));
+    this.kinds(b, s);
     const r = b.get(this.chosen)!, id = r.build.id;
     if (this.drawn !== id) { this.drawn = id; this.body.replaceChildren(...this.about(r)); this.body.scrollTop = 0; }
     this.buttons(r, s);
   }
 
+  /** The choices, by kind. Marked is what's fitted: a build can change more kinds than the one it's a choice for. */
+  private kinds(b: Builds, s: PartsState) {
+    const now = s.live ? s.fitted : s.pictured, has = now === null ? null : new Map((now === b.real.build.id ? [] : b.get(now)?.build.swap ?? []).map((x) => [x.kind, x.name]));
+    const text = JSON.stringify([b.all.map((r) => r.build.id), now, s.busy, s.hands.busy, this.chosen, s.design]);
+    if (text === this.listed) return;
+    this.listed = text;
+    const kinds = b.kinds, busy = s.busy !== null || s.hands.busy !== null;
+    const focus = (document.activeElement as HTMLElement | null)?.dataset?.swap;
+    this.list.replaceChildren(...(kinds.length ? kinds.map(({ kind, options }) => {
+      const fitted = has?.get(kind), title = kind[0].toUpperCase() + kind.slice(1);
+      const row = options.map((o) => {
+        const r = b.get(o.id)!, real = !r.build.trial, on = has !== null && (real ? fitted === undefined && !(kind === 'other builds' && now !== o.id) : fitted === o.name || o.id === now);
+        const what = real ? `${o.name}: ${own(s.design).back.toLowerCase()}` : [r.verdict.text, comes(r)].filter(Boolean).join(' ');
+        return el('button', { type: 'button', 'aria-pressed': String(on), className: `${o.id === this.chosen ? 'read' : ''}`, 'data-swap': `${kind}/${o.id}`, disabled: busy, title: what, onclick: () => this.pick(o.id) },
+          el('span', { className: `mark w${real ? 0 : worst(r)}` }), o.name);
+      });
+      // Something no choice here brings, such as the hotend that belongs to another toolhead.
+      if (fitted !== undefined && !options.some((o) => o.name === fitted)) row.push(el('button', { type: 'button', 'aria-pressed': 'true', disabled: true, title: "It belongs to another part that's fitted" }, el('span', { className: 'mark w0' }), fitted));
+      return el('div', { className: 'kind', role: 'group', 'aria-label': title }, el('h3', { textContent: title }), el('div', {}, ...row));
+    }) : [el('p', { className: 'dim', textContent: 'No swaps have been worked out for this printer.' })]));
+    if (focus) this.list.querySelector<HTMLElement>(`[data-swap="${focus}"]`)?.focus();
+  }
+
+  /** One click: the simulator gets the parts, and the picture follows. Without a simulator, only the picture changes. */
+  private pick(id: string) {
+    const s = this.state!, r = s.builds!.get(id)!;
+    this.chosen = id;
+    if (s.live && s.can && r.verdict.buildable) { if (id !== s.fitted) { this.asked = id; this.hooks.fit(id); } else if (id !== s.pictured) this.hooks.look(id); }
+    else if (id !== s.pictured && s.model(id)) this.hooks.look(id);
+    this.update(this.state!);
+  }
+
   private buttons(r: Result, s: PartsState) {
     const id = r.build.id, model = s.model(id), busy = s.busy !== null || s.hands.busy !== null, real = !r.build.trial;
-    const in3d = id === s.pictured, inSim = s.live && id === s.fitted;
-    const fit = el('button', { type: 'button', className: 'primary', textContent: real ? own(s.design).back : 'Fit it to the simulator', disabled: busy || !s.can || !s.live || inSim || !r.verdict.buildable, onclick: () => { fit.disabled = true; this.asked = id; this.hooks.fit(id); } });
-    const look = el('button', { type: 'button', textContent: s.busy !== null ? 'Changing the picture' : 'Only show it', disabled: busy || in3d || !model, title: 'Changes the picture and leaves the simulator as it is', onclick: () => this.hooks.look(id) });
-    this.act.replaceChildren(fit, ...(s.hands.waiting ? [el('button', { type: 'button', textContent: 'Stop waiting', onclick: () => this.hooks.giveUp() })] : [look]));
+    const in3d = id === s.pictured, inSim = s.live && id === s.fitted, can = s.live && s.can && r.verdict.buildable;
+    const button = (textContent: string, onclick: () => void, more = {}) => el('button', { type: 'button', textContent, disabled: busy, onclick, ...more });
+    this.act.replaceChildren(
+      ...(can && !inSim ? [button(real ? own(s.design).back : 'Fit it to the simulator', () => this.pick(id), { className: 'primary' })] : []),
+      ...(s.hands.waiting ? [button('Stop waiting', () => this.hooks.giveUp(), { disabled: false })] : []),
+      ...(!in3d && model && !s.hands.waiting ? [button('Only show it', () => this.hooks.look(id), { title: 'Changes the picture and leaves the simulator as it is' })] : []),
+      ...(!real && (inSim || (!s.live && in3d)) ? [button(own(s.design).back, () => this.pick(s.builds!.real.build.id))] : []));
+    this.act.hidden = !this.act.childElementCount;
     const refused = this.asked === id && !s.hands.busy ? s.hands.refused : null;
-    const why = refused ?? (s.hands.busy ? `${s.hands.busy}.` : !s.live ? "The simulator isn't running, so this only changes the picture."
+    const why = refused ?? (s.hands.busy ? `${s.hands.busy}.` : s.busy !== null ? 'Changing the picture.' : !s.live ? s.builds!.trials.length ? "The simulator isn't running, so this only changes the picture." : ''
       : !s.can ? "This simulator is too old to swap parts. Stop it and start it again to update it."
       : !r.verdict.buildable ? "These parts don't go together, so the simulator won't take them."
       : inSim ? 'The simulator runs with these parts.' : '');
@@ -90,6 +124,8 @@ export class PartsPanel {
     const out: HTMLElement[] = [], real = !r.build.trial;
     const part = (title: string, open: boolean, ...what: (Node | string)[]) => el('details', { open }, el('summary', { textContent: title }), ...what);
     out.push(el('div', { className: `verdict w${real ? 0 : worst(r)}` }, el('p', { textContent: r.verdict.text }), ...known(r.verdict.known)), this.act, this.say);
+
+    if (!real) out.push(el('p', { className: 'sum', textContent: [comes(r), counts(r)].filter(Boolean).join(' ') }));
 
     const swap = this.swap?.id === r.build.id ? this.swap.answer : null;
     if (swap?.changed?.length) out.push(part('Different in the simulation now', true, lines(swap.changed)));
@@ -105,16 +141,22 @@ export class PartsPanel {
     }
     if (r.clearance) out.push(part('Room to move', true, map(r), lines(r.clearance.lines)));
     const rows: ConfigRow[] = swap?.config ? swap.config.map((c) => ({ ...c, from: c.now, to: c.needs })) : r.config;
-    if (rows.length && (r.build.trial || swap)) out.push(part(`Klipper's settings (${rows.length})`, false, el('p', { className: 'dim', textContent: "The simulator doesn't change Klipper's config. A real swap needs these." }), ...rows.map(setting)));
+    if (rows.length && (r.build.trial || swap)) out.push(part(`Klipper's settings (${rows.length})`, true, el('p', { className: 'dim', textContent: "The simulator doesn't change Klipper's config. A real swap needs these." }), ...rows.map(setting)));
     return out;
   }
 }
 
-/** One line for the list. */
-function sum(r: Result) {
-  const n = (l: Level) => r.findings.filter((f) => f.level === l).length;
-  if (worst(r) === 3) return "Doesn't go together";
-  return [n('warn') ? `${n('warn')} warning${n('warn') > 1 ? 's' : ''}` : '', n('check') ? `${n('check')} to check` : ''].filter(Boolean).join(', ') || 'Nothing found';
+/** What else a build changes, besides what it's a choice for. */
+function comes(r: Result) {
+  const also = (r.build.swap ?? []).filter((x) => x.also).map((x) => `${x.name} ${x.kind}`), last = also.pop();
+  return last ? `Comes with ${also.length ? `${also.join(', ')} and ` : ''}${last}.` : '';
+}
+/** How many of Klipper's settings it touches, and how much of what's said below is a guess. */
+function counts(r: Result) {
+  const does = (...what: string[]) => r.config.filter((c) => what.includes(c.action)).length, guesses = [...r.findings, ...r.config].filter((x) => x.known === 'guess').length;
+  const set = does('set', 'add', 'remove'), again = does('recalibrate'), look = does('check');
+  const todo = [set ? `${set} to change` : '', again ? `${again} to calibrate again` : '', look ? `${look} to check` : ''].filter(Boolean).join(', ');
+  return `${todo ? `Klipper's settings: ${todo}.` : "None of Klipper's settings change."} ${guesses ? `${guesses} of the points below ${guesses > 1 ? 'are guesses' : 'is a guess'}.` : ''}`.trim();
 }
 const lines = (l: string[]) => el('ul', {}, ...l.map((t) => el('li', { textContent: t })));
 

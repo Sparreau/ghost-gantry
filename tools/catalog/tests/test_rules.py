@@ -128,3 +128,30 @@ def test_the_standard_printers_trial_builds_go_together(cat):
         b = build.load(paths.PRINTERS / "voron-24" / "what-if" / f"{name}.toml", cat)
         r, _ = workshop.result(b, cat)
         assert r["verdict"]["buildable"], r["verdict"]["text"]
+
+
+# ---- the page's swaps
+
+
+def test_every_swap_of_the_simulated_printer_goes_together(cat):
+    """A click must never fit something the catalog would stop, and each kind lists a name once."""
+    folder = paths.PRINTERS / "voron-24"
+    own = build.load(folder / "parts.toml", cat).swap
+    choices = [(s["kind"], s["name"]) for s in own]
+    for file in sorted((folder / "what-if").glob("*.toml")):
+        b = build.load(file, cat)
+        verdict = workshop.result(b, cat)[0]["verdict"]
+        assert verdict["connects"] and verdict["buildable"], file.name
+        mine = [s for s in b.swap if not s.get("also")]
+        assert mine and all("model" in s for s in mine), file.name
+        choices += [(s["kind"], s["name"]) for s in mine]
+    assert len(choices) == len(set(choices))
+    assert {kind for kind, _ in choices} == {"toolhead", "extruder", "hotend mount", "front idlers", "carriage", "cutter"}
+
+
+def test_each_printhead_takes_only_its_own_hotend(trial, cat):
+    b = build.load(paths.PRINTERS / "voron-24" / "what-if" / "v6.toml", cat)
+    assert b.pieces["hotend"].mount == "sb-hotend-v6"
+    entries = [dict(p.entry, part="phaetus-dragon") if p.id == "hotend" else p.entry for p in b.pieces.values()]
+    wrong = build.assemble(b.path, b.name, b.printer, b.entry, entries, cat, b.base)
+    assert [p["code"] for p in wrong.problems] == ["no-connection"]

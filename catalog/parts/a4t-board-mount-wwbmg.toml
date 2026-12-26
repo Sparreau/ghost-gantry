@@ -8,7 +8,9 @@ mass = { g = 5.9, known = "derived", how = "5.91 cm3 in CAD, printed in ASA with
 
 [cad]
 file = "a4t/A4T - THB Mount - WWBMG.step"
-note = "Not placed yet."
+axes = "x z -y"
+origin = [-8.15, 18.05, -34.8]
+note = "Its hole and slot on 20 mm standoffs on the motor's ears."
 
 [[mounts_to]]
 mount = "motor-back-wwbmg"
@@ -17,6 +19,7 @@ link = "a4t:README.md#L148"
 
 [[offers]]
 mount = "board-36mm"
+at = [8.15, 42.3, 19.52]
 known = "derived"
 how = "Two board holes 43.84 mm apart in A4T - THB Mount - WWBMG.step."
 

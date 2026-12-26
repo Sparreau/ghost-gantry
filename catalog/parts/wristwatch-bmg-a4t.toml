@@ -8,8 +8,11 @@ about = "A4T's own version: Sherpa Mini spacing, tuned for RIDGA v2 gears. This 
 mass = { g = 120, known = "derived", how = "20 g of printed parts from CAD, a 92 g motor like the Galileo 2's and 8 g of gears", check = "Weigh the motor you buy: pancake motors run from 70 to 95 g." }
 
 [cad]
-file = "a4t/A4T - WWBMG - Main_Body [Sherpa-Mini spacing].step"
-note = "Loose parts: not placed yet."
+file = "a4tv2/A4Tv2_assembly/A4Tv2_assembly.step"
+only = ["WW-BMG <1>/"]
+skip = ["Crossbow cutter holder", "Lower Sensor Assembly", "Motion Indicator"]
+origin = [0, 0, 6.6]
+note = "As its designer put it together in A4Tv2's assembly. Its body has a place for one filament sensor."
 
 [[mounts_to]]
 mount = "extruder-sherpa-mini"

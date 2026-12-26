@@ -1,0 +1,7 @@
+# SIM voron-24 with an A4T with a Crossbow cutter and Beefy Front Idlers. The same frame .glb as ../voron24-350.
+
+like = "../voron24-350/frame.toml"
+name = "voron24-350-a4t-crossbow"
+printers = ["voron-24"]
+toolhead = "../toolhead-a4t-crossbow/assembly.toml"
+swap = ["../front-idlers-bfi/assembly.toml"]

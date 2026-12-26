@@ -5,7 +5,7 @@ made = "printed"
 source = "stealthburner"
 tags = ["front-extruder"]
 about = "Voron's standard extruder, with BMG gears and a round 36 mm motor."
-mass = { known = "guess", check = "Weigh it with its motor." }
+mass = { g = 165, known = "derived", how = "61 g of printed parts from CAD in ASA with 1.6 mm walls and 40% infill, and a 92 g motor and 12 g of gears and screws like the Galileo 2's", check = "Weigh it with its motor: pancake motors run from 70 to 95 g." }
 
 [cad]
 file = "stealthburner-cw2.5/Stealthburner_CW2.5_Assembly.step"

@@ -1,0 +1,91 @@
+# The A4T's next version, a prerelease, with a WristWatch G2 extruder and 4015 part fans.
+base = "../parts.toml"
+name = "SIM voron-24, A4Tv2 with WristWatch G2"
+remove = ["printhead", "hotend", "cover", "hotend-fan", "part-fan", "lights", "extruder", "toolboard", "idler-left", "idler-right"]
+
+[[swap]]
+kind = "toolhead"
+name = "A4Tv2"
+model = "voron24-350-a4tv2"
+[[swap]]
+kind = "extruder"
+name = "WristWatch G2"
+also = true
+[[swap]]
+kind = "front idlers"
+name = "Beefy"
+also = true
+[[swap]]
+kind = "hotend mount"
+name = "Bambu-style"
+also = true
+
+[[part]]
+id = "idler-left"
+part = "bfi-24-front-idler-left"
+on = "gantry"
+
+[[part]]
+id = "idler-right"
+part = "bfi-24-front-idler-right"
+on = "gantry"
+
+[[part]]
+id = "body"
+part = "a4tv2-body-bambu-o2-tap"
+on = "carriage"
+
+[[part]]
+id = "hotend"
+part = "bambu-style-hotend"
+on = "body"
+
+[[part]]
+id = "hotend-duct"
+part = "a4tv2-hotend-duct"
+on = "body"
+
+[[part]]
+id = "hotend-fan"
+part = "fan-2510-24v"
+on = "body"
+
+[[part]]
+id = "ducts"
+part = "a4tv2-ducts-4015"
+on = "body"
+
+[[part]]
+id = "part-fan-left"
+part = "fan-4015-peopoly"
+on = "ducts"
+
+[[part]]
+id = "part-fan-right"
+part = "fan-4015-peopoly"
+on = "ducts"
+
+[[part]]
+id = "lights"
+part = "leds-neopixel-3"
+on = "body"
+
+[[part]]
+id = "adapter"
+part = "a4tv2-adapter-wwg2-tap"
+on = "body"
+
+[[part]]
+id = "extruder"
+part = "wristwatch-g2"
+on = "adapter"
+
+[[part]]
+id = "board-mount"
+part = "a4t-board-mount-wwg2"
+on = "extruder"
+
+[[part]]
+id = "toolboard"
+part = "ebb36-v12"
+on = "board-mount"

@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 import trimesh
 
-from travel import Shape, Solid, boxes_apart, gap, inside, limit, sweep, touches
+from travel import Shape, Solid, boxes_apart, gap, inside, limit, pair_by_pair, sweep, touches
 
 
 def box(size, at=(0, 0, 0), name="box"):
@@ -125,3 +125,29 @@ def test_against_a_dense_sample(seed):
                     assert any(abs(x - c[0]) <= h[0] + 1e-9 and abs(y - c[1]) <= h[1] + 1e-9 for c, h in s.blocked)
     else:
         assert s.gap - s.error <= min(grid) and s.gap <= min(grid) + 0.05
+
+
+def test_pair_bound_is_never_more_than_the_real_gap():
+    rng = np.random.default_rng(2)
+    a = Shape([ball(rng.uniform(1, 4), rng.uniform(-10, 10, 3)) for _ in range(6)])
+    b = Shape([ball(rng.uniform(1, 4), rng.uniform(-10, 10, 3) + (28, 0, 0)) for _ in range(6)])
+    parts, helped = {}, 0
+    for _ in range(40):
+        c, h = rng.uniform(-6, 6, 3), rng.uniform(0, 2, 3)
+        least = min(gap(a, b, c + h * rng.uniform(-1, 1, 3)).gap for _ in range(25))
+        least = min(least, *(gap(a, b, c + h * np.array(s)).gap for s in ((-1, 0, 0), (1, 0, 0), (1, 1, 1), (1, -1, -1))))
+        for need in (least * 0.7, least * 0.95, least + 5, np.inf):
+            bound = pair_by_pair(a, b, c, h, need, parts)
+            assert bound <= least + 1e-6
+            helped += bound > boxes_apart(a, b, c, h) + 1e-6
+    assert helped
+
+
+def test_sliding_under_a_panel_beside_something_round_is_quick():
+    # The gap to the panel is 5 mm everywhere. The box of the ring around it is nearer, the ring itself isn't.
+    ring = trimesh.creation.annulus(180, 190, 20)
+    a = one(box((20, 20, 20)))
+    b = one(box((600, 600, 4), (0, 0, 17), "panel"), Solid("ring", ring.vertices + (0, 0, 14), ring.faces))
+    s = sweep(a, b, (-100, -100, 0), (100, 100, 0))
+    assert s.gap == pytest.approx(5, abs=1e-6) and s.near.b == "panel" and s.error <= 0.1
+    assert s.looks < 2000

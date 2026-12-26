@@ -8,7 +8,7 @@ export interface Finding { level: Level; code: string; title: string; why: strin
 export interface ConfigRow { section: string; option: string | null; action: string; from: string | null; to: string | null; why: string; known: Known | null; check?: string }
 export interface Zone { x: [number, number]; y: [number, number] }
 export interface Result {
-  build: { id: string; name: string; trial: boolean; travel: { x: [number, number]; y: [number, number] } };
+  build: { id: string; name: string; trial: boolean; swap?: Swap[]; travel: { x: [number, number]; y: [number, number] } };
   verdict: { buildable: boolean; text: string; known: Known };
   parts: { id: string; part: string; name: string }[];
   findings: Finding[];
@@ -18,15 +18,15 @@ export interface Result {
   changes: { lines: string[] } | null;
 }
 
-/** The catalog/<structure> that draws a build, and what that picture still gets wrong. */
-const MODELS: Record<string, { structure: string; but?: string }> = {
-  'a4t-g2': { structure: 'voron24-350-a4t' },
-  'a4t-stock-idlers': { structure: 'voron24-350-a4t', but: 'The picture has the Beefy front idlers. This build keeps the stock ones.' },
-  'a4t-crossbow': { structure: 'voron24-350-a4t', but: 'The filament cutter and its holder have no 3D model yet, so the picture leaves them out.' },
-};
+/** What a build changes, by kind of part. `also`: it has this one too, but another build is the choice for it. */
+export interface Swap { kind: string; name: string; also?: boolean; model?: string; but?: string }
+/** One line of a kind: the printer's own part, or a build that swaps it. */
+export interface Option { id: string; name: string }
 
 export class Builds {
-  private constructor(readonly real: Result, readonly trials: Result[]) {}
+  readonly real: Result;
+  readonly trials: Result[];
+  private constructor(real: Result, trials: Result[]) { this.real = real; this.trials = trials; }
 
   /** Null if nobody has checked this printer's parts yet. */
   static async load(printer: string): Promise<Builds | null> {
@@ -52,8 +52,21 @@ export class Builds {
     return null;
   }
 
-  /** Its 3D model, or null if there is none. */
-  model(id: string, real: string): { structure: string; but?: string } | null { return id === this.real.build.id ? { structure: real } : MODELS[id] ?? null; }
+  /** Its 3D model, and what that still gets wrong. Null if there is none. */
+  model(id: string, real: string): { structure: string; but?: string } | null {
+    if (id === this.real.build.id) return { structure: real };
+    const s = this.get(id)?.build.swap?.find((x) => x.model);
+    return s ? { structure: s.model!, but: s.but } : null;
+  }
+
+  /** Every kind of part that can be swapped, with its choices. The printer's own comes first. */
+  get kinds(): { kind: string; options: Option[] }[] {
+    const own = new Map((this.real.build.swap ?? []).map((s) => [s.kind, s.name])), out = new Map([...own.keys()].map((k) => [k, [] as Option[]]));
+    for (const r of this.trials) for (const s of r.build.swap ?? []) if (!s.also) out.set(s.kind, [...(out.get(s.kind) ?? []), { id: r.build.id, name: s.name }]);
+    const loose = this.trials.filter((r) => !r.build.swap?.some((s) => !s.also)).map((r) => ({ id: r.build.id, name: nameOf(r) }));
+    if (loose.length) out.set('other builds', loose);
+    return [...out].filter(([, options]) => options.length).map(([kind, options]) => ({ kind, options: [{ id: this.real.build.id, name: own.get(kind) ?? 'None' }, ...options.sort((a, b) => a.name.localeCompare(b.name))] }));
+  }
 }
 
 /** 0 fine, 1 needs a look, 2 likely trouble, 3 doesn't go together. */

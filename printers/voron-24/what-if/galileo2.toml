@@ -1,0 +1,14 @@
+# A Galileo 2 extruder on the printer's own Stealthburner, in place of Clockwork 2.
+base = "../parts.toml"
+name = "SIM voron-24, Galileo 2 extruder"
+remove = ["extruder"]
+
+[[swap]]
+kind = "extruder"
+name = "Galileo 2"
+model = "voron24-350-galileo2"
+
+[[part]]
+id = "extruder"
+part = "galileo2-g2e"
+on = "printhead"

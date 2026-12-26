@@ -1,0 +1,6 @@
+# SIM voron-24 with Ramalama2's front idlers. The same frame .glb as ../voron24-350.
+
+like = "../voron24-350/frame.toml"
+name = "voron24-350-ramalama"
+printers = ["voron-24"]
+swap = ["../front-idlers-ramalama/assembly.toml"]

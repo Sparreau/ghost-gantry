@@ -105,6 +105,14 @@ export const stopPrint = (p: SimPrinter) => ask(p, '/printer/print/cancel', { me
 export const restartKlipper = (p: SimPrinter) => ask(p, '/printer/firmware_restart', { method: 'POST' });
 /** Runs G-code and waits until it's done. */
 export const gcode = (p: SimPrinter, script: string) => ask(p, '/printer/gcode/script', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ script }) });
+/** Its config's own macro for this, which may do more than move the filament. Voron's stock config has none,
+ * and Klipper only grumbles about a command it doesn't know, so then it's plain moves of at most 50 mm:
+ * more than that takes a setting that not every config has. */
+export async function filament(p: SimPrinter, way: 'LOAD' | 'UNLOAD') {
+  const { objects } = await ask(p, '/printer/objects/list') as { objects: string[] }, name = `${way}_FILAMENT`;
+  if (objects.some((o) => o.toUpperCase() === `GCODE_MACRO ${name}`)) return name;
+  return ['SAVE_GCODE_STATE NAME=hands', 'M83', ...(way === 'LOAD' ? ['G1 E50 F240', 'G1 E30 F180'] : ['G1 E-50 F1500']), 'RESTORE_GCODE_STATE NAME=hands'].join('\n');
+}
 /** What the heaters are asked for, in °C, and whether there's a print under way. */
 export interface Heaters { extruder: number; heater_bed: number; printing: boolean }
 export async function heaters(p: SimPrinter): Promise<Heaters> {

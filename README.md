@@ -17,8 +17,8 @@ So you can try a `printer.cfg`, a macro or a whole print, and see what happens, 
   2 min 42 s on a desktop PC.
 - **Break things on purpose:** a clogged nozzle, a slipped belt, a dead heater, a loose thermistor, a print that comes
   off the bed. See what Klipper notices, and what it doesn't.
-- **Swap parts:** what an A4T toolhead or another extruder changes, which lines of your config it needs, and whether
-  it fits.
+- **Swap parts** with one click each: toolhead, extruder, hotend mount, front idlers, carriage or cutter. See whether
+  it fits, which lines of your config it changes, and what's only a guess.
 - **Hold a print against its STL** and see where they differ.
 - **Hear it.** The speaker button plays the motors and fans at their real pitch. How loud and harsh they sound is a guess.
 - **Watch a ten-color printer** change filament with an EMU and Happy Hare.
@@ -51,14 +51,14 @@ need, and builds the simulator and the boards' firmware. After that it takes sec
 
 **The page starts without a printer in it**, and says so. The 3D models are made from CAD that the parts' makers
 publish, and not all of them allow others to pass it on. Double-click **`get-models.cmd`**: it says what it would
-download (about 300 MB), from whom and under which license, asks you, and makes the models. That takes about 15 minutes
+download (about 350 MB), from whom and under which license, asks you, and makes the models. That takes about 30 minutes
 after the download. Then reload the page.
 
 Everything else works without the models: Mainsail, printing and quick looks.
 
 **`stop.cmd`** stops it all. Your G-code files and quick looks are kept.
 
-### The other printer
+### The other printers
 
 `SIM ten-color` is a tall Voron 2.4 with a ten-lane [EMU](https://github.com/DW-Tas/EMU). It's a design: nobody has
 built it. [docs/emu.md](docs/emu.md) says what the simulator found out about it. It's off at first, so it costs
@@ -67,6 +67,9 @@ nothing: choose it on the page and click **Start**. For its models, run this in 
 ```powershell
 .\get-models.cmd ten-color
 ```
+
+`SIM voron-250` is the same Voron 2.4 as `voron-24` in its smallest size, 250 mm. It's off at first too, and
+`.\get-models.cmd voron-250` makes its frame.
 
 ### Print from OrcaSlicer
 

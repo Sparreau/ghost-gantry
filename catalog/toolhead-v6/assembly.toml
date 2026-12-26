@@ -1,0 +1,28 @@
+# Voron's own toolhead with the printhead for a E3D V6. Everything but the printhead and the hotend is
+# ../toolhead-stock's, and so are the axes and the origin. Voron draws every printhead in the same place,
+# nozzle tip at 0, so it takes the same move.
+#
+# Voron's file has no hotend in it. The one here is a stand-in, drawn to the printhead's pocket: the groove a V6 is held by, and its top at 61.5 mm.
+
+name = "toolhead-v6"
+
+[[include]]
+file = "../toolhead-stock/assembly.toml"
+groups = ["tap_fixed", "tap_moving/tap", "tap_moving/stealthburner", "tap_moving/extruder", "tap_moving/electronics"]
+
+[[use]]
+source = "sb-printhead-v6"
+group = "tap_moving/printhead"
+move = [0, 0, -0.49]
+part_id = "sb-printhead-v6"
+finish = { "." = "printed_main" }
+split = { "." = ["Printhead rear", "Printhead front"] }
+
+[[use]]
+source = "made"
+file = "v6-hotend"
+group = "tap_moving/hotend"
+move = [0, 0, -0.49]
+part_id = "e3d-v6"
+finish = { "Heat sink" = "aluminum", "Heat break" = "steel", "Heater cartridge" = "steel", "Heater" = "metal", "Nozzle" = "brass" }
+note = "Stand-in: drawn to the printhead's pocket"
