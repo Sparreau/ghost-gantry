@@ -89,7 +89,7 @@ export async function start(onProgress: (text: string) => void = () => {}) {
   stand(0); printer.enter(scene);
 
   const leds = new ToolheadLights(rig, materials.diffuser, CASTERS), caseLight = new CaseLight(CASTERS);
-  caseLight.attach(rig.root, spot.max.y); caseLight.update();
+  caseLight.attach(rig.root, spot.max.y, printer.structure.corners); caseLight.update();
   for (const l of Object.values(room.lights)) (l.shadow.camera as THREE.Camera).layers.set(CASTERS);
 
   onProgress('Lighting');
@@ -275,7 +275,7 @@ export async function start(onProgress: (text: string) => void = () => {}) {
       // The same view of the new one: doors, tipping and the body the camera rides on.
       enclosure.set(box!.state, box!.tipped > 0.5); enclosure.jump();
       stand(0); next.enter(scene); stand(enclosure.tipped); standing.copy(rig.axes.matrixWorld);
-      print.moveTo(rig.axes); leds.attach(rig); caseLight.attach(rig.root, spot.max.y);
+      print.moveTo(rig.axes); leds.attach(rig); caseLight.attach(rig.root, spot.max.y, printer.structure.corners);
       const hello = source()?.hello; if (hello) rig.hello(hello);
       if (state) { rig.update(state, { step: 0, camera }); next.changer?.update(state.changer, state.motors, state.leds); }
       // A view of what the other one doesn't have would show an empty bench.
