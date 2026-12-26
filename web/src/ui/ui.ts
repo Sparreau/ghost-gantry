@@ -35,6 +35,8 @@ export interface UiHooks {
   setMood(name: string): void;
   setLeds(on: boolean): void;
   setCaseLight(on: boolean): void;
+  /** The speaker, and how loud, 0 to 1. */
+  setSound(on: boolean, volume: number): void;
   takePhoto(): void;
   leavePhoto(): void;
   savePhoto(): void;
@@ -67,7 +69,7 @@ export interface UiHooks {
   looking(on: boolean): void;
 }
 
-export interface UiStart { quality: Quality; look: Look; printer: string; compare: ComparePanel }
+export interface UiStart { quality: Quality; look: Look; sound: { on: boolean; volume: number }; printer: string; compare: ComparePanel }
 
 /** What the page knows about the moment it shows. */
 export interface Status {
@@ -193,7 +195,7 @@ export class Ui {
     this.slide = el('input', { type: 'range', min: '0', max: '1', step: '0.005', value: '0', id: 'explode', oninput: () => hooks.explode(Number(this.slide.value)) });
     const explode = el('label', { className: 'slider', htmlFor: 'explode' }, el('span', { textContent: 'Take apart' }), this.slide);
     const { shoot } = this; shoot.onclick = () => hooks.takePhoto();
-    const dock = el('div', { className: 'dock' }, this.transport, el('div', { className: 'line' }, views, box, explode, shoot));
+    const dock = el('div', { className: 'dock' }, this.transport, el('div', { className: 'line' }, views, box, explode, this.speaker(start.sound), shoot));
 
     // Settings.
     const quality = el('select', { id: 'quality', onchange: () => hooks.setQuality(quality.value as Quality) },
@@ -237,6 +239,16 @@ export class Ui {
     addEventListener('pointerdown', (e) => { if (settings.open && !settings.contains(e.target as Node)) settings.open = false; if (!top.contains(e.target as Node)) unfold(false); });
   }
   private printButton: HTMLButtonElement;
+  /** A button, and how loud while it's on. Browsers keep a page silent until it's clicked or a key is pressed. */
+  private speaker(start: { on: boolean; volume: number }) {
+    let on = start.on;
+    const loud = el('input', { type: 'range', min: '0', max: '1', step: '0.05', value: String(start.volume), 'aria-label': 'Volume', oninput: () => this.hooks.setSound(on, Number(loud.value)) });
+    const button = el('button', { type: 'button', className: 'round', onclick: () => { on = !on; show(); this.hooks.setSound(on, Number(loud.value)); } });
+    const show = () => { loud.hidden = !on; button.replaceChildren(icon(on ? 'loud' : 'quiet')); button.setAttribute('aria-pressed', String(on)); button.setAttribute('aria-label', 'Sound'); button.title = on ? 'Turn the sound off' : "Hear the motors and fans. Their pitch is real, their loudness is a guess."; };
+    const box = el('div', { className: 'slider sound', role: 'group', 'aria-label': 'Sound' }, button, loud); show();
+    if (on) for (const what of ['pointerdown', 'keydown'] as const) addEventListener(what, () => { if (on) this.hooks.setSound(true, Number(loud.value)); }, { once: true });
+    return box;
+  }
   private settings: HTMLDetailsElement;
   private ask = el('dialog', { className: 'ask' });
 

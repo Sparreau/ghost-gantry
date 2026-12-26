@@ -21,5 +21,5 @@
     },
     "typeRoots": ["./node_modules/@types", "./node_modules"]
   },
-  "include": ["*.mts", "*.ts", "sim", "src", "tools", "../src/live", "../src/rig", "../src/quicklook", "../src/beads", "../server"]
+  "include": ["*.mts", "*.ts", "sim", "src", "tools", "../src/live", "../src/sound/*.test.ts", "../src/sound/synth.ts", "../src/sound/listen.ts", "../src/rig", "../src/quicklook", "../src/beads", "../server"]
 }

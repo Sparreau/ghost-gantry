@@ -215,6 +215,7 @@ reads, and lists every mismatch.
  "build": "voron-24", "structure": "voron24-350", "units": {"length": "mm", "temp": "C", "time": "s"},
  "t": 812.4, "motors": ["stepper_x", "..."], "heaters": ["extruder", "heater_bed"],
  "sensors": ["extruder", "heater_bed", "chamber"], "fans": ["fan", "hotend_fan"],
+ "fan_rps": {"fan": 110.0, "hotend_fan": 200.0},
  "leds": {"sb_leds": 3}, "displays": {"mini12864": [128, 64]},
  "corners": [[-60, -10], [-60, 400], [390, 400], [390, -10]],
  "beads": {"plate": 2, "count": 51234}, "history": 300, "controls": ["stop", "load_filament"]}
@@ -273,8 +274,10 @@ reads, and lists every mismatch.
   `[{"name": "loose_belt", "title": "Loose X/Y belts", "on": false}]`.
 - `drivers`, optional: each motor's driver, `{"stepper_x": {"on": true, "run": 0.79, "hold": 0.79,
   "microsteps": 32, "trouble": null}}`. Amps RMS as its registers are set; `trouble` is a sentence.
-- `temps`, `targets`, `fans`, `leds`, `displays`, `tools`, `mixes`, `changer`, `parts`, `pace`, `faults`,
-  `drivers`, `print` and `plate` may be left out when they haven't changed since the last frame on this
+- `tones`, only if the build has a beeper: what each plays, in hertz, or 0: `{"beeper": 1760.0}`. A beep
+  shorter than the time between two frames can be missed.
+- `temps`, `targets`, `fans`, `leds`, `displays`, `tones`, `tools`, `mixes`, `changer`, `parts`, `pace`,
+  `faults`, `drivers`, `print` and `plate` may be left out when they haven't changed since the last frame on this
   connection. The first frame has everything.
 - `track`, optional but wanted: positions between frames, for smooth slow motion. At 300 mm/s and
   5,000 mm/s², 16 ms between points cuts corners by up to 0.17 mm; 2 ms brings it to 0.003 mm.
@@ -552,6 +555,23 @@ with its filament as far as the tip has come (`tubes`, written by `emu/make_lane
   `node tools/timing.mjs` measures frame time by quality, with a big print if asked. All take
   `local/gpu.lock`. `web/mock` has a simulator without firmware for trying the page:
   `node server.mts --port 28290`.
+
+## Sound (`web/src/sound/`)
+
+The page makes the sound itself, from the same frames as the picture. There are no recordings.
+
+- **Pitch is worked out.** A 1.8 degree stepper hums at 50 times its turns per second, so 1.25 Hz for each mm/s of belt on
+  a Voron 2.4. `History.turned` gives the rotor angles between frames. A fan's blades pass at 7 times its turns; the 7 is a `GUESS`.
+  `fan_rps` in `hello` gives its top speed, and `tones` in a frame the beepers.
+- **Loudness and tone are guesses**, made without a recording to compare with. The numbers are at the top of `synth.ts`.
+- `listen.ts` turns each picture's stretch of time into a `Block`. `synth.ts` plays blocks, in the browser's audio thread
+  through `worklet.ts`, and in Node for the tests. It keeps two pictures' worth waiting, so sound is about 0.05 s late.
+- It follows the time slider: slower is lower, and paused is silent. Quick looks and hidden pages are silent.
+- After an emergency stop the motors go silent, but the hotend fan runs at full speed, as Klipper sets it to.
+- Voron's own config leaves the display's buzzer out. An `[output_pin beeper]` on `EXP1_1` turns it on.
+- Measured in the page with SIM voron-24, 2026-12-26: X, Z and one motor alone at 88 to 265 Hz, and the beeper at 1760 Hz, all within
+  0.1%; a motor last heard about 0.1 s after the emergency stop. Making the sound takes 1.5% of a processor core, and
+  the page 0.03 ms a picture.
 
 ## Comparing a print with its model (`web/src/compare/`)
 

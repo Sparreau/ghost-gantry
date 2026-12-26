@@ -23,9 +23,9 @@ const BEAD_MAGIC: u32 = 0x4441_4542; // "BEAD"
 const BEADS_PER_MESSAGE: usize = 32_000;
 /// Left out of a frame when they're as they were in the one before. `mixes` and `changer` come from
 /// machines with a filament changer.
-const ONLY_CHANGES: [&str; 13] = [
+const ONLY_CHANGES: [&str; 14] = [
     "temps", "targets", "fans", "leds", "displays", "tools", "print", "plate", "mixes", "changer",
-    "pace", "faults", "drivers",
+    "pace", "faults", "drivers", "tones",
 ];
 
 pub fn serve(listener: TcpListener, hub: Arc<Hub>, commands: Sender<Command>) {

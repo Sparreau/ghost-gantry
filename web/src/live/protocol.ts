@@ -17,6 +17,8 @@ export interface Hello {
   heaters: string[];
   sensors: string[];
   fans: string[];
+  /** Turns per second of each fan at full speed. */
+  fan_rps?: Record<string, number>;
   leds: Record<string, number>;
   displays: Record<string, [number, number]>;
   /** What `load_filament` takes, and each one's usual nozzle temperature. */
@@ -75,6 +77,8 @@ export interface Frame {
   fans?: Record<string, number>;
   leds?: Record<string, RGBW[]>;
   displays?: Record<string, DisplayPicture>;
+  /** Hertz of each beeper, or 0. Left out if there is none. */
+  tones?: Record<string, number>;
   print?: PrintStatus;
   tools?: Record<string, Tool>;
   /** With a filament changer: colors of plastic that is part old, part new, by a bead's tool number, from 16. */

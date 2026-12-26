@@ -160,6 +160,12 @@ type = "uc1701"
 name = "mini12864"
 pins = { cs = "octopus:PE9", sclk = "octopus:PA5", mosi = "octopus:PA7", miso = "octopus:PA6", a0 = "octopus:PE10", reset = "octopus:PE12" }
 
+# The display board's buzzer. Silent until printer.cfg has an [output_pin beeper], which Voron's own leaves out.
+[[devices]]
+type = "beeper"
+name = "beeper"
+pins = { pwm = "octopus:PE8" }
+
 [[devices]]
 type = "encoder"
 name = "knob"

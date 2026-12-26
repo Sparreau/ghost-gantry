@@ -153,6 +153,7 @@ fn publish(
         structure: build.printer.structure.clone(),
         leds: build.devices_of("neopixel"),
         displays: build.devices_of("uc1701"),
+        beepers: build.devices_of("beeper"),
         drivers: build.devices_of("tmc2209"),
         parts,
     };

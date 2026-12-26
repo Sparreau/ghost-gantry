@@ -32,6 +32,7 @@ pub struct Moment {
     pub beads: Option<BeadSnapshot>,
     leds: Arc<Value>,
     displays: Arc<Value>,
+    tones: Arc<Value>,
     drivers: Arc<Value>,
     faults: Arc<Value>,
     tools: Arc<Value>,
@@ -52,6 +53,9 @@ impl Moment {
         f.insert("type".into(), "frame".into());
         f.insert("leds".into(), (*self.leds).clone());
         f.insert("displays".into(), (*self.displays).clone());
+        if self.tones.as_object().is_some_and(|t| !t.is_empty()) {
+            f.insert("tones".into(), (*self.tones).clone());
+        }
         f.insert("drivers".into(), (*self.drivers).clone());
         f.insert("faults".into(), (*self.faults).clone());
         f.insert("tools".into(), (*self.tools).clone());
@@ -132,6 +136,7 @@ pub struct About {
     pub structure: Option<String>,
     pub leds: Vec<String>,
     pub displays: Vec<String>,
+    pub beepers: Vec<String>,
     /// The motor drivers, each named after its motor.
     pub drivers: Vec<String>,
     /// None if the printer has no list of parts: then none can be swapped.
@@ -240,6 +245,13 @@ fn statuses(bus: &Bus, names: &[String]) -> Value {
     Value::Object(names.iter().filter_map(status).collect())
 }
 
+/// The tone each beeper plays, in hertz, or 0.
+fn tones(bus: &Bus, names: &[String]) -> Value {
+    let all = statuses(bus, names).as_object().cloned().unwrap_or_default();
+    let hz = |s: &Value| (s["hz"].as_f64().unwrap_or(0.0) * 10.0).round() / 10.0;
+    Value::Object(all.iter().map(|(name, s)| (name.clone(), json!(hz(s)))).collect())
+}
+
 /// What each motor's driver is set to, and what's wrong with it.
 fn drivers(bus: &Bus, names: &[String]) -> Value {
     let hundredths = |amps: &Value| json!(amps.as_f64().map(|a| (a * 100.0).round() / 100.0));
@@ -276,6 +288,8 @@ pub fn introduce(
 ) -> Map<String, Value> {
     let (names, [front_left, rear_right]) = (m.names(), m.config().gantry.corners);
     let ([left, front], [right, rear]) = (front_left, rear_right);
+    let top_speeds: Map<String, Value> =
+        m.config().fans.iter().map(|f| (f.name.clone(), json!(f.max_rps))).collect();
     let hello = json!({
         "type": "hello",
         "protocol": 1,
@@ -288,6 +302,7 @@ pub fn introduce(
         "heaters": names.heaters,
         "sensors": names.sensors,
         "fans": names.fans,
+        "fan_rps": top_speeds,
         "corners": [[left, front], [left, rear], [right, rear], [right, front]],
         "beads": {"plate": 0, "count": 0},
     });
@@ -381,6 +396,7 @@ impl Publisher {
             beads: Some(beads),
             leds: Arc::new(statuses(bus, &self.about.leds)),
             displays: self.displays.clone(),
+            tones: Arc::new(tones(bus, &self.about.beepers)),
             drivers: self.drivers.clone(),
             faults: Arc::new(faults),
             tools: Arc::new(json!(self.tools)),
@@ -407,6 +423,7 @@ impl Publisher {
                 beads: None,
                 leds: moment.leds.clone(),
                 displays: moment.displays.clone(),
+                tones: moment.tones.clone(),
                 drivers: moment.drivers.clone(),
                 faults: moment.faults.clone(),
                 tools: moment.tools.clone(),
@@ -555,6 +572,7 @@ mod tests {
             structure: None,
             leds: build.devices_of("neopixel"),
             displays: build.devices_of("uc1701"),
+            beepers: build.devices_of("beeper"),
             drivers: build.devices_of("tmc2209"),
             parts: parts.ok(),
         };
@@ -575,6 +593,7 @@ mod tests {
         let hello = p.hub.hello();
         assert_eq!(hello["leds"], json!({"fysetc_mini12864": 3, "sb_leds": 3}));
         assert_eq!(hello["displays"], json!({"mini12864": [128, 64]}));
+        assert_eq!(hello["fan_rps"]["hotend_fan"], json!(200.0));
         let corners = json!([[-60.0, -10.0], [-60.0, 400.0], [390.0, 400.0], [390.0, -10.0]]);
         assert_eq!(hello["corners"], corners);
         assert_eq!(hello["motors"].as_array().unwrap().len(), 7);
@@ -592,6 +611,7 @@ mod tests {
         let all = p.hub.after(None);
         assert_eq!(all.len(), 10);
         assert_eq!(all[9].frame(&p.hub.names)["t"], json!(0.144));
+        assert_eq!(all[9].frame(&p.hub.names)["tones"], json!({"beeper": 0.0}));
         let news = p.hub.after(Some(4 * FRAME_NS));
         assert_eq!(news.len(), 5);
         let samples: usize = news.iter().map(|m| m.snapshot.track.len()).sum();

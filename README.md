@@ -20,6 +20,7 @@ So you can try a `printer.cfg`, a macro or a whole print, and see what happens, 
 - **Swap parts:** what an A4T toolhead or another extruder changes, which lines of your config it needs, and whether
   it fits.
 - **Hold a print against its STL** and see where they differ.
+- **Hear it.** The speaker button plays the motors and fans at their real pitch. How loud and harsh they sound is a guess.
 - **Watch a ten-color printer** change filament with an EMU and Happy Hare.
 
 ## What it can't tell you
@@ -155,7 +156,7 @@ bash tools/rust.sh cargo test --release --workspace
 
 Run these in Git Bash. The second builds the boards' firmware, which the simulator's tests need. The page's are in `web/mock` (`npm ci`, then `npm test`), the catalog's in `tools/catalog`
 (`uv run pytest`). `uv run --no-project python tests/run_test.py voron-24` prints a cube from start to end.
-`uv run --no-project --with pytest pytest tests/test_build_files.py` compares a printer's config with its
+`uv run --no-project python tests/test_build_files.py` compares a printer's config with its
 `build.toml`, pin by pin.
 
 ## License and credits

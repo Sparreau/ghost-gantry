@@ -34,6 +34,7 @@ import { NoModels } from '../model/load';
 import { NOTHING, PRINTERS, diskTrouble, fileStart, jobInfo, printFile, restartKlipper, startCommand, stopPrint, whatItDoes, type Doing, type JobInfo, type SimPrinter } from './printers';
 import { offMiddle, VIEWS, viewsOf, type View } from './views';
 import { Ui, type Look } from '../ui/ui';
+import { Sound } from '../sound/sound';
 
 const remember = <T,>(key: string, fallback: T): T => { try { return { ...fallback, ...JSON.parse(localStorage.getItem(key) ?? '{}') }; } catch { return fallback; } };
 
@@ -49,6 +50,7 @@ export async function start(onProgress: (text: string) => void = () => {}) {
   const renderer = new THREE.WebGPURenderer({ antialias: false, powerPreference: 'high-performance', requiredLimits, trackTimestamp: q.has('timing') } as any);
   const camera = new THREE.PerspectiveCamera(26, 1, 0.02, 12);
   const asked = (q.get('q') as Quality) ?? (localStorage.getItem('quality') as Quality), quality: Quality = PRESETS[asked] ? asked : 'high';
+  const heard = remember('sound', { on: false, volume: 0.6 }), sound = new Sound(heard.volume);
   const pixels = (v: Quality) => (q.has('pixels') ? Number(q.get('pixels')) : PRESETS[v].pixels) * 1e6;
   const fit = new Fit(window, renderer, camera, pixels(quality));
   outputSettings(renderer);
@@ -491,6 +493,10 @@ export async function start(onProgress: (text: string) => void = () => {}) {
     setMood: (name) => sim.setMood(name),
     setLeds: (on) => { leds.on = on; live.disturb(true); },
     setCaseLight: (on) => { caseLight.on = on; },
+    setSound: (on, volume) => {
+      localStorage.setItem('sound', JSON.stringify({ on, volume })); sound.setVolume(volume);
+      if (on !== sound.wanted) sound.turn(on).catch((e) => { console.error(e); ui.say("The sound didn't start"); });
+    },
     takePhoto: () => void setMode('photo').catch((e) => { console.error(e); void setMode('live'); }),
     leavePhoto: () => void setMode('live'),
     savePhoto: () => void photo.save(`sim-${which.id}`),
@@ -533,7 +539,7 @@ export async function start(onProgress: (text: string) => void = () => {}) {
       open: openQuick, make: (f) => void makeQuick(f), cancel: () => void cancelQuick(),
       leave: () => connect(PRINTERS.find((p) => p.id === which.id)!), seek: (t) => { if (quick) { quick.playback.seek(t); quick.playback.pause(); } },
     },
-  }, { quality: live.quality, look: looks, printer: which.id, compare: new ComparePanel(compare) });
+  }, { quality: live.quality, look: looks, sound: heard, printer: which.id, compare: new ComparePanel(compare) });
 
   mount(first);
   goTo(views[q.get('view') ?? ''] ? q.get('view')! : 'printer', true);
@@ -613,6 +619,7 @@ export async function start(onProgress: (text: string) => void = () => {}) {
       if (quick) s.leds = leds.printing;   // not in the file, and the nozzle would be in the dark
       rig.update(s, { step, camera });
       const beside = printer.changer?.update(s.changer, s.motors, s.leds); if (beside === 'moved') changed = true; else if (beside) live.flicker();
+      if (!held) sound.follow(source(), now);
       if (print.show(held ? s.beads : source().beadsToShow(s), s)) changed = true;
       if (!quick && lastXyz && Math.abs(step) > 1e-4) { const v = Math.hypot(s.xyz[0] - lastXyz[0], s.xyz[1] - lastXyz[1], s.xyz[2] - lastXyz[2]) / Math.abs(step); speed += (Math.min(v, 2000) - speed) * (1 - Math.exp(-Math.abs(step) * 5)); }
       lastXyz = [s.xyz[0], s.xyz[1], s.xyz[2]];
@@ -657,6 +664,7 @@ export async function start(onProgress: (text: string) => void = () => {}) {
     /** Shows a kept moment and stays there, or with null goes back to playing. */
     hold(t: number | null, step = 0) { held = t === null ? null : { t, step }; },
     get frames() { return last; },
+    sound,
     setMood(name: string) { room.setMood(MOODS[name]); relight(); live.disturb(true); },
     ready: true,
   };

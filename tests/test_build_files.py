@@ -149,7 +149,9 @@ class Checks:
         self.assertEqual(wrong, [])
         # Nothing extra: a pin left over from another printer's file would show up here.
         chips = {pin for pin in wired if pin.endswith(":ADC_TEMPERATURE")}
-        self.assertEqual(set(wired) - chips, set(seen))
+        # But a display's buzzer is there even if the config leaves it out, as Voron's own does.
+        unused = {pin for pin, (d, _) in wired.items() if d["type"] == "beeper"} - set(seen)
+        self.assertEqual(set(wired) - chips - unused, set(seen))
         self.assertEqual({p.partition(":")[0] for p in chips}, set(b.data["boards"]))
         print(f"      {b.name}: {len(seen)} pins in the config, {len(b.devices)} devices")
 

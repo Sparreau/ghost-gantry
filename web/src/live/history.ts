@@ -18,6 +18,8 @@ export interface LiveState {
   fanRun: Record<string, number>;
   leds: Record<string, RGBW[]>;
   displays: Record<string, DisplayPicture>;
+  /** Hertz of each beeper, or 0. */
+  tones: Record<string, number>;
   print: PrintStatus;
   /** What each tool number holds, or last held on this plate. */
   tools: Record<string, Tool>;
@@ -120,6 +122,7 @@ export class History {
   private readonly slow: Ring;
   private readonly leds = new Changes<Record<string, RGBW[]>>();
   private readonly displays = new Changes<Record<string, DisplayPicture>>();
+  private readonly tones = new Changes<Record<string, number>>();
   private readonly print = new Changes<PrintStatus>();
   private readonly tools = new Changes<Record<string, Tool>>();
   private readonly changer = new Changes<ChangerFrame>();
@@ -136,7 +139,7 @@ export class History {
     const zeros = (names: readonly string[]) => Object.fromEntries(names.map((n) => [n, 0]));
     this.out = {
       t: 0, motors: zeros(this.motors), xyz: new Float64Array(3), gantry: new Float64Array(4), tap: 0, temps: zeros(this.sensors), targets: zeros(this.heaters),
-      fans: zeros(this.fans), fanRun: zeros(this.fans), leds: {}, displays: {}, print: { state: 'unknown' }, tools: {}, changer: null, drivers: {}, plate: 0, beads: 0, laying: null, moved: null,
+      fans: zeros(this.fans), fanRun: zeros(this.fans), leds: {}, displays: {}, tones: {}, print: { state: 'unknown' }, tools: {}, changer: null, drivers: {}, plate: 0, beads: 0, laying: null, moved: null,
     };
   }
 
@@ -183,6 +186,7 @@ export class History {
     if (f.plate !== undefined) K.plate = f.plate;
     if (f.leds) { K.leds = { ...K.leds, ...f.leds }; this.leds.push(f.t, K.leds); }
     if (f.displays) { K.displays = { ...K.displays, ...f.displays }; this.displays.push(f.t, K.displays); }
+    if (f.tones) this.tones.push(f.t, f.tones);
     if (f.print) this.print.push(f.t, f.print);
     if (f.tools) this.tools.push(f.t, f.tools);
     if (f.changer) this.changer.push(f.t, f.changer);
@@ -207,7 +211,7 @@ export class History {
     }
     if ((this.stats.frames & 1023) === 0) {
       const old = this.oldest;
-      this.leds.forget(old); this.displays.forget(old); this.print.forget(old); this.tools.forget(old); this.changer.forget(old); this.drivers.forget(old);
+      this.leds.forget(old); this.displays.forget(old); this.tones.forget(old); this.print.forget(old); this.tools.forget(old); this.changer.forget(old); this.drivers.forget(old);
     }
     return true;
   }
@@ -261,11 +265,23 @@ export class History {
     for (const n of this.fans) { S.fanRun[n] = E[c0 + c] + (E[c1 + c] - E[c0 + c]) * v; c++; }
     S.leds = this.leds.at(t) ?? S.leds;
     S.displays = this.displays.at(t) ?? S.displays;
+    S.tones = this.tones.at(t) ?? S.tones;
     S.print = this.print.at(t) ?? S.print;
     S.tools = this.tools.at(t) ?? S.tools;
     S.changer = this.changer.at(t) ?? S.changer;
     S.drivers = this.drivers.at(t) ?? S.drivers;
     return S;
+  }
+
+  /** What `sample` gave last. */
+  get shown(): LiveState { return this.out; }
+
+  /** Every motor's angle at `t`, then how far Tap is lifted. Leaves what `sample` gave alone. */
+  turned(t: number, out: Float64Array): void {
+    const F = this.fast, D = F.data, i = F.find(Math.min(this.newest, Math.max(this.oldest, t))), a = F.at(i), b = i + 1 < F.count ? F.at(i + 1) : a;
+    const u = D[b] > D[a] ? Math.min(1, Math.max(0, (t - D[a]) / (D[b] - D[a]))) : 0, n = this.motors.length;
+    for (let k = 0; k < n; k++) out[k] = D[a + 9 + k] + (D[b + 9 + k] - D[a + 9 + k]) * u;
+    out[n] = D[a + 8] + (D[b + 8] - D[a + 8]) * u;
   }
 
   /** A few numbers over the whole buffer, for drawing a scrub bar. */

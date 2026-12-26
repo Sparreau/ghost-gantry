@@ -125,7 +125,7 @@ export class MockServer {
     const m = this.machine;
     return {
       type: 'hello', protocol: 1, session: this.session, printer: 'SIM mock-voron', build: 'mock', structure: this.options.structure ?? 'voron24-330', units: { length: 'mm', temp: 'C', time: 's' },
-      t: round(m.t, 1e6), motors: MOTORS, heaters: ['extruder', 'heater_bed'], sensors: ['extruder', 'heater_bed', 'chamber'], fans: FANS,
+      t: round(m.t, 1e6), motors: MOTORS, heaters: ['extruder', 'heater_bed'], sensors: ['extruder', 'heater_bed', 'chamber'], fans: FANS, fan_rps: Object.fromEntries(FANS.map((f) => [f, 100])),
       leds: { sb_leds: 3, fysetc_mini12864: 3, caselight: 1 }, displays: { mini12864: [128, 64] }, corners: CORNERS,
       beads: { plate: m.plate, count: m.beads.length }, history: this.options.history ?? 120,
       controls: ['stop', 'load_filament', 'unload_filament', 'change_plate', 'clear_bed', 'device', 'fault', 'swap_part', 'mock'],
@@ -141,6 +141,7 @@ export class MockServer {
       temps: { extruder: round(m.temps.extruder, 100), heater_bed: round(m.temps.heater_bed, 100), chamber: round(m.temps.chamber, 100) },
       targets: { ...m.targets }, fans: Object.fromEntries(FANS.map((f) => [f, round(m.fans[f], 1000)])), leds: m.leds,
       displays: { mini12864: { width: 128, height: 64, on: true, contrast: 63, pixels: m.picture } },
+      tones: { beeper: 0 },
       print: { state: m.state, file: 'twisted-vase', progress: round(m.progress, 1e4), message: m.message, stage: m.stage, layer: m.layerNumber },
       drivers: Object.fromEntries(MOTORS.map((n) => [n, { on: true, run: 0.8, hold: 0.8, microsteps: 32, trouble: null }])), faults: this.faults,
       tools: m.tools, parts: this.parts, pace: this.options.speed ?? 1, beads: m.beads.length, plate: m.plate,
@@ -265,7 +266,7 @@ export class MockServer {
     if (m.t < c.next || m.t <= c.sent) return;
     if (c.socket.bufferedAmount > 4e6) return; // it can't keep up: skip frames, never beads
     const f = this.whole();
-    for (const k of ['temps', 'targets', 'fans', 'leds', 'displays', 'print', 'tools', 'parts', 'pace', 'faults', 'drivers', 'plate'] as const) {
+    for (const k of ['temps', 'targets', 'fans', 'leds', 'displays', 'print', 'tools', 'parts', 'pace', 'faults', 'drivers', 'tones', 'plate'] as const) {
       const s = JSON.stringify(f[k]);
       if (c.last[k] === s) delete f[k]; else c.last[k] = s;
     }

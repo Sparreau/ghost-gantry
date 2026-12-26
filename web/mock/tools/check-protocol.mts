@@ -115,6 +115,7 @@ export async function checkProtocol(url: string, o: CheckOptions = {}): Promise<
     digits = Math.max(digits, String(f.t).length);
     names('motors', f.motors, H.motors, true); names('temps', f.temps, H.sensors, i === 0); names('targets', f.targets, H.heaters, i === 0); names('fans', f.fans, H.fans, i === 0);
     names('leds', f.leds, Object.keys(H.leds), i === 0); names('displays', f.displays, Object.keys(H.displays), i === 0);
+    if (f.tones && !Object.values(f.tones).every((v) => number(v) && v >= 0)) bad('a beeper has no tone', f.tones);
     if (Object.values(f.motors).some((v) => !number(v))) bad('a motor angle is not a number', f.motors);
     if (f.xyz?.length !== 3 || !f.xyz.every(number)) bad('xyz is not three numbers', f.xyz);
     if (f.gantry?.length !== 4 || !f.gantry.every(number)) bad('gantry is not four numbers', f.gantry);

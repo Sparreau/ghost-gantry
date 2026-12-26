@@ -37,7 +37,7 @@ export class Timeline implements Past {
     this.print = { state: 'printing', file: header.made?.gcode.name ?? '', progress: 0, message: '', stage: '' };
     this.out = {
       t: 0, motors: Object.fromEntries(header.motors.map((m) => [m, 0])), xyz: new Float64Array(3), gantry: new Float64Array(4), tap: 0,
-      temps: {}, targets: {}, fans: {}, fanRun: {}, leds: {}, displays: {}, print: this.print, tools: {}, changer: null, drivers: {}, plate: 0, beads: 0, laying: null, moved: null,
+      temps: {}, targets: {}, fans: {}, fanRun: {}, leds: {}, displays: {}, tones: {}, print: this.print, tools: {}, changer: null, drivers: {}, plate: 0, beads: 0, laying: null, moved: null,
     };
   }
 
