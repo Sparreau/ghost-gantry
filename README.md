@@ -1,5 +1,9 @@
 <h1 align="center"><img src="brand/banner.png" alt="Ghost Gantry: a Voron 2.4 that isn't there, running the Klipper that is" width="100%"></h1>
 
+https://github.com/user-attachments/assets/c7149337-0edd-4ef3-bdac-c60482cfec46
+
+<p align="center"><em>Turn the sound on.</em></p>
+
 Ghost Gantry simulates a 3D printer on your PC, down to its circuit boards, and shows it in a 3D workshop in
 your browser. The software isn't simulated: it's the real Klipper, Moonraker and Mainsail, and the boards run
 Klipper's own firmware code. Only the electronics around it and the machine itself are made up: motors, belts,
