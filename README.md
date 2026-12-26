@@ -1,6 +1,6 @@
 <h1 align="center"><img src="brand/banner.png" alt="Ghost Gantry: a Voron 2.4 that isn't there, running the Klipper that is" width="100%"></h1>
 
-https://github.com/user-attachments/assets/c7149337-0edd-4ef3-bdac-c60482cfec46
+https://github.com/user-attachments/assets/65ee4c09-a47a-43e6-9b80-b3983708a7b7
 
 <p align="center"><em>Turn the sound on.</em></p>
 
