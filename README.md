@@ -1,6 +1,4 @@
-# Ghost Gantry
-
-**A Voron 2.4 that isn't there, running the Klipper that is.**
+<h1 align="center"><img src="brand/banner.png" alt="Ghost Gantry: a Voron 2.4 that isn't there, running the Klipper that is" width="100%"></h1>
 
 Ghost Gantry simulates a 3D printer on your PC, down to its circuit boards, and shows it in a 3D workshop in
 your browser. The software isn't simulated: it's the real Klipper, Moonraker and Mainsail, and the boards run
@@ -8,6 +6,28 @@ Klipper's own firmware code. Only the electronics around it and the machine itse
 heaters, thermistors, a gantry that can sag, a Tap that gets pushed, and plastic, bead by bead.
 
 So you can try a `printer.cfg`, a macro or a whole print, and see what happens, without a printer.
+
+<p align="center"><img src="docs/images/vase.webp" alt="A time lapse of a vase being printed on the simulated printer" width="800"><br>
+<em>Nothing was melted in the making of this vase. 1.2 million beads, shown in the page as Klipper laid them.</em></p>
+
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><img src="docs/images/page.jpg" alt="The page: the printer on its bench, with its state and controls" width="100%"><br><b>A whole printer in your browser.</b> Fly around it, open it, look inside</td>
+<td width="50%" align="center" valign="top"><img src="docs/images/nozzle.jpg" alt="Close-up of the nozzle over a print" width="100%"><br><b>Every bead.</b> Pause, rewind, and look from anywhere</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><img src="docs/images/swap.jpg" alt="The panel with parts to swap" width="100%"><br><b>Swap parts.</b> Whether they fit, and what they change in your config</td>
+<td width="50%" align="center" valign="top"><img src="docs/images/apart.jpg" alt="The toolhead taken apart" width="100%"><br><b>Take it apart</b> with a slider</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><img src="docs/images/faults.jpg" alt="The list of things to break" width="100%"><br><b>Break it on purpose</b> and see what Klipper notices</td>
+<td width="50%" align="center" valign="top"><img src="docs/images/compare.jpg" alt="A printed gear, colored by its distance from the STL" width="100%"><br><b>Hold a print against its STL</b> and see where they differ</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><img src="docs/images/gears.jpg" alt="The extruder's gears, seen through its motor" width="100%"><br><b>See through it.</b> The extruder's gears turn as Klipper steps its motor</td>
+<td width="50%" align="center" valign="top"><img src="docs/images/ten-color.jpg" alt="The ten-color printer with its filament changer" width="100%"><br><b>Ten colors,</b> with an EMU and Happy Hare</td>
+</tr>
+</table>
 
 ## What you can do with it
 
