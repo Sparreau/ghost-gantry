@@ -25,7 +25,8 @@ export async function open({ url = process.env.PAGE ?? 'http://127.0.0.1:28101/'
   const seen = new Set();
   page.on('pageerror', (e) => { const t = String(e); log.push(`[pageerror] ${t}`); if (!seen.has(t)) { seen.add(t); console.log('pageerror', (e.stack ?? t).slice(0, 1600)); } });
   // Answer the dev server's live-reload socket ourselves, so editing files can't restart the page mid-shot.
-  await page.routeWebSocket(new RegExp(`^${url.replace(/^http/, 'ws')}`), () => {});
+  // Only that one: in the app, a printer's state comes from the same address.
+  await page.routeWebSocket(new RegExp(`^${url.replace(/^http/, 'ws')}(\\?|$)`), () => {});
   await before?.(page);
   await page.goto(url + query);
   await onload?.(page);

@@ -1,5 +1,5 @@
 // Takes the README's pictures of the page: node tools/readme.mjs [names]. The page must be served (npx vite), with
-// SIM voron-24 running for `faults`, and a quick look called gyroid-vase (any other: LOOK=name) for the prints.
+// SIM voron-24 idle for `swap` and running for `faults`, and a quick look called gyroid-vase (any other: LOOK=name) for the prints.
 import { mkdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { open } from './shots.mjs';
@@ -18,7 +18,7 @@ const SHOTS = {
   gears: { query: `&quick=${LOOK}`, bare: true, async set(p) { await at(p, 0.55); await look(p, 'gears'); } },
   'ten-color': { printer: 'ten-color', query: '', bare: true, async set(p) { await look(p, 'printer'); } },
   faults: { query: '', async set(p) { await look(p, 'toolhead'); await click(p, 'Controls'); await p.locator('.faults').scrollIntoViewIfNeeded(); } },
-  swap: { query: '', async set(p) { await look(p, 'toolhead'); await click(p, 'Parts'); await p.locator('[data-swap$="a4t-g2"]').first().click(); await p.waitForTimeout(6000); } },
+  swap: { query: '', async set(p) { await p.waitForFunction(() => sim.link.status === 'live' && sim.state); await look(p, 'toolhead'); await click(p, 'Parts'); await p.locator('[data-swap$="a4t-g2"]').first().click(); await p.getByText("The simulator runs with these parts.").waitFor({ timeout: 300000 }); await p.waitForTimeout(9000); } },
 };
 for (const [name, s] of Object.entries(SHOTS)) {
   if (only.length && !only.includes(name)) continue;
