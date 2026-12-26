@@ -130,7 +130,7 @@ def gear(items: list[Item], spec: dict, about: dict | None = None) -> dict:
     lo, hi = box(items)
     k = int(np.argmax(np.abs(axis)))
     middle = (lo + hi) / 2
-    teeth = repeats(items, point, axis)
+    teeth = repeats(items, point, axis, spec.get("teeth"))
     out = {"center": point + axis * ((middle - point) @ axis), "axis": axis, "width": (hi - lo)[k], "teeth": teeth}
     if "module" in spec:
         out["radius"] = teeth * spec["module"] / 2
@@ -182,8 +182,10 @@ def wheel(items: list[Item], axis_hint=None) -> dict:
     return out
 
 
-def repeats(items, point, axis, lo=3, hi=130) -> int:
-    """How many times a part repeats round its axis, from its corners: a gear's teeth."""
+def repeats(items, point, axis, want=None, lo=3, hi=130) -> int:
+    """How many times a part repeats round its axis, from its corners: a gear's teeth. `want`: what they
+    should be, for a gear with something finer on it, such as the groove that grips the filament. It counts
+    only if one of the rings of corners repeats exactly that often."""
     pts = []
     for i in items:
         ex = TopExp_Explorer(i.node.part.shape, TopAbs_VERTEX)
@@ -199,9 +201,10 @@ def repeats(items, point, axis, lo=3, hi=130) -> int:
         # CAD sizes are round numbers: keep them away from where rounding would split a ring.
         rings.setdefault((round(radius + 0.013, 1), round(height + 0.013, 1)), []).append(angle)
     most = max(map(len, rings.values()))
+    found = 0
     # The ring with the most corners. One with a stray corner in it repeats nowhere: then the next one.
     for ring in sorted(rings.values(), key=len, reverse=True):
-        if len(ring) < most * 0.9:
+        if len(ring) < (most * 0.9 if want is None or not found else want):
             break
         angles = np.array(ring)
         for n in range(hi, lo - 1, -1):  # the finest turn that leaves the ring looking the same
@@ -209,8 +212,11 @@ def repeats(items, point, axis, lo=3, hi=130) -> int:
                 continue
             miss = np.abs((angles[:, None] + 2 * np.pi / n - angles + np.pi) % (2 * np.pi) - np.pi)
             if miss.min(1).max() < 0.003:
-                return n
-    return 0
+                if want is None or n == want:
+                    return n
+                found = found or n
+                break
+    return found
 
 
 def named_teeth(items) -> int | None:

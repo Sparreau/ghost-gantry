@@ -185,7 +185,7 @@ test('extruding moves filament down, between the drive gear and what presses on 
     const k = new Kinematics(S), s = level(k, 100, 100, 50), nozzle = S.nozzle.at;
     k.update(s); const before = k.wheelAngles.slice();
     k.update({ ...s, motors: { ...s.motors, extruder: 1 } });
-    for (const w of S.wheels.filter((q) => q.id === 'drive_gear' || q.filament)) {
+    for (const w of S.wheels.filter((q) => q.id === 'drive_gear' || q.id === 'idler_gear' || q.filament)) {
       // Speed of the wheel's rim where it touches the filament, which hangs above the nozzle.
       const spin = k.wheelAngles[k.wheel(w.id)] - before[k.wheel(w.id)], a = unit(w.axis).map((c) => c * spin) as V3;
       const rim = cross(a, [Math.sign(nozzle[0] - w.center[0]) * (w.radius ?? 7), 0, 0]);
@@ -196,7 +196,7 @@ test('extruding moves filament down, between the drive gear and what presses on 
 
 test('Tap lifts its block up a rail that stays on the carriage', () => {
   const all = [voron24(), ...catalog()], tapless = all.filter((S) => !S.rails!.some((r) => r.id === 'tap_rail'));
-  assert.deepEqual(tapless.map((S) => S.printer), ['voron24-330-emu']);   // its probe isn't chosen yet
+  assert.deepEqual(tapless.map((S) => S.printer), ['voron24-330-emu', 'voron24-350-a4t-xol']);   // the first's probe isn't chosen yet, and a Xol carriage has none
   for (const S of all) {
     if (tapless.includes(S)) continue;
     assert.equal(S.rails!.find((r) => r.id === 'tap_rail')!.body, 'x_carriage');

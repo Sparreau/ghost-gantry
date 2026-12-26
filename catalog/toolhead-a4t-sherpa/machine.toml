@@ -2,13 +2,14 @@
 like = "../toolhead-a4t/machine.toml"
 
 # ---- Sherpa Mini: 10 teeth on the motor, 50 on the shaft, whose drive gear turns the idler gear across the filament.
+# The drive gear is on the filament's left, so the motor turns the other way than a Clockwork 2's.
 
 [[motor]]
 id = "extruder"
 body = "toolhead"
 parts = 'NEMA14.*/motor$'
 axis = [0, -1, 0]
-turns = -1
+turns = 1
 
 [[wheel]]
 id = "motor_gear"
@@ -35,5 +36,6 @@ kind = "gear"
 body = "toolhead"
 meshes_with = "shaft_gear"
 module = 0.5
+teeth = 17  # its groove for the filament has 100
 parts = 'idler_gear_assy[^/]*/idler_gear'
 axis = [0, -1, 0]

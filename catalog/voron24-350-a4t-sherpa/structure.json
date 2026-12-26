@@ -61,7 +61,7 @@
   {"id": "stepper_z1", "body": "frame", "center": [-10.2, 429.724, -87.096], "axis": [0.0, 1.0, 0.0]},
   {"id": "stepper_z2", "body": "frame", "center": [364.2, 429.724, -87.096], "axis": [0.0, 1.0, 0.0]},
   {"id": "stepper_z3", "body": "frame", "center": [364.2, 4.276, -87.096], "axis": [0.0, -1.0, 0.0]},
-  {"id": "extruder", "body": "toolhead", "center": [177.0, 199.45, 123.688], "axis": [0.0, -1.0, 0.0], "turns": -1}
+  {"id": "extruder", "body": "toolhead", "center": [177.0, 199.45, 123.688], "axis": [0.0, -1.0, 0.0], "turns": 1}
  ],
  "wheels": [
   {
@@ -517,8 +517,8 @@
    "center": [181.3, 174.45, 109.84],
    "axis": [0.0, -1.0, 0.0],
    "width": 14.0,
-   "teeth": 100,
-   "radius": 25.0,
+   "teeth": 17,
+   "radius": 4.25,
    "meshes_with": "shaft_gear",
    "nodes": ["sherpa_mini_a3_r17/idler_gear_assy^sherpa_mini_a3_r17/idler_gear^idler_gear_assy_sherpa_mini_a3_r17"]
   }

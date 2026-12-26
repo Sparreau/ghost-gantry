@@ -61,7 +61,7 @@
   {"id": "stepper_z1", "body": "frame", "center": [-10.2, 429.724, -87.096], "axis": [0.0, 1.0, 0.0]},
   {"id": "stepper_z2", "body": "frame", "center": [364.2, 429.724, -87.096], "axis": [0.0, 1.0, 0.0]},
   {"id": "stepper_z3", "body": "frame", "center": [364.2, 4.276, -87.096], "axis": [0.0, -1.0, 0.0]},
-  {"id": "extruder", "body": "toolhead", "center": [186.968, 200.471, 124.206], "axis": [0.0, -1.0, 0.0], "turns": -1}
+  {"id": "extruder", "body": "toolhead", "center": [186.968, 200.471, 124.206], "axis": [0.0, -1.0, 0.0], "turns": 1}
  ],
  "wheels": [
   {
