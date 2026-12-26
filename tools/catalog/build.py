@@ -35,6 +35,7 @@ class Build:
     pieces: dict[str, Piece]
     problems: list[dict]
     base: "Build | None" = None
+    swap: list[dict] = field(default_factory=list)  # what the page's Parts panel lists it as
 
     def children(self, pid: str) -> list[Piece]:
         return [p for p in self.pieces.values() if p.on == pid]
@@ -79,6 +80,9 @@ def _validate(data: dict, path: Path, cat: Catalog) -> None:
         seen.add(entry.get("id"))
         if "known" in entry:
             errors += [f"{path.name} {entry['id']}: {e}" for e in check_claim(entry, cat.sources)]
+    for row in data.get("swap", []):
+        if "model" in row and not (paths.ROOT / "catalog" / row["model"] / "structure.json").is_file():
+            errors.append(f"{path.name}: catalog/{row['model']} has no structure.json, so the page can't draw it")
     if errors:
         raise CatalogError("\n".join(errors))
 
@@ -101,7 +105,9 @@ def load(path: Path, cat: Catalog) -> Build:
         entry, printer = base.entry, base.printer
     else:
         entries, entry, printer = data["part"], data, data["printer"]
-    return assemble(path, data["name"], printer, entry, entries, cat, base)
+    build = assemble(path, data["name"], printer, entry, entries, cat, base)
+    build.swap = data.get("swap", [])
+    return build
 
 
 def _inherit(entry: dict, part: dict, base: Build | None, kept: set[str]) -> list[str]:

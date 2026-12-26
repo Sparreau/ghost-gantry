@@ -30,7 +30,7 @@ repo = "VoronDesign/Voron-Stealthburner"
 commit = "1572a42e6df5d2f0ddf04a2145be4dc9c3693723"
 path = "CAD/Printheads/Stealthburner_Printhead_Dragon.step"
 license = "GPL-3.0"
-note = "Printhead candidate for the hotend stand-in"
+note = "Stealthburner printhead for a Phaetus Dragon"
 sha256 = "7aac3531653de7c9b2f7cc15afce0bafbc063e0a075c85225cad53b33484df09"
 
 [sources."sb-printhead-v6"]
@@ -38,7 +38,7 @@ repo = "VoronDesign/Voron-Stealthburner"
 commit = "1572a42e6df5d2f0ddf04a2145be4dc9c3693723"
 path = "CAD/Printheads/Stealthburner_Printhead_V6_R6.step"
 license = "GPL-3.0"
-note = "Printhead candidate for the hotend stand-in"
+note = "Stealthburner printhead for an E3D V6"
 sha256 = "0bb48d5067232f712c2bc303344534d525ca00f3ffdfabdd654672fb688f17a5"
 
 [sources."sb-printhead-rapido"]
@@ -46,7 +46,7 @@ repo = "VoronDesign/Voron-Stealthburner"
 commit = "1572a42e6df5d2f0ddf04a2145be4dc9c3693723"
 path = "CAD/Printheads/Stealthburner_Printhead_Rapido.step"
 license = "GPL-3.0"
-note = "Printhead candidate for the hotend stand-in"
+note = "Stealthburner printhead for a Phaetus Rapido"
 sha256 = "2308d30775478dbf769bb4947d28ed2b337f6a50b63f0c861e475e91bf0d82dc"
 
 [sources."sb-printhead-revo-voron"]
@@ -54,7 +54,7 @@ repo = "VoronDesign/Voron-Stealthburner"
 commit = "1572a42e6df5d2f0ddf04a2145be4dc9c3693723"
 path = "CAD/Printheads/Stealthburner_Printhead_RevoVoron.step"
 license = "GPL-3.0"
-note = "Printhead candidate for the hotend stand-in"
+note = "Stealthburner printhead for an E3D Revo Voron"
 sha256 = "f1305ea805b14e8bf6b0d503df72ef11ea17f1abe5654c3d7ff3081d81aa5535"
 
 [sources."tap-r8"]

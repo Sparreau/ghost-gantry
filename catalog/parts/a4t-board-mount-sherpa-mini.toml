@@ -8,7 +8,9 @@ mass = { g = 5.4, known = "derived", how = "5.45 cm3 in CAD, printed in ASA with
 
 [cad]
 file = "a4t/A4T - THB Mount - Sherpa-Mini.step"
-note = "Not placed yet."
+axes = "x z -y"
+origin = [0, 26.98, -35.0]
+note = "Its two holes on 20 mm standoffs on the motor's ears."
 
 [[mounts_to]]
 mount = "motor-back-sherpa-mini"
@@ -17,6 +19,7 @@ link = "a4t:README.md#L148"
 
 [[offers]]
 mount = "board-36mm"
+at = [0, 42.5, 27.05]
 known = "derived"
 how = "Two board holes 43.84 mm apart in A4T - THB Mount - Sherpa-Mini.step."
 

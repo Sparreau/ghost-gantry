@@ -53,8 +53,39 @@ assembly = "toolhead-stock/assembly.toml"
 file = "toolhead-a4t.glb"
 assembly = "toolhead-a4t/assembly.toml"
 [[models]]
+file = "toolhead-a4tv2.glb"
+assembly = "toolhead-a4tv2/assembly.toml"
+[[models]]
+file = "toolhead-a4t-wwbmg.glb"
+assembly = "toolhead-a4t-wwbmg/assembly.toml"
+[[models]]
+file = "toolhead-a4t-sherpa.glb"
+assembly = "toolhead-a4t-sherpa/assembly.toml"
+[[models]]
+file = "toolhead-a4t-xol.glb"
+assembly = "toolhead-a4t-xol/assembly.toml"
+[[models]]
+file = "toolhead-a4t-crossbow.glb"
+assembly = "toolhead-a4t-crossbow/assembly.toml"
+[[models]]
+file = "toolhead-galileo2.glb"
+assembly = "toolhead-galileo2/assembly.toml"
+[[models]]
+file = "toolhead-dragon.glb"
+assembly = "toolhead-dragon/assembly.toml"
+[[models]]
+file = "toolhead-rapido.glb"
+assembly = "toolhead-rapido/assembly.toml"
+[[models]]
+file = "toolhead-v6.glb"
+assembly = "toolhead-v6/assembly.toml"
+[[models]]
 file = "front-idlers-bfi-350.glb"
 assembly = "front-idlers-bfi/assembly.toml"
+frame = "voron24-350/frame.toml"
+[[models]]
+file = "front-idlers-ramalama-350.glb"
+assembly = "front-idlers-ramalama/assembly.toml"
 frame = "voron24-350/frame.toml"
 
 [orca]

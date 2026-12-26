@@ -178,8 +178,8 @@ fn the_standard_printer_takes_an_a4t_too() {
     let t = 1_000_000_000;
     let s = p.swap(&mut m, t, "build", "a4t-g2", None).unwrap();
     println!("{:#?} {:#?}", s.changed, s.notes);
-    // The catalog has no weight for the Clockwork 2, and says so.
-    assert!(s.notes[0].contains("Clockwork 2 extruder") && !s.config.is_empty());
+    // The catalog has no weight for the toolhead's board, and says so.
+    assert!(s.notes[0].contains("EBB SB2209") && !s.config.is_empty(), "{:?}", s.notes);
     assert!(!p.changed().is_empty());
     p.swap(&mut m, t, "build", "real", None).unwrap();
     assert!(p.changed().is_empty());

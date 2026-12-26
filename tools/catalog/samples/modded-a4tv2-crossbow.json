@@ -27,7 +27,8 @@
     -5,
     290
    ]
-  }
+  },
+  "swap": []
  },
  "verdict": {
   "connects": false,

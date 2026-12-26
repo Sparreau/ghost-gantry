@@ -27,12 +27,34 @@
     -5,
     310
    ]
-  }
+  },
+  "swap": [
+   {
+    "kind": "toolhead",
+    "name": "Stealthburner"
+   },
+   {
+    "kind": "extruder",
+    "name": "Clockwork 2"
+   },
+   {
+    "kind": "hotend mount",
+    "name": "E3D Revo Voron"
+   },
+   {
+    "kind": "front idlers",
+    "name": "Voron's own"
+   },
+   {
+    "kind": "carriage",
+    "name": "Voron Tap"
+   }
+  ]
  },
  "verdict": {
   "connects": true,
   "buildable": true,
-  "text": "Goes together. 0 things to check by hand.",
+  "text": "Goes together. 2 things to check by hand.",
   "known": "derived"
  },
  "parts": [
@@ -431,13 +453,33 @@
   }
  ],
  "removed": [],
- "findings": [],
+ "findings": [
+  {
+   "level": "check",
+   "code": "clearance",
+   "title": "Only 0.6 mm between Stealthburner printhead for E3D Revo Voron and the front idlers",
+   "why": "Closest to “Tensioner A” near X 350, Y 0 to 4. A printed part that's a little off could touch.",
+   "known": "derived",
+   "how": "Meshes from the parts' own CAD, moved over the full travel. Good to 0.2 mm if the parts are as drawn.",
+   "parts": [],
+   "check": "Power off, push the toolhead there by hand and look at the gap."
+  },
+  {
+   "level": "check",
+   "code": "clearance",
+   "title": "Stealthburner front cover may hit Front Door Left",
+   "why": "At Y 0 there's between -3.9 and 6.2 mm of room, depending on where Y 0 is on this printer. Below zero means contact.",
+   "known": "derived",
+   "how": "Meshes from the parts' own CAD, moved over the full travel. Good to 0.2 mm if the parts are as drawn.",
+   "parts": [],
+   "check": "Set Y to 0 by hand, power off, doors closed, and measure from the toolhead's nose to the door."
+  }
+ ],
  "mass": {
-  "g": 283.5,
+  "g": 448.5,
   "known": "guess",
   "guessed_g": 108,
   "without": [
-   "Clockwork 2 extruder",
    "BTT EBB SB2209 CAN V1.0"
   ],
   "note": "Screws, wires and umbilical aren't counted.",
@@ -494,9 +536,9 @@
    {
     "id": "extruder",
     "name": "Clockwork 2 extruder",
-    "g": null,
-    "known": "guess",
-    "check": "Weigh it with its motor."
+    "g": 165,
+    "known": "derived",
+    "check": "Weigh it with its motor: pancake motors run from 70 to 95 g."
    },
    {
     "id": "toolboard",
@@ -514,7 +556,249 @@
   "screws": []
  },
  "config": [],
- "clearance": null,
- "check_by_hand": [],
+ "clearance": {
+  "format": 1,
+  "key": "e837e581e47aee67",
+  "pairs": [
+   {
+    "with": "idlers",
+    "name": "front idlers",
+    "touches": false,
+    "gap": 0.58,
+    "far": false,
+    "looks": 1827,
+    "part": "Stealthburner printhead for E3D Revo Voron",
+    "solid": "Stealthburner_Printhead_RevoVoron",
+    "against": "Voron 2.4 stock front idler, right (A belt)",
+    "against_solid": "Tensioner A",
+    "at": {
+     "x": [
+      350.0,
+      350.0
+     ],
+     "y": [
+      0.0,
+      4.0
+     ],
+     "z": [
+      28.4,
+      28.4
+     ]
+    },
+    "point": [
+     386.2,
+     -13.5,
+     59.8
+    ]
+   },
+   {
+    "with": "gantry",
+    "name": "Y extrusions, AB drives and Z joints",
+    "touches": false,
+    "gap": 19.82,
+    "far": false,
+    "looks": 157,
+    "part": "Voron Tap R8",
+    "solid": "Tap_Center_6mm_rods",
+    "against": "Voron 2.4 gantry",
+    "against_solid": "NEMA17 Black",
+    "at": {
+     "x": [
+      334.1,
+      338.7
+     ],
+     "y": [
+      349.9,
+      350.0
+     ],
+     "z": [
+      28.4,
+      28.4
+     ]
+    },
+    "point": [
+     358.8,
+     425.9,
+     46.6
+    ]
+   },
+   {
+    "with": "beam",
+    "name": "X extrusion and XY joints",
+    "touches": false,
+    "gap": 2.81,
+    "far": false,
+    "looks": 33,
+    "part": "Clockwork 2 extruder",
+    "solid": "Cover",
+    "against": "Voron 2.4 gantry",
+    "against_solid": "XY Joint - Right",
+    "at": {
+     "x": [
+      349.9,
+      350.0
+     ],
+     "y": [
+      120.1,
+      130.2
+     ],
+     "z": [
+      28.4,
+      28.4
+     ]
+    },
+    "point": [
+     383.8,
+     148.5,
+     93.0
+    ]
+   },
+   {
+    "with": "frame",
+    "name": "frame, panels and doors",
+    "touches": false,
+    "depends": true,
+    "gap": 0.0,
+    "room_at_y0": [
+     -3.9,
+     6.2
+    ],
+    "lost": {
+     "y": [
+      0.0,
+      3.9
+     ]
+    },
+    "far": false,
+    "part": "Stealthburner front cover",
+    "solid": "stealthburner_body",
+    "against": "Voron 2.4 frame, bed, panels and doors",
+    "against_solid": "Front Door Left"
+   },
+   {
+    "with": "top",
+    "name": "top of the frame, with Z at its limit",
+    "touches": false,
+    "gap": 4.76,
+    "far": false,
+    "looks": 17,
+    "part": "Clockwork 2 extruder",
+    "solid": "cable_anchor_umbilical",
+    "against": "Voron 2.4 frame, bed, panels and doors",
+    "against_solid": "Top Panel",
+    "at": {
+     "x": [
+      261.3,
+      265.9
+     ],
+     "y": [
+      79.9,
+      90.0
+     ],
+     "z": [
+      310.0,
+      310.0
+     ]
+    },
+    "point": [
+     269.0,
+     133.2,
+     472.9
+    ]
+   },
+   {
+    "with": "bed",
+    "name": "bed",
+    "touches": false,
+    "gap": 2.36,
+    "far": false,
+    "flat": true,
+    "part": "Stealthburner printhead for E3D Revo Voron",
+    "solid": "Stealthburner_Printhead_RevoVoron"
+   }
+  ],
+  "plugs": [],
+  "low": [
+   {
+    "part": "Stealthburner front cover",
+    "solid": "stealthburner_body",
+    "above_nozzle": 2.4,
+    "carriage": false
+   },
+   {
+    "part": "Stealthburner printhead for E3D Revo Voron",
+    "solid": "Stealthburner_Printhead_RevoVoron",
+    "above_nozzle": 2.4,
+    "carriage": false
+   },
+   {
+    "part": "Voron Tap R8",
+    "solid": "M3x50",
+    "above_nozzle": 3.9,
+    "carriage": true
+   },
+   {
+    "part": "40 x 10 mm axial fan, 24 V",
+    "solid": "4010 Axial Fan",
+    "above_nozzle": 23.1,
+    "carriage": false
+   },
+   {
+    "part": "Clockwork 2 extruder",
+    "solid": "CW2.5_motor_plate",
+    "above_nozzle": 61.0,
+    "carriage": false
+   },
+   {
+    "part": "50 x 15 mm blower, 24 V",
+    "solid": "bottom",
+    "above_nozzle": 64.2,
+    "carriage": false
+   }
+  ],
+  "model": "voron24-350.glb",
+  "nozzle": {
+   "at": [
+    127.0,
+    128.0,
+    28.34
+   ],
+   "known": "derived"
+  },
+  "reach": {
+   "x": [
+    0,
+    350
+   ],
+   "y": [
+    0,
+    350
+   ],
+   "slack": [
+    4.6,
+    10.1
+   ]
+  },
+  "error": 0.2,
+  "not_checked": [
+   "E3D Revo Voron hotend",
+   "BTT EBB SB2209 CAN V1.0",
+   "Belts, cable chains, wires and the umbilical",
+   "Anything added to the printer that isn't in its parts list"
+  ],
+  "lines": [
+   "Clears the front idlers by 0.6 mm.",
+   "Clears the Y extrusions, AB drives and Z joints by 19.8 mm.",
+   "Clears the X extrusion and XY joints by 2.8 mm.",
+   "Doors and frame: -3.9 to 6.2 mm of room in front of the toolhead at Y 0.",
+   "Clears the top of the frame, with Z at its limit by 4.8 mm.",
+   "Clears the bed by 2.4 mm with the nozzle on it: Stealthburner printhead for E3D Revo Voron (Stealthburner_Printhead_RevoVoron) is lowest.",
+   "Not checked: E3D Revo Voron hotend; BTT EBB SB2209 CAN V1.0; Belts, cable chains, wires and the umbilical; Anything added to the printer that isn't in its parts list."
+  ]
+ },
+ "check_by_hand": [
+  "Power off, push the toolhead there by hand and look at the gap.",
+  "Set Y to 0 by hand, power off, doors closed, and measure from the toolhead's nose to the door."
+ ],
  "changes": null
 }

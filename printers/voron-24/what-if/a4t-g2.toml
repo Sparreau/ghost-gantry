@@ -3,6 +3,23 @@ base = "../parts.toml"
 name = "SIM voron-24, A4T with WristWatch G2"
 remove = ["printhead", "hotend", "cover", "hotend-fan", "part-fan", "lights", "extruder", "toolboard", "idler-left", "idler-right"]
 
+[[swap]]
+kind = "toolhead"
+name = "A4T"
+model = "voron24-350-a4t"
+[[swap]]
+kind = "extruder"
+name = "WristWatch G2"
+model = "voron24-350-a4t"
+[[swap]]
+kind = "front idlers"
+name = "Beefy"
+also = true
+[[swap]]
+kind = "hotend mount"
+name = "Bambu-style"
+also = true
+
 [[part]]
 id = "idler-left"
 part = "bfi-24-front-idler-left"

@@ -27,12 +27,40 @@
     -5,
     310
    ]
-  }
+  },
+  "swap": [
+   {
+    "kind": "cutter",
+    "name": "Crossbow",
+    "model": "voron24-350-a4t-crossbow",
+    "but": "The arm on the frame that pushes the cutter's lever has no place worked out yet, so the picture leaves it out."
+   },
+   {
+    "kind": "toolhead",
+    "name": "A4T",
+    "also": true
+   },
+   {
+    "kind": "extruder",
+    "name": "WristWatch G2",
+    "also": true
+   },
+   {
+    "kind": "front idlers",
+    "name": "Beefy",
+    "also": true
+   },
+   {
+    "kind": "hotend mount",
+    "name": "Bambu-style",
+    "also": true
+   }
+  ]
  },
  "verdict": {
   "connects": true,
   "buildable": true,
-  "text": "Goes together. 1 thing likely to cause trouble, 5 to check by hand.",
+  "text": "Goes together. 1 thing likely to cause trouble, 6 to check by hand.",
   "known": "guess"
  },
  "parts": [
@@ -594,6 +622,16 @@
    "parts": [
     "extruder"
    ]
+  },
+  {
+   "level": "check",
+   "code": "clearance",
+   "title": "Voron Tap R8 hangs only 1.6 mm above the nozzle's level",
+   "why": "Its lowest piece is M3x50. While a nozzle probe lifts the toolhead, the carriage comes closer to the bed still. On the printer now it's 3.9 mm.",
+   "known": "derived",
+   "how": "Meshes from the parts' own CAD, moved over the full travel. Good to 0.2 mm if the parts are as drawn.",
+   "parts": [],
+   "check": "Use button-head screws there, and slide a feeler gauge under them with the nozzle on the bed."
   },
   {
    "level": "check",
@@ -1267,7 +1305,7 @@
    "to": null,
    "why": "The hotend has been taken out and put back at another height.",
    "file": "printer.cfg",
-   "line": 652,
+   "line": 680,
    "part": "A4T cowling for Bambu-style hotends, Orbiter 2 spacing, CW2/Tap",
    "known": "derived",
    "how": "Tap's offset is measured with the nozzle in place.",
@@ -1344,8 +1382,251 @@
    "step": ""
   }
  ],
- "clearance": null,
+ "clearance": {
+  "format": 1,
+  "key": "e454fa669911b0b5",
+  "pairs": [
+   {
+    "with": "idlers",
+    "name": "front idlers",
+    "touches": false,
+    "gap": 5.78,
+    "far": false,
+    "looks": 103,
+    "part": "A4T cowling for Bambu-style hotends, Orbiter 2 spacing, CW2/Tap",
+    "solid": "A4T Cowling - Bambulab",
+    "against": "Beefy Front Idler for the 2.4, left (B belt)",
+    "against_solid": "V2_Housing",
+    "at": {
+     "x": [
+      0.0,
+      0.1
+     ],
+     "y": [
+      0.0,
+      4.9
+     ],
+     "z": [
+      30.7,
+      30.7
+     ]
+    },
+    "point": [
+     -41.0,
+     11.0,
+     55.8
+    ]
+   },
+   {
+    "with": "gantry",
+    "name": "Y extrusions, AB drives and Z joints",
+    "touches": false,
+    "gap": 11.78,
+    "far": false,
+    "looks": 739,
+    "part": "BTT EBB36 CAN V1.2",
+    "solid": "XH2.54-2P",
+    "against": "Voron 2.4 gantry",
+    "against_solid": "Cable Cover",
+    "at": {
+     "x": [
+      348.0,
+      350.0
+     ],
+     "y": [
+      350.0,
+      350.0
+     ],
+     "z": [
+      30.7,
+      30.7
+     ]
+    },
+    "point": [
+     348.3,
+     425.5,
+     103.5
+    ]
+   },
+   {
+    "with": "beam",
+    "name": "X extrusion and XY joints",
+    "touches": false,
+    "gap": 5.84,
+    "far": false,
+    "looks": 41,
+    "part": "A4T cowling for Bambu-style hotends, Orbiter 2 spacing, CW2/Tap",
+    "solid": "A4T Cowling - Bambulab",
+    "against": "Voron 2.4 gantry",
+    "against_solid": "XY Joint - Left",
+    "at": {
+     "x": [
+      0.0,
+      0.1
+     ],
+     "y": [
+      120.1,
+      130.2
+     ],
+     "z": [
+      30.7,
+      30.7
+     ]
+    },
+    "point": [
+     -27.9,
+     151.5,
+     92.5
+    ]
+   },
+   {
+    "with": "frame",
+    "name": "frame, panels and doors",
+    "touches": false,
+    "depends": false,
+    "gap": 4.33,
+    "room_at_y0": [
+     4.3,
+     14.4
+    ],
+    "lost": {
+     "y": [
+      0.0,
+      0.0
+     ]
+    },
+    "far": false,
+    "part": "A4T cowling for Bambu-style hotends, Orbiter 2 spacing, CW2/Tap",
+    "solid": "A4T Cowling - Bambulab",
+    "against": "Voron 2.4 frame, bed, panels and doors",
+    "against_solid": "Front Door Left"
+   },
+   {
+    "with": "top",
+    "name": "top of the frame, with Z at its limit",
+    "touches": false,
+    "gap": 10.63,
+    "far": false,
+    "looks": 577,
+    "part": "WristWatch G2 extruder",
+    "solid": "M3 Thumb Screw",
+    "against": "Voron 2.4 frame, bed, panels and doors",
+    "against_solid": "Z Tensioner 9mm",
+    "at": {
+     "x": [
+      350.0,
+      350.0
+     ],
+     "y": [
+      12.7,
+      22.8
+     ],
+     "z": [
+      310.0,
+      310.0
+     ]
+    },
+    "point": [
+     394.8,
+     19.8,
+     430.3
+    ]
+   },
+   {
+    "with": "bed",
+    "name": "bed",
+    "touches": false,
+    "gap": 1.63,
+    "far": false,
+    "flat": true,
+    "part": "Voron Tap R8",
+    "solid": "M3x50"
+   }
+  ],
+  "plugs": [],
+  "low": [
+   {
+    "part": "Voron Tap R8",
+    "solid": "M3x50",
+    "above_nozzle": 1.6,
+    "carriage": true
+   },
+   {
+    "part": "A4T cowling for Bambu-style hotends, Orbiter 2 spacing, CW2/Tap",
+    "solid": "A4T Cowling - Bambulab",
+    "above_nozzle": 2.0,
+    "carriage": false
+   },
+   {
+    "part": "Crossbow filament cutter",
+    "solid": "Crossbow - Main Body",
+    "above_nozzle": 66.0,
+    "carriage": false
+   },
+   {
+    "part": "A4T Crossbow holder for WristWatch G2",
+    "solid": "Crossbow cutter holder - WW-G2 (Oribiter2 Spacing)",
+    "above_nozzle": 66.0,
+    "carriage": false
+   },
+   {
+    "part": "WristWatch G2 extruder",
+    "solid": "Rear_Plate",
+    "above_nozzle": 74.8,
+    "carriage": false
+   },
+   {
+    "part": "A4T board mount for WristWatch G2",
+    "solid": "SHT36 Mount",
+    "above_nozzle": 77.3,
+    "carriage": false
+   }
+  ],
+  "model": "voron24-350.glb",
+  "nozzle": {
+   "at": [
+    127.0,
+    128.45,
+    30.64
+   ],
+   "known": "derived"
+  },
+  "reach": {
+   "x": [
+    0,
+    350
+   ],
+   "y": [
+    0,
+    350
+   ],
+   "slack": [
+    4.6,
+    10.1
+   ]
+  },
+  "error": 0.2,
+  "not_checked": [
+   "Bambu-style hotend (unknown maker)",
+   "A4T hotend-fan duct for Bambu-style hotends",
+   "25 x 10 mm axial fan, 24 V",
+   "GDStime 4010 blower, 12,000 rpm, 24 V",
+   "Crossbow depressor arm for a standard Voron gantry",
+   "Belts, cable chains, wires and the umbilical",
+   "Anything added to the printer that isn't in its parts list"
+  ],
+  "lines": [
+   "Clears the front idlers by 5.8 mm.",
+   "Clears the Y extrusions, AB drives and Z joints by 11.8 mm.",
+   "Clears the X extrusion and XY joints by 5.8 mm.",
+   "Doors and frame: 4.3 to 14.4 mm of room in front of the toolhead at Y 0.",
+   "Clears the top of the frame, with Z at its limit by 10.6 mm.",
+   "Clears the bed by 1.6 mm with the nozzle on it: Voron Tap R8 (M3x50) is lowest.",
+   "Not checked: Bambu-style hotend (unknown maker); A4T hotend-fan duct for Bambu-style hotends; 25 x 10 mm axial fan, 24 V; GDStime 4010 blower, 12,000 rpm, 24 V; Crossbow depressor arm for a standard Voron gantry; Belts, cable chains, wires and the umbilical; Anything added to the printer that isn't in its parts list."
+  ]
+ },
  "check_by_hand": [
+  "Use button-head screws there, and slide a feeler gauge under them with the nozzle on the bed.",
   "Compare the clone's screw spacing and heat-sink height with a real Bambu hotend before printing: four side screws, 6.85 mm apart vertically.",
   "Measure the thickness first: A4T warns that GDStime 2510 fans measure about 10.4 mm.",
   "The A4T project offers one holder without saying which carriage it's for. On a Tap the two upper M3x8 screws go in from the front, behind the adapter: ask, or test-print it, to see whether they can still be reached.",
@@ -1360,18 +1641,24 @@
    "Print 8 parts, about 244 g of filament.",
    "Buy: 1 × Bambu-style hotend (unknown maker), 1 × 25 x 10 mm axial fan, 24 V, 2 × GDStime 4010 blower, 12,000 rpm, 24 V, 1 × Crossbow filament cutter, 1 × Hobby knife blade #17A or #4, 1 × BTT EBB36 CAN V1.2, plus screws.",
    "Reuse: Three small Neopixel boards.",
-   "Toolhead about 99 g heavier (284 to 383 g), of the parts whose mass is known.",
-   "Not weighed: before: Clockwork 2 extruder, BTT EBB SB2209 CAN V1.0; after: BTT EBB36 CAN V1.2.",
+   "Toolhead about 66 g lighter (448 to 383 g), of the parts whose mass is known.",
+   "Not weighed: before: BTT EBB SB2209 CAN V1.0; after: BTT EBB36 CAN V1.2.",
    "The nozzle sits 0.45 mm further back and 2.30 mm higher on the carriage.",
+   "Clears the front idlers by 5.8 mm.",
+   "Clears the Y extrusions, AB drives and Z joints by 11.8 mm.",
+   "Clears the X extrusion and XY joints by 5.8 mm.",
+   "Doors and frame: 4.3 to 14.4 mm of room in front of the toolhead at Y 0.",
+   "Clears the top of the frame, with Z at its limit by 10.6 mm.",
+   "Clears the bed by 1.6 mm with the nozzle on it: Voron Tap R8 (M3x50) is lowest.",
+   "Not checked: Bambu-style hotend (unknown maker); A4T hotend-fan duct for Bambu-style hotends; 25 x 10 mm axial fan, 24 V; GDStime 4010 blower, 12,000 rpm, 24 V; Crossbow depressor arm for a standard Voron gantry; Belts, cable chains, wires and the umbilical; Anything added to the printer that isn't in its parts list.",
    "printer.cfg: 7 lines or sections change, 4 values to calibrate again."
   ],
   "mass": {
-   "before_g": 283.5,
+   "before_g": 448.5,
    "after_g": 382.6,
-   "delta_g": 99.1,
+   "delta_g": -65.9,
    "known": "guess",
    "without_before": [
-    "Clockwork 2 extruder",
     "BTT EBB SB2209 CAN V1.0"
    ],
    "without_after": [

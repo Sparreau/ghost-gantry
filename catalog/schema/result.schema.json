@@ -10,8 +10,8 @@
     "format": { "const": 1 },
     "build": {
       "type": "object",
-      "required": ["id", "name", "printer", "trial", "file", "config", "size", "travel"],
-      "properties": { "id": { "type": "string" }, "name": { "type": "string", "pattern": "^SIM " }, "trial": { "type": "boolean" } }
+      "required": ["id", "name", "printer", "trial", "file", "config", "size", "travel", "swap"],
+      "properties": { "id": { "type": "string" }, "name": { "type": "string", "pattern": "^SIM " }, "trial": { "type": "boolean" }, "swap": { "type": "array", "description": "The kinds of part it changes, as its file says: see build.schema.json" } }
     },
     "verdict": {
       "type": "object",

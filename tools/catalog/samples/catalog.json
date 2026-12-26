@@ -1428,9 +1428,10 @@
    ],
    "stand_in": false,
    "mass": {
-    "g": null,
-    "known": "guess",
-    "check": "Weigh it with its motor."
+    "g": 165,
+    "known": "derived",
+    "how": "61 g of printed parts from CAD in ASA with 1.6 mm walls and 40% infill, and a 92 g motor and 12 g of gears and screws like the Galileo 2's",
+    "check": "Weigh it with its motor: pancake motors run from 70 to 95 g."
    },
    "source": {
     "name": "Voron Stealthburner",
@@ -1516,6 +1517,27 @@
      "known": "published"
     }
    ]
+  },
+  "e3d-v6": {
+   "name": "E3D V6 hotend",
+   "kind": "hotend",
+   "made": "bought",
+   "about": "E3D's classic hotend, held by the groove at its top.",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": 50,
+    "known": "guess",
+    "check": "Weigh it: 50 g is only a round number for a hotend of this size."
+   },
+   "source": {},
+   "mounts_to": [
+    {
+     "mount": "sb-hotend-v6",
+     "known": "published"
+    }
+   ],
+   "offers": []
   },
   "ebb-sb2209-v10": {
    "name": "BTT EBB SB2209 CAN V1.0",
@@ -1919,6 +1941,48 @@
     }
    ]
   },
+  "phaetus-dragon": {
+   "name": "Phaetus Dragon hotend",
+   "kind": "hotend",
+   "made": "bought",
+   "about": "Phaetus's all-metal hotend, held by four screws through its top. It takes V6 nozzles.",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": 50,
+    "known": "guess",
+    "check": "Weigh it: 50 g is only a round number for a hotend of this size."
+   },
+   "source": {},
+   "mounts_to": [
+    {
+     "mount": "sb-hotend-dragon",
+     "known": "published"
+    }
+   ],
+   "offers": []
+  },
+  "phaetus-rapido": {
+   "name": "Phaetus Rapido hotend",
+   "kind": "hotend",
+   "made": "bought",
+   "about": "Phaetus's fast hotend with a ceramic heater around the nozzle's thread.",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": 50,
+    "known": "guess",
+    "check": "Weigh it: 50 g is only a round number for a hotend of this size."
+   },
+   "source": {},
+   "mounts_to": [
+    {
+     "mount": "sb-hotend-rapido",
+     "known": "published"
+    }
+   ],
+   "offers": []
+  },
   "ramalama-24-front-idler-left": {
    "name": "Ramalama2's front idler for the 2.4, left (B belt)",
    "kind": "idler",
@@ -2067,7 +2131,50 @@
    ],
    "offers": [
     {
-     "mount": "sb-hotend",
+     "mount": "sb-hotend-dragon",
+     "required": true,
+     "known": "published"
+    },
+    {
+     "mount": "sb-extruder",
+     "known": "derived"
+    },
+    {
+     "mount": "sb-front",
+     "known": "derived"
+    }
+   ]
+  },
+  "sb-printhead-rapido": {
+   "name": "Stealthburner printhead for Phaetus Rapido",
+   "kind": "toolhead-body",
+   "made": "printed",
+   "about": "Front and rear halves that hold the hotend.",
+   "tags": [
+    "stealthburner"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 46.5,
+    "known": "derived",
+    "how": "51.25 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "Voron Stealthburner",
+    "url": "https://github.com/VoronDesign/Voron-Stealthburner/tree/1572a42e6df5d2f0ddf04a2145be4dc9c3693723",
+    "commit": "1572a42e6df5d2f0ddf04a2145be4dc9c3693723",
+    "license": "GPL-3.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "cw2-tap-face",
+     "known": "derived"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "sb-hotend-rapido",
+     "required": true,
      "known": "published"
     },
     {
@@ -2121,6 +2228,48 @@
     }
    ]
   },
+  "sb-printhead-v6": {
+   "name": "Stealthburner printhead for E3D V6",
+   "kind": "toolhead-body",
+   "made": "printed",
+   "about": "Front and rear halves that hold the hotend.",
+   "tags": [
+    "stealthburner"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 47.4,
+    "known": "derived",
+    "how": "53.14 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "Voron Stealthburner",
+    "url": "https://github.com/VoronDesign/Voron-Stealthburner/tree/1572a42e6df5d2f0ddf04a2145be4dc9c3693723",
+    "commit": "1572a42e6df5d2f0ddf04a2145be4dc9c3693723",
+    "license": "GPL-3.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "cw2-tap-face",
+     "known": "derived"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "sb-hotend-v6",
+     "required": true,
+     "known": "published"
+    },
+    {
+     "mount": "sb-extruder",
+     "known": "derived"
+    },
+    {
+     "mount": "sb-front",
+     "known": "derived"
+    }
+   ]
+  },
   "sherpa-mini": {
    "name": "Sherpa Mini extruder",
    "kind": "extruder",
@@ -2140,7 +2289,7 @@
     "name": "Sherpa Mini extruder",
     "url": "https://github.com/Annex-Engineering/Sherpa_Mini-Extruder/tree/e95e98dcb83f523c33f022acfd5be4893082ae3c",
     "commit": "e95e98dcb83f523c33f022acfd5be4893082ae3c",
-    "license": "see repo LICENSE.md"
+    "license": "ANNEX Engineering License Agreement: personal, academic or non-commercial use only, with credit; what is made from it keeps the same license"
    },
    "mounts_to": [
     {
@@ -2591,6 +2740,18 @@
   "sb-hotend": {
    "name": "Stealthburner printhead's hotend pocket",
    "about": "Different for every hotend: each printhead version is printed for one hotend."
+  },
+  "sb-hotend-dragon": {
+   "name": "Stealthburner printhead's pocket for a Phaetus Dragon",
+   "about": "Printed for this hotend alone."
+  },
+  "sb-hotend-rapido": {
+   "name": "Stealthburner printhead's pocket for a Phaetus Rapido",
+   "about": "Printed for this hotend alone."
+  },
+  "sb-hotend-v6": {
+   "name": "Stealthburner printhead's pocket for an E3D V6",
+   "about": "Printed for this hotend alone."
   },
   "a4t-hotend-bambu": {
    "name": "A4T pocket for a Bambu Lab-style hotend",

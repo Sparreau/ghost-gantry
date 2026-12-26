@@ -1,0 +1,19 @@
+# Beefy front idlers on the printer's own toolhead, in place of Voron's.
+base = "../parts.toml"
+name = "SIM voron-24, Beefy front idlers"
+remove = ["idler-left", "idler-right"]
+
+[[swap]]
+kind = "front idlers"
+name = "Beefy"
+model = "voron24-350-bfi"
+
+[[part]]
+id = "idler-left"
+part = "bfi-24-front-idler-left"
+on = "gantry"
+
+[[part]]
+id = "idler-right"
+part = "bfi-24-front-idler-right"
+on = "gantry"

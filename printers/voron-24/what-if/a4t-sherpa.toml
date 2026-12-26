@@ -1,0 +1,81 @@
+# An A4T toolhead with a Sherpa Mini extruder, which screws onto the cowling without an adapter.
+base = "../parts.toml"
+name = "SIM voron-24, A4T with Sherpa Mini"
+remove = ["printhead", "hotend", "cover", "hotend-fan", "part-fan", "lights", "extruder", "toolboard", "idler-left", "idler-right"]
+
+[[swap]]
+kind = "extruder"
+name = "Sherpa Mini"
+model = "voron24-350-a4t-sherpa"
+[[swap]]
+kind = "toolhead"
+name = "A4T"
+also = true
+[[swap]]
+kind = "front idlers"
+name = "Beefy"
+also = true
+[[swap]]
+kind = "hotend mount"
+name = "Bambu-style"
+also = true
+
+[[part]]
+id = "idler-left"
+part = "bfi-24-front-idler-left"
+on = "gantry"
+
+[[part]]
+id = "idler-right"
+part = "bfi-24-front-idler-right"
+on = "gantry"
+
+[[part]]
+id = "body"
+part = "a4t-cowling-bambu-sherpa-tap"
+on = "carriage"
+
+[[part]]
+id = "hotend"
+part = "bambu-style-hotend"
+on = "body"
+
+[[part]]
+id = "hotend-duct"
+part = "a4t-hotend-duct-bambu"
+on = "body"
+
+[[part]]
+id = "hotend-fan"
+part = "fan-2510-24v"
+on = "body"
+
+[[part]]
+id = "part-fan-left"
+part = "fan-4010-gdstime-12k-24v"
+on = "body"
+
+[[part]]
+id = "part-fan-right"
+part = "fan-4010-gdstime-12k-24v"
+on = "body"
+
+[[part]]
+id = "lights"
+part = "leds-neopixel-3"
+on = "body"
+
+[[part]]
+id = "extruder"
+part = "sherpa-mini"
+on = "body"
+
+[[part]]
+id = "board-mount"
+part = "a4t-board-mount-sherpa-mini"
+on = "extruder"
+
+[[part]]
+id = "toolboard"
+part = "ebb36-v12"
+on = "board-mount"

@@ -19,6 +19,23 @@ z = [-5, 310]
 known = "derived"
 how = "position_min and position_max in printer.cfg."
 
+# What the page calls these parts, beside the ones in what-if/ that can take their place.
+[[swap]]
+kind = "toolhead"
+name = "Stealthburner"
+[[swap]]
+kind = "extruder"
+name = "Clockwork 2"
+[[swap]]
+kind = "hotend mount"
+name = "E3D Revo Voron"
+[[swap]]
+kind = "front idlers"
+name = "Voron's own"
+[[swap]]
+kind = "carriage"
+name = "Voron Tap"
+
 [[part]]
 id = "frame"
 part = "voron-24-frame"

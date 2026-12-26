@@ -1,0 +1,20 @@
+# Ramalama2's front idlers on the printer's own toolhead, in place of Voron's.
+base = "../parts.toml"
+name = "SIM voron-24, Ramalama2 front idlers"
+remove = ["idler-left", "idler-right"]
+
+[[swap]]
+kind = "front idlers"
+name = "Ramalama2"
+model = "voron24-350-ramalama"
+but = "The published CAD has no screws and no lid for the clamp of the Z belt, so the picture leaves them out."
+
+[[part]]
+id = "idler-left"
+part = "ramalama-24-front-idler-left"
+on = "gantry"
+
+[[part]]
+id = "idler-right"
+part = "ramalama-24-front-idler-right"
+on = "gantry"

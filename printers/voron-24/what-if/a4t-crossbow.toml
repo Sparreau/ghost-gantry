@@ -4,6 +4,28 @@ base = "../parts.toml"
 name = "SIM voron-24, A4T with Crossbow and WristWatch G2"
 remove = ["printhead", "hotend", "cover", "hotend-fan", "part-fan", "lights", "extruder", "toolboard", "idler-left", "idler-right"]
 
+[[swap]]
+kind = "cutter"
+name = "Crossbow"
+model = "voron24-350-a4t-crossbow"
+but = "The arm on the frame that pushes the cutter's lever has no place worked out yet, so the picture leaves it out."
+[[swap]]
+kind = "toolhead"
+name = "A4T"
+also = true
+[[swap]]
+kind = "extruder"
+name = "WristWatch G2"
+also = true
+[[swap]]
+kind = "front idlers"
+name = "Beefy"
+also = true
+[[swap]]
+kind = "hotend mount"
+name = "Bambu-style"
+also = true
+
 [[part]]
 id = "idler-left"
 part = "bfi-24-front-idler-left"

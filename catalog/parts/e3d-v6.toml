@@ -1,0 +1,67 @@
+id = "e3d-v6"
+name = "E3D V6 hotend"
+kind = "hotend"
+made = "bought"
+source = "none"
+about = "E3D's classic hotend, held by the groove at its top."
+mass = { g = 50, known = "guess", check = "Weigh it: 50 g is only a round number for a hotend of this size." }
+
+[[mounts_to]]
+mount = "sb-hotend-v6"
+known = "published"
+link = "stealthburner:STLs/Stealthburner/Printheads"
+note = "Voron names a printhead after this hotend. Its variants differ, so check yours."
+
+[[physics]]
+what = "nozzle_mm"
+value = 0.4
+known = "guess"
+check = "Read the size on the nozzle you fit: 0.4 mm is only the usual one."
+note = "The heater's watts and the block's heat aren't here, as nobody has looked them up: the simulator keeps what it had."
+
+[[config]]
+section = "extruder"
+option = "control"
+action = "recalibrate"
+why = "Another heater and block: run PID again."
+known = "derived"
+how = "PID values belong to one heater, block and sensor."
+
+[[config]]
+section = "extruder"
+option = "sensor_type"
+action = "check"
+why = "It may come with another temperature sensor, and the wrong type reads wrong temperatures."
+known = "guess"
+check = "Find the sensor's type in the hotend's papers before heating it."
+
+[[config]]
+section = "extruder"
+option = "max_temp"
+action = "check"
+why = "This hotend's limit isn't the old one's."
+known = "guess"
+check = "Find the rating of the hotend, its heater and its sensor. The lowest one counts."
+
+[[config]]
+section = "extruder"
+option = "pressure_advance"
+action = "recalibrate"
+why = "Another melt zone."
+known = "derived"
+how = "Pressure advance depends on the filament between gears and nozzle."
+
+[[config]]
+section = "probe"
+option = "z_offset"
+action = "recalibrate"
+why = "The hotend has been taken out, and another nozzle put in."
+known = "derived"
+how = "Tap's offset is measured with the nozzle in place."
+
+[[config]]
+section = "input_shaper"
+action = "recalibrate"
+why = "The toolhead's mass changes."
+known = "derived"
+how = "Resonance depends on the moving mass."

@@ -62,6 +62,27 @@ frame = "The nozzle's axis, at the hotend's upper mounting face."
 known = "published"
 link = "stealthburner:STLs/Stealthburner/Printheads"
 
+[sb-hotend-dragon]
+name = "Stealthburner printhead's pocket for a Phaetus Dragon"
+about = "Printed for this hotend alone."
+frame = "The nozzle's axis, at the hotend's upper mounting face."
+known = "published"
+link = "stealthburner:STLs/Stealthburner/Printheads"
+
+[sb-hotend-rapido]
+name = "Stealthburner printhead's pocket for a Phaetus Rapido"
+about = "Printed for this hotend alone."
+frame = "The nozzle's axis, at the hotend's upper mounting face."
+known = "published"
+link = "stealthburner:STLs/Stealthburner/Printheads"
+
+[sb-hotend-v6]
+name = "Stealthburner printhead's pocket for an E3D V6"
+about = "Printed for this hotend alone."
+frame = "The nozzle's axis, at the hotend's upper mounting face."
+known = "published"
+link = "stealthburner:STLs/Stealthburner/Printheads"
+
 [a4t-hotend-bambu]
 name = "A4T pocket for a Bambu Lab-style hotend"
 about = "Two pairs of small screws from the side, 6.85 mm apart vertically."

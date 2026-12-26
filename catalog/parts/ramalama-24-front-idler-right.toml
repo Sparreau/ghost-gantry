@@ -11,7 +11,7 @@ mass = { g = 22.7, known = "derived", how = "26.5 cm3 in CAD, printed in ASA wit
 file = "ramalama/Front-Idlers_Housing.stp"
 axes = "x -z y"
 origin = [-10, 20, 0]
-note = "The housing only. The project's files are drawn for printing: the turn is worked out from its 2020 extrusion pocket, and the left one is taken to be the same print turned over, since the two belts sit 5 mm above and below the middle."
+note = "The housing only. The project's files are drawn for printing: the turn is worked out from its 2020 extrusion pocket, and the left one is taken to be the same print turned over, since the two belts sit 5 mm above and below the middle. That puts both bearings exactly where the stock ones are."
 
 [[mounts_to]]
 mount = "front-idler-24-right"
