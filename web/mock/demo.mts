@@ -12,7 +12,7 @@
 // own programs built in this checkout, or DW_SIMD_TARGET naming the volume of one that has them.
 import { createReadStream, existsSync, globSync, readFileSync, statSync } from 'node:fs';
 import { createServer as createHttp, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
-import { basename, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 import { localFiles } from '../server/local-files.ts';
@@ -42,7 +42,7 @@ function serveModel(req: IncomingMessage, res: ServerResponse, override?: string
 
 /** `idle`: without the mock simulator, for a page that shows something else. */
 export async function startDemo(options: MockServerOptions & { port?: number; model?: string; idle?: boolean } = {}): Promise<{ url: string; mock: MockServer; http: Server; close(): Promise<void> }> {
-  const port = options.port ?? 18102, http = createHttp(), quick = quickLook({ root: ROOT, local: LOCAL });
+  const port = options.port ?? 18102, http = createHttp(), printers = globSync('*/host.toml', { cwd: join(ROOT, 'printers') }).map((f) => dirname(f)), quick = quickLook({ root: ROOT, local: LOCAL, printers });
   const vite = await createServer({
     configFile: fileURLToPath(new URL('vite.config.ts', import.meta.url)), logLevel: 'warn', appType: 'spa',
     server: { middlewareMode: true, host: '127.0.0.1', hmr: { server: http, path: '/hmr' }, fs: { allow: [fileURLToPath(new URL('..', import.meta.url))] } },

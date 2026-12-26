@@ -132,8 +132,11 @@ COPY firmware/configs /firmware/configs
 RUN mkdir -p /out /klipper && cd /firmware/configs && for c in *.config; do c=${c%.config}; \
       bash /firmware/build_in_docker.sh v0.14.0 "${c%-slb}" "$c" && rm -rf /tmp/klipper || exit 1; done
 
-# Each printer's config, made ready. The ten-color printer's is written by Happy Hare's own installer, which
+# Each printer's config, made ready. One with an EMU gets its config from Happy Hare's own installer, which
 # gets no network and looks for Klipper's Python in this place.
+#
+# `configs` is the folder that DW_CONFIGS names (README.md), or printers/ again. It's only there while bake.py
+# runs, which takes .cfg files from it and nothing else, so what else is in it doesn't get into an image.
 FROM debian:bookworm-slim AS prepared
 RUN apt-get update && apt-get install -y --no-install-recommends make python3 python3-venv git ca-certificates \
     && rm -rf /var/lib/apt/lists/* \
@@ -148,14 +151,15 @@ COPY catalog catalog
 COPY docker/bake.py docker/
 COPY printers printers
 ARG KLIPPER_COMMIT MOONRAKER_COMMIT
-RUN --network=none python3 docker/bake.py /prepared /presets
+RUN --network=none --mount=type=bind,from=configs,target=/configs \
+    DW_CONFIGS=/configs python3 docker/bake.py /prepared /presets
 
 FROM host-simd AS printer
 COPY --from=simd /out /opt/simd
 COPY --from=firmware /out /srv/firmware
 COPY docker/run.py /srv/
 COPY catalog /srv/catalog
-COPY printers /srv/printers
+COPY --from=prepared /w/printers /srv/printers
 COPY --from=prepared /prepared /srv/prepared
 # None of it runs as root. It adds modules such as Happy Hare's to Klipper's and Moonraker's folders, so it
 # owns the folders.
@@ -182,12 +186,14 @@ RUN mkdir /html && unzip -q /mainsail.zip -d /html
 FROM node:24-bookworm-slim AS mainsails
 COPY --from=mainsail /html /html
 COPY docker/mainsail.ts /
-RUN node /mainsail.ts /html /mainsails voron-24 ten-color
+COPY --from=prepared /prepared/printers.json /
+RUN node /mainsail.ts /html /mainsails /printers.json
 
 FROM node:24-bookworm-slim AS web
 COPY --from=mainsails /mainsails /srv/mainsail
 COPY --from=page /page /srv/page
 COPY --from=prepared /presets /srv/page/orca
+COPY --from=prepared /prepared/printers.json /srv/page/
 COPY catalog /srv/catalog
 COPY web/server /srv/web/server
 RUN install -d /files
@@ -206,7 +212,7 @@ COPY --from=firmware /out /srv/firmware/out
 COPY firmware/quicklook /srv/firmware/quicklook
 COPY host/batch.sh /srv/firmware/quicklook/
 COPY web/server /srv/web/server
-COPY printers /srv/printers
+COPY --from=prepared /w/printers /srv/printers
 COPY --from=prepared /prepared /srv/prepared
 RUN install -d -o dw -g dw /scratch /files/quicklook
 USER dw
@@ -229,6 +235,7 @@ ENV UV_NO_SYNC=1 UV_OFFLINE=1
 RUN cd tools/cad && uv run python -c 'import OCP.STEPControl, manifold3d, fast_simplification' \
     && cd ../catalog && uv run python -c 'import OCP.Bnd, fcl, rtree, trimesh'
 COPY tools tools
+COPY host/printer.py host/
 COPY catalog catalog
 COPY printers printers
 ENTRYPOINT ["uv", "run", "--no-project", "python", "tools/get_models.py"]

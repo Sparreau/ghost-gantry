@@ -31,8 +31,8 @@ SAMPLES = Path(__file__).resolve().parent / "samples"
 
 def config_of(entry: dict) -> tuple[klippercfg.Config, str]:
     """The printer's config, and its folder in this repo."""
-    file = Path(entry["config"]["file"])
-    return klippercfg.load(paths.ROOT / file), file.parent.as_posix()
+    name = entry["config"]["file"]
+    return klippercfg.load(paths.config_file(name)), Path(name).parent.as_posix()
 
 
 def result(b: builds.Build, cat: catalog.Catalog, travel: dict | None = None) -> tuple[dict, str]:

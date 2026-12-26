@@ -1,4 +1,4 @@
-"""Check SIM ten-color's config with 5 and 10 lanes in Klipper's batch mode. Takes a minute.
+"""Check the config of a printer with an EMU with 5 and 10 lanes in Klipper's batch mode. Takes a minute.
 
     uv run --no-project python emu/test_config.py [--lanes 5]
 
@@ -20,7 +20,7 @@ import batch_check  # noqa: E402
 import make_config  # noqa: E402
 import prepare  # noqa: E402
 import sim  # noqa: E402
-from printer import Printer  # noqa: E402
+from printer import Printer, designs  # noqa: E402
 
 LANE = "v0.14.0-stm32g0b1xx-slb"
 
@@ -43,7 +43,7 @@ PRINT_END
 
 
 def check(lanes: int) -> list[str]:
-    printer = Printer.load("ten-color")
+    printer = Printer.load(designs()[0])
     boards = dict(printer.dictionaries)
     boards |= {f"unit0_gate{lane}": LANE for lane in range(lanes)}
     printer = dataclasses.replace(printer, dictionaries=boards, design=printer.design | {"lanes": lanes})
@@ -51,7 +51,7 @@ def check(lanes: int) -> list[str]:
     if missing := {d for d in boards.values() if not (batch_check.DICTS / f"{d}.dict").exists()}:
         built = f"{batch_check.DICTS.relative_to(ROOT).as_posix()}/ lacks {', '.join(sorted(missing))}"
         return [f"The boards' firmware isn't built: {built}. Run: bash firmware/build.sh"]
-    out = ROOT / "local" / "run" / f"ten-color-batch-{lanes}"
+    out = ROOT / "local" / "run" / f"{printer.name}-batch-{lanes}"
     prepare.prepare_design(printer, out)
     # Every probe "triggers" at the bottom of Z here, and Klipper refuses a mesh 5 mm down with fade.
     config = out / "config" / "printer.cfg"

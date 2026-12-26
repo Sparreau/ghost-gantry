@@ -1,6 +1,6 @@
 // Starting and stopping a quick look from the page, with a stand-in for quicklook.py.
 import assert from 'node:assert/strict';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer, request, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
@@ -130,6 +130,8 @@ test('a printer\u2019s description has one number, the same as in Python', async
   const folder = join(local, 'printers', 'voron-24'); mkdirSync(join(folder, 'config'), { recursive: true });   // tests/test_quicklook.py has the same files
   for (const [name, text] of Object.entries({ 'build.toml': 'a = 1\r\nb = 2\n', 'config/printer.cfg': '[mcu]\n', 'config/B.cfg': '', 'host.toml': 'left out' })) writeFileSync(join(folder, name), text);
   const now = 'adcf444b2954451249a66e5744a4767fa9db288815c042ea045558496a6a1b8d'; assert.equal(machineSha256(folder), now);
+  const elsewhere = join(local, 'elsewhere'); cpSync(join(folder, 'config'), elsewhere, { recursive: true });
+  assert.equal(machineSha256(folder, elsewhere), now, 'wherever its config is');
   const results = [['same', now], ['other', 'f'.repeat(64)]].map(([name, machine_sha256]) => ({ name, made: { machine_sha256 } }));
   mkdirSync(join(local, 'quicklook/voron-24'), { recursive: true }); writeFileSync(join(local, 'quicklook/voron-24/index.json'), JSON.stringify({ results }));
   assert.deepEqual((await ask('GET', '/older?printer=voron-24&name=same')).body, []);

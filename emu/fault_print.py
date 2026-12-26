@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "host"), str(ROOT / "emu")]
 from color_print import marks, write  # noqa: E402
-from printer import Printer  # noqa: E402
+from printer import Printer, designs  # noqa: E402
 from sim import ApiError, Moonraker  # noqa: E402
 from state import State  # noqa: E402
 
@@ -65,7 +65,7 @@ def recover(moonraker: Moonraker, state: State, tool: int, new_spool: bool) -> N
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
-    printer = Printer.load("ten-color")
+    printer = Printer.load(sys.argv[1] if len(sys.argv) > 1 else designs()[0])
     moonraker = Moonraker(printer.moonraker_url)
     moonraker.wait_ready(60)
     text, changes = write(2, 6, 1.0)

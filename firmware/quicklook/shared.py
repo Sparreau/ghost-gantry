@@ -30,11 +30,15 @@ def clean_name(file_name: str, sha256: str) -> str:
     return f"{safe or 'print'}-{sha256[:8]}"
 
 
-def machine_sha256(folder: Path) -> str:
-    """One number for the whole description of a simulated printer, to tell whether it has changed."""
-    found = [f for name in MACHINE for f in [folder / name, *(folder / name).rglob("*")] if f.is_file()]
+def machine_sha256(folder: Path, config: Path | None = None) -> str:
+    """One number for the whole description of a simulated printer, to tell whether it has changed.
+    `config`: where its config is, if not in its own folder."""
+    places = {name: folder / name for name in MACHINE} | ({"config": config} if config else {})
+    found = {name: place for name, place in places.items() if place.is_file()}
+    found |= {f"{name}/{f.relative_to(place).as_posix()}": f
+              for name, place in places.items() for f in place.rglob("*") if f.is_file()}  # fmt: skip
     total = hashlib.sha256()
-    for name, file in sorted((f.relative_to(folder).as_posix(), f) for f in found):
+    for name, file in sorted(found.items()):
         data = file.read_bytes().replace(b"\r\n", b"\n")  # git may write either in Windows
         total.update(f"{name} {len(data)}\n".encode() + data)
     return total.hexdigest()

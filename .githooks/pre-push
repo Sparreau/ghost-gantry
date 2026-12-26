@@ -1,0 +1,7 @@
+#!/bin/sh
+# Refuses to push private history to the public repo. Turned on together with pre-commit.
+# The checks are in check_push.py. Git gives it the remote's name and address, and says what goes there.
+if command -v uv >/dev/null 2>&1; then
+  exec uv run --no-project --quiet python .githooks/check_push.py "$@"
+fi
+exec python3 .githooks/check_push.py "$@"

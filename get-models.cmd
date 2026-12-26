@@ -1,10 +1,12 @@
 @echo off
 rem Makes the 3D models the page shows, from CAD that the parts' makers publish. It says what it would download and
-rem asks first. Usage: get-models [voron-24 ^| ten-color]
+rem asks first. Usage: get-models [voron-24 ^| ten-color ^| ...]
 cd /d "%~dp0"
 set result=1
 where docker >nul 2>nul || (echo This needs Docker Desktop: https://www.docker.com/products/docker-desktop & goto end)
 docker info >nul 2>nul || (echo Docker isn't running. Start Docker Desktop, wait until it says that it's running, and try again. & goto end)
+rem The printers' containers are in another file, which start.cmd writes
+set COMPOSE_IGNORE_ORPHANS=1
 docker compose build --quiet models
 set result=%errorlevel%
 if not %result%==0 (echo The model maker couldn't be built. The reason is above. & goto end)

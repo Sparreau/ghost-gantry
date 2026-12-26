@@ -1,4 +1,4 @@
-# emu: the filament changer of SIM ten-color
+# emu: the filament changer of SIM ten-color, and of any printer with an EMU
 
 A tall Voron 2.4 (330x330x470) with an EMU, of 5 or 10 lanes. **A design: nobody has built it.** The facts, the choice of software and the results are in `docs/emu.md`.
 
@@ -6,7 +6,7 @@ A tall Voron 2.4 (330x330x470) with an EMU, of 5 or 10 lanes. **A design: nobody
 |---|---|
 | `software.toml`, `software.lock.json` | Happy Hare, at one commit, with Git's hash of every file used |
 | `fetch.py` | Downloads those files one by one into `local/src/` |
-| `make_config.py` | Runs Happy Hare's own installer on `printers/ten-color/changer.config` |
+| `make_config.py` | Runs Happy Hare's own installer on `printers/<name>/changer.config` |
 | `test_config.py` | Real Klipper and Happy Hare read the config, with 5 lanes and with 10 |
 | `make_build.py` | Makes simd's build file from that config, so pins and boards are written down once. `host/sim.py` runs it |
 | `test_build.py` | Every motor, heater, switch and sensor in the config is in the build file |

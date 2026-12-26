@@ -1,4 +1,4 @@
-# How the simulated voron-24's Klipper host runs. `host/printer.py` reads it.
+# What sets the simulated voron-24 apart, but for its machine and its config. `host/printer.py` reads it.
 
 # One version for the host and every board: Klipper's release from 2026-11-20.
 [klipper]
@@ -30,6 +30,32 @@ EBBCan = "v0.14.0-stm32g0b1xx"
 color = "#3ddccb"  # ghost teal
 background = "#11161b"
 stripes_deg = 135
+
+# In the app (start.cmd). A printer that's off costs nothing, and the page turns it on and off.
+[app]
+start = "on"  # until someone turns it off
+
+# On the page: the colors of its printed parts, and its frame's finish.
+[page]
+main = "#0c0c0e"
+accent = "#b01414"
+frame = "black"
+
+# What get-models.cmd makes for it: a model's file, its assembly in catalog/, and the frame it's made for, if any.
+[[models]]
+file = "voron24-350.glb"
+assembly = "voron24-350/frame.toml"
+[[models]]
+file = "toolhead-stock.glb"
+assembly = "toolhead-stock/assembly.toml"
+# Its trial builds
+[[models]]
+file = "toolhead-a4t.glb"
+assembly = "toolhead-a4t/assembly.toml"
+[[models]]
+file = "front-idlers-bfi-350.glb"
+assembly = "front-idlers-bfi/assembly.toml"
+frame = "voron24-350/frame.toml"
 
 [orca]
 plate = [350, 350]

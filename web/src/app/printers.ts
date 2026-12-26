@@ -25,13 +25,23 @@ export interface SimPrinter {
 
 /** Built for the app (compose.yaml), where everything is at the page's own address: web/server/serve.ts. */
 export const IN_APP = import.meta.env?.MODE === 'server';
-const there = (p: SimPrinter): SimPrinter => IN_APP ? { ...p, state: `${location.origin.replace(/^http/, 'ws')}/state/${p.id}`, mainsail: `/sim/${p.id}/`, moonraker: `/sim/${p.id}` } : p;
+/** A printer as host/printer.py describes it: `for_page`. */
+export interface Listed { id: string; structure: string; ports: { simd: number; moonraker: number; mainsail: number }; look: SimPrinter['look']; changer?: string; spools?: string[]; design?: true }
 
-export const PRINTERS: SimPrinter[] = [
-  { id: 'voron-24', state: 'ws://127.0.0.1:28200/state', mainsail: 'http://127.0.0.1:28080', moonraker: '/moonraker/voron-24', structure: 'voron24-350', look: { main: '#0c0c0e', accent: '#b01414', frame: 'black' } },
-  { id: 'ten-color', state: 'ws://127.0.0.1:28220/state', mainsail: 'http://127.0.0.1:28082', moonraker: '/moonraker/ten-color', structure: 'voron24-330-emu', changer: 'emu', design: true,
-    spools: ['#161618', '#f4f4f0', '#c4161c', '#f5c400', '#1f4fa8', '#1e8a3c', '#f26a1b', '#8a8d91', '#6a3ba0', '#0f9aa0'], look: { main: '#0c0c0e', accent: '#2f5f8f', frame: 'black' } },
-].map((p) => there(p as SimPrinter));
+/** Where each one answers: in the app at the page's own address, otherwise at its own ports. */
+export function placed({ ports, ...p }: Listed): SimPrinter {
+  if (IN_APP) return { ...p, state: `${location.origin.replace(/^http/, 'ws')}/state/${p.id}`, mainsail: `/sim/${p.id}/`, moonraker: `/sim/${p.id}` };
+  return { ...p, state: `ws://127.0.0.1:${ports.simd}/state`, mainsail: `http://127.0.0.1:${ports.mainsail}`, moonraker: `/moonraker/${p.id}` };
+}
+
+/** Every folder in printers/, once `findPrinters` has asked the page's server. */
+export const PRINTERS: SimPrinter[] = [];
+export async function findPrinters(): Promise<void> {
+  const r = await fetch('/printers.json');
+  if (!r.ok) throw new Error(`the list of printers is missing (${r.status})`);
+  PRINTERS.splice(0, Infinity, ...(await r.json() as Listed[]).map(placed));
+  if (!PRINTERS.length) throw new Error('there are no printers in printers/');
+}
 
 /** What starts it. For work on the page, a command for PowerShell in the project folder. */
 export const startCommand = (p: SimPrinter): string | (() => Promise<void>) => IN_APP ? async () => {

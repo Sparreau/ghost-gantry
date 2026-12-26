@@ -32,4 +32,5 @@ browser. `README.md` says how to run it, `docs/architecture.md` how the pieces m
 - Only one program at a time may measure or take pictures with the graphics card: `gpuLock` in
   `web/bench/tools/local.mts` sees to it.
 - Before a commit: `uv run --no-project python .githooks/check_staged.py --all`, and your area's tests (`README.md`).
-  `git config core.hooksPath .githooks` runs the check at each commit.
+  `git config core.hooksPath .githooks` runs the check at each commit, and at each push one that keeps private history
+  out of the public repo (`.githooks/check_push.py`).

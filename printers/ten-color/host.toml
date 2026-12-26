@@ -1,5 +1,5 @@
-# How SIM ten-color's Klipper host runs. `host/printer.py` reads it. It's a design: see
-# docs/emu.md.
+# What sets SIM ten-color apart, but for its machine and its config. `host/printer.py` reads it. It's a
+# design: see docs/emu.md.
 
 # One version for the host and every board: Klipper's release from 2026-11-20.
 [klipper]
@@ -18,7 +18,7 @@ moonraker = "printers/ten-color/moonraker.conf"
 firmware = "firmware/out"
 
 [stack]
-id = "emu"
+id = "ten"
 subnet = "10.214.24.64/28"
 
 [ports]  # On 127.0.0.1 only. Listed in docs/architecture.md.
@@ -36,6 +36,31 @@ toolhead = "v0.14.0-stm32g0b1xx"
 color = "#ff8ad8"  # pink
 background = "#1f0a19"
 stripes_deg = 135
+
+[app]
+start = "off"
+
+# On the page: the colors of its printed parts, its frame's finish, and the changer beside it, a folder in catalog/.
+[page]
+main = "#0c0c0e"
+accent = "#2f5f8f"
+frame = "black"
+changer = "emu"
+
+# What get-models.cmd makes for it: a model's file, its assembly in catalog/, and the frame it's made for, if any.
+[[models]]
+file = "voron24-330-tall.glb"
+assembly = "voron24-330-tall/frame.toml"
+[[models]]
+file = "toolhead-emu.glb"
+assembly = "toolhead-emu/assembly.toml"
+[[models]]
+file = "front-idlers-bfi-330-tall.glb"
+assembly = "front-idlers-bfi/assembly.toml"
+frame = "voron24-330-tall/frame.toml"
+[[models]]
+file = "emu-ten-lanes.glb"
+assembly = "emu/assembly.toml"
 
 [orca]
 plate = [330, 330]

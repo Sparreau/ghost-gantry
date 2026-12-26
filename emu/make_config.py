@@ -1,8 +1,8 @@
-"""Make SIM ten-color's config: ours, plus what Happy Hare's own installer writes for it.
+"""Make the config of a printer with an EMU: ours, plus what Happy Hare's own installer writes for it.
 
-    uv run --no-project python emu/make_config.py [--lanes 5|10] [--real]
+    uv run --no-project python emu/make_config.py [ten-color] [--lanes 5|10] [--real]
 
-The installer runs unmodified, in a container with no network, on `printers/ten-color/changer.config`
+The installer runs unmodified, in a container with no network, on `printers/<name>/changer.config`
 and this many lane boards. The result goes to `local/emu/<lanes>-<hash of everything that went in>/`,
 so the same input is made once:
 
@@ -26,11 +26,13 @@ import tarfile
 import tomllib
 from pathlib import Path
 
-import fetch
-
 ROOT = Path(__file__).resolve().parent.parent
+sys.path[:0] = [str(ROOT / "host"), str(ROOT / "emu")]
+
+import fetch  # noqa: E402
+from printer import designs, folder  # noqa: E402
+
 HERE = ROOT / "emu"
-PRINTER = ROOT / "printers" / "ten-color"
 IMAGE = "gg-emu-installer"
 HOME = "/home/dw/printer_data/config"  # where host/ keeps the config; Happy Hare writes it down
 
@@ -62,8 +64,8 @@ def lane_uuid(lane: int) -> str:
     return f"e5000000{lane:04x}"
 
 
-def choices(lanes: int, real: bool) -> str:
-    lines = [(PRINTER / "changer.config").read_text(encoding="utf-8")]
+def choices(name: str, lanes: int, real: bool) -> str:
+    lines = [(folder(name) / "changer.config").read_text(encoding="utf-8")]
     lines += ["# Added by emu/make_config.py. PLACEHOLDER: every id here is made up.",
               f"CONFIG_PARAM_NUM_GATES={lanes}"]  # fmt: skip
     for lane in range(lanes):
@@ -86,10 +88,10 @@ def check(asked: str, resolved: str) -> None:
             raise ConfigError(f"the installer didn't take {key}={value}: it has {got.get(key)}")
 
 
-def make(lanes: int = 10, real: bool = False) -> Path:
+def make(name: str, lanes: int = 10, real: bool = False) -> Path:
     projects = tomllib.loads((HERE / "software.toml").read_text(encoding="utf-8"))
-    asked = choices(lanes, real)
-    own = (PRINTER / "config" / "printer.cfg").read_bytes()
+    asked = choices(name, lanes, real)
+    own = (folder(name) / "config" / "printer.cfg").read_bytes()
     parts = (asked.encode(), own, INSIDE.encode(), projects["happy-hare"]["commit"].encode(),
              (HERE / "Dockerfile.installer").read_bytes())  # fmt: skip
     digest = hashlib.sha256(b"\0".join(parts)).hexdigest()[:10]
@@ -116,25 +118,26 @@ def make(lanes: int = 10, real: bool = False) -> Path:
     # The installer adds its includes to printer.cfg, and ours replaces that file.
     for line in re.findall(r"(?m)^\[include .*?\]", files["config/printer.cfg"].decode()):
         if line not in own.decode():
-            raise ConfigError(f"printers/ten-color/config/printer.cfg needs {line}")
+            raise ConfigError(f"printers/{name}/config/printer.cfg needs {line}")
     files["config/printer.cfg"] = own
     # `choices` goes last: with it there, the folder is whole.
-    for name in sorted(files, key=lambda n: n == "choices"):
-        target = (out / name).resolve()
+    for path in sorted(files, key=lambda n: n == "choices"):
+        target = (out / path).resolve()
         if not target.is_relative_to(out.resolve()):
-            raise ConfigError(f"refusing path {name!r}")
+            raise ConfigError(f"refusing path {path!r}")
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(files[name])
+        target.write_bytes(files[path])
     return out
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("printer", nargs="?", choices=designs(), default=designs()[0])
     parser.add_argument("--lanes", type=int, choices=range(1, 13), default=10, metavar="1-12")
     parser.add_argument("--real", action="store_true", help="as the real printer would have it")
     args = parser.parse_args()
     try:
-        print(make(args.lanes, args.real))
+        print(make(args.printer, args.lanes, args.real))
     except ConfigError as e:
         print(f"Can't make the config: {e}", file=sys.stderr)
         return 1

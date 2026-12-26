@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "host"), str(ROOT / "emu")]
 
-from printer import Printer  # noqa: E402
+from printer import Printer, designs  # noqa: E402
 from sim import ApiError, Moonraker  # noqa: E402
 from state import State  # noqa: E402
 
@@ -153,7 +153,7 @@ def marks(moonraker: Moonraker, since: float) -> dict[str, float]:
 
 
 def run(args, folder: Path) -> dict:
-    printer = Printer.load("ten-color")
+    printer = Printer.load(args.printer)
     moonraker = Moonraker(printer.moonraker_url)
     moonraker.wait_ready(60)
     text, changes = write(args.colors, args.layers, args.multiplier)
@@ -215,6 +215,7 @@ def run(args, folder: Path) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--printer", choices=designs(), default=designs()[0])
     parser.add_argument("--colors", type=int, default=2)
     parser.add_argument("--layers", type=int, default=4)
     parser.add_argument("--multiplier", type=float, default=1.0)

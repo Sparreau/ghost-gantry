@@ -1,6 +1,6 @@
-"""Make the build file `simd` runs for SIM ten-color, from its config and `machine.toml`.
+"""Make the build file `simd` runs for a printer with an EMU, from its config and `machine.toml`.
 
-    uv run --no-project python emu/make_build.py [--lanes 5|10]
+    uv run --no-project python emu/make_build.py [ten-color] [--lanes 5|10]
 
 Boards, pins, directions and distances are read off the config that Klipper gets, so the simulated
 wiring can't differ from it. A section with a pin that no device is known for is an error.
@@ -10,7 +10,6 @@ import argparse
 import json
 import re
 import sys
-import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -18,7 +17,7 @@ sys.path[:0] = [str(ROOT / "host"), str(ROOT / "emu")]
 
 import make_config  # noqa: E402
 import prepare  # noqa: E402
-from printer import Printer  # noqa: E402
+from printer import Printer, designs  # noqa: E402
 
 LANE_FIRMWARE = "v0.14.0-stm32g0b1xx-slb"
 AXES = {"stepper_x": "a", "stepper_y": "b", "stepper_z": "z0", "stepper_z1": "z1",
@@ -211,7 +210,7 @@ class Maker:
             {"motor": motor, "tube_mm": near + pitch * abs(i - (len(lanes) - 1) / 2),
              "spool": {k: spool[k] for k in ("material", "color")}}
             for i, (motor, spool) in enumerate(zip(lanes, side["spools"], strict=False))]  # fmt: skip
-        out = ["# Made by emu/make_build.py. Change printers/ten-color/, not this.", ""]
+        out = [f"# Made by emu/make_build.py. Change printers/{printer.name}/, not this.", ""]
         out += ["devices = [", *(f"  {toml(d)}," for d in self.devices), "]", ""]
         out += ["[printer]", *(f"{k} = {toml(v)}" for k, v in side["printer"].items()), ""]
         for name, o in self.boards.items():
@@ -232,21 +231,22 @@ class Maker:
         return "\n".join(out) + "\n"
 
 
-def make(config: Path) -> str:
-    side = tomllib.loads((ROOT / "printers/ten-color/machine.toml").read_text(encoding="utf-8"))
-    maker = Maker(read(config), side)
+def make(name: str, config: Path) -> str:
+    printer = Printer.load(name)
+    maker = Maker(read(config), printer.described)
     maker.run()
     maker.check_pins()
-    return maker.text(Printer.load("ten-color"))
+    return maker.text(printer)
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("printer", nargs="?", choices=designs(), default=designs()[0])
     parser.add_argument("--lanes", type=int, default=10)
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8", newline="\n")
     try:
-        print(make(make_config.make(args.lanes) / "config"), end="")
+        print(make(args.printer, make_config.make(args.printer, args.lanes) / "config"), end="")
     except (BuildError, make_config.ConfigError) as e:
         print(f"Can't make the build file: {e}", file=sys.stderr)
         return 1

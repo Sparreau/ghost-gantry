@@ -1,6 +1,6 @@
-"""Make the `SIM ten-color` printer preset for OrcaSlicer, for up to ten filaments.
+"""Make an OrcaSlicer preset for a simulated printer with an EMU, for up to ten filaments.
 
-    uv run --no-project python emu/orca/preset.py
+    uv run --no-project python emu/orca/preset.py [ten-color]
 
 It starts from the preset that host/orca/make_preset.py makes for any simulated printer, and adds what
 a filament changer with a cutter needs. The changes and their sources are in SETTINGS. Written to
@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "host"), str(ROOT / "host/orca")]
 
 from make_preset import make_preset, save  # noqa: E402
+from printer import designs  # noqa: E402
 
 # Happy Hare fills in the !words! when the file is uploaded, from the comments OrcaSlicer writes.
 START = """\
@@ -51,18 +52,20 @@ SETTINGS = {
 SECONDS = 52  # for one change of filament, measured: docs/emu.md
 
 
-def make(seconds: float) -> dict:
+def make(name: str, seconds: float = SECONDS) -> dict:
     """`seconds`: how long a change takes, for OrcaSlicer's time estimate."""
     # OrcaSlicer adds the three times up. Nobody can tell them apart in its preview.
     times = {"machine_unload_filament_time": "0", "machine_load_filament_time": "0",
              "machine_tool_change_time": f"{seconds:.0f}"}  # fmt: skip
-    return dict(sorted((make_preset("ten-color") | SETTINGS | times).items()))
+    return dict(sorted((make_preset(name) | SETTINGS | times).items()))
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("printer", nargs="?", choices=designs(), default=designs()[0])
     parser.add_argument("--change-seconds", type=float, default=SECONDS)
-    preset = make(parser.parse_args().change_seconds)
+    args = parser.parse_args()
+    preset = make(args.printer, args.change_seconds)
     print(f"Wrote {save(preset)}\nSends to: {preset['print_host']}")
     return 0
 

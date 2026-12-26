@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "host"))
 
 import prepare  # noqa: E402
+from printer import Printer, config_folder, folder, names  # noqa: E402
 
 STEPPER = {"step_pin": ("tmc2209", "step"), "dir_pin": ("tmc2209", "dir"),
            "enable_pin": ("tmc2209", "enable"), "endstop_pin": ("endstop", "signal")}  # fmt: skip
@@ -45,9 +46,9 @@ WIRING = {
 }  # fmt: skip
 
 
-def read_config(folder: Path) -> dict[str, dict[str, str]]:
+def read_config(place: Path) -> dict[str, dict[str, str]]:
     """The whole config as Klipper merges it: includes in place, SAVE_CONFIG last."""
-    files = prepare.read_tree(folder / "config")
+    files = prepare.read_tree(place)
 
     def text_of(path: str) -> str:
         return files[path].decode()
@@ -72,7 +73,7 @@ class Build:
         self.sim_name = self.data["printer"]["name"]
         self.name = self.sim_name.removeprefix("SIM ")
         self.folder = path.resolve().parent
-        self.config = read_config(self.folder)
+        self.config = read_config(config_folder(self.name) if self.folder == folder(self.name).resolve() else self.folder / "config")
         self.devices = self.data["devices"]
         self.machine = self.data["machine"]
 
@@ -251,7 +252,7 @@ def main() -> None:
     parser.add_argument("files", nargs="*", type=Path, help="default: every build.toml")
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
-    for path in args.files or [*sorted((ROOT / "printers").glob("*/build.toml")), ROOT / "tests/fixtures/modded/build.toml"]:
+    for path in args.files or [*(folder(name) / "build.toml" for name in names() if not Printer.load(name).design), ROOT / "tests/fixtures/modded/build.toml"]:
         build = Build(path)
         name = build.name.replace("-", "_")
         globals()[name] = type(name, (Checks, unittest.TestCase), {"b": build, "maxDiff": None})

@@ -1,6 +1,6 @@
 """For work on the project: a simulated printer, and the page that shows it, straight from this folder.
 
-    uv run --no-project python host/workshop.py start [voron-24 | ten-color] [--replace]
+    uv run --no-project python host/workshop.py start [voron-24 | ten-color | ...] [--replace]
     uv run --no-project python host/workshop.py stop
 
 To just use it, start.cmd is simpler: it needs only Docker (compose.yaml). Both can run at once.
@@ -108,8 +108,7 @@ def simulator_answers(port: int) -> bool:
 
 def models_missing(printer: Printer) -> bool:
     """Whether the page has no 3D models for it. The simulator doesn't need them."""
-    build = ROOT / "printers" / printer.name / ("machine.toml" if printer.design else "build.toml")
-    name = tomllib.loads(build.read_text(encoding="utf-8"))["printer"]["structure"]
+    name = printer.described["printer"]["structure"]
     structure = json.loads((ROOT / "catalog" / name / "structure.json").read_text(encoding="utf-8"))
     return not all((ROOT / "local" / "models" / f).exists() for f in structure["model"]["files"])
 

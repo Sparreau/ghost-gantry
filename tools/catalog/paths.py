@@ -2,13 +2,28 @@
 
 import os
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.append(str(ROOT / "host"))
+
+import printer as printers  # noqa: E402
+
 CATALOG = ROOT / "catalog"
 SCHEMA = CATALOG / "schema"
 PARTS = CATALOG / "parts"
 PRINTERS = ROOT / "printers"
+
+
+def config_file(name: str) -> Path:
+    """The file that a parts.toml names as the printer's config: printers/<name>/config/..., or the same
+    in the folder that DW_CONFIGS names if the printer has no config of its own."""
+    file, folder = ROOT / name, ROOT / "printers"
+    if file.exists() or not file.is_relative_to(folder):
+        return file
+    printer, _, *rest = file.relative_to(folder).parts
+    return printers.config_folder(printer).joinpath(*rest)
 
 
 def _main_checkout() -> Path:

@@ -1,5 +1,5 @@
 // Makes a Mainsail for each printer that lives at /sim/<printer>/ instead of at an address of its own.
-//   node mainsail.ts <Mainsail's released files> <out> <printer> [<printer> ...]
+//   node mainsail.ts <Mainsail's released files> <out> <printers.json>
 //
 // Mainsail knows a path for Moonraker everywhere, but 2.13.2 loses the one in config.json on the way (it's
 // saved as `route_prefix`, which nothing reads), and it has none for its own files. So those addresses change,
@@ -8,7 +8,8 @@
 import { cpSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const [from, out, ...printers] = process.argv.slice(2);
+const [from, out, list] = process.argv.slice(2);
+const printers = (JSON.parse(readFileSync(list, 'utf8')) as { id: string }[]).map((p) => p.id);
 
 for (const printer of printers) {
   const base = `/sim/${printer}`, folder = join(out, printer), assets = join(folder, 'assets');

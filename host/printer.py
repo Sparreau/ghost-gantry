@@ -1,14 +1,17 @@
-"""What sets one simulated printer's Klipper host apart: `printers/<name>/host.toml`.
+"""The simulated printers: one folder each in `printers/`, with a `host.toml`.
 
-Everything here that names a container, port, network, version or color gets it from this file,
-so a printer is added by writing one, and several can run at once.
+    uv run --no-project python host/printer.py      the list, as the page's server reads it
+
+Everything that names a printer, container, port, network, version or color gets it from here, so a
+printer is added by adding a folder, and several can run at once.
 """
 
 import ipaddress
+import json
 import os
 import re
 import tomllib
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -18,6 +21,23 @@ DEFAULT = "voron-24"
 def folder(name: str = "") -> Path:
     """`printers/`, or DW_PRINTERS: changed copies for a test, which must have ids of their own."""
     return Path(os.environ.get("DW_PRINTERS") or ROOT / "printers") / name
+
+
+def setting(name: str) -> str:
+    """A setting of this PC's: from the environment, or from `.env`, where Docker Compose looks too."""
+    if name in os.environ:
+        return os.environ[name]
+    file = ROOT / ".env"
+    text = file.read_text(encoding="utf-8") if file.exists() else ""
+    found = re.findall(rf"(?m)^{name}=(.*)$", text)
+    return found[-1].strip().strip("\"'") if found else ""
+
+
+def config_folder(name: str) -> Path:
+    """Where a printer's config is: in its own folder or, without one there, in `<name>/config/` in
+    the folder that DW_CONFIGS names. It's only ever read."""
+    own, outside = folder(name) / "config", setting("DW_CONFIGS")
+    return own if own.exists() or not outside else Path(outside) / name / "config"
 
 
 def simulator() -> tuple[Path, str]:
@@ -30,7 +50,15 @@ def simulator() -> tuple[Path, str]:
 
 
 def names() -> list[str]:
-    return sorted(p.parent.name for p in folder().glob("*/host.toml"))
+    """Every printer there is, but for the ones that `printers/leave-out.txt` names, one on each line."""
+    file = folder("leave-out.txt")
+    left_out = file.read_text(encoding="utf-8").split() if file.exists() else []
+    return sorted({p.parent.name for p in folder().glob("*/host.toml")} - set(left_out))
+
+
+def designs() -> list[str]:
+    """The printers with a filament changer, whose config a script makes."""
+    return [name for name in names() if Printer.load(name).design]
 
 
 @dataclass(frozen=True)
@@ -46,10 +74,20 @@ class Printer:
     orca: dict
     # Its config is made by a script when it starts, not kept in config/.
     design: dict | None = None
+    # In the app: whether it's on at first.
+    app: dict = field(default_factory=dict)
+    # How the page shows it: the colors of its printed parts and frame, and its changer's folder in catalog/.
+    page: dict = field(default_factory=dict)
+    # The 3D models that tools/get_models.py makes for it.
+    models: list = field(default_factory=list)
 
     @classmethod
     def load(cls, name: str) -> "Printer":
         file = folder(name) / "host.toml"
+        # It becomes a container's name and part of an address. The names refused are the app's own containers.
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", name) or name in ("web", "quicklook", "models", "printer"):
+            raise ValueError(f"{file.parent}: a printer's folder has a name in lower-case letters, digits and "
+                             "hyphens, and not web, quicklook, models or printer")  # fmt: skip
         data = tomllib.loads(file.read_text(encoding="utf-8"))
         stack = data.pop("stack")
         if not re.fullmatch(r"[a-z][a-z0-9]*", stack["id"]):
@@ -108,6 +146,22 @@ class Printer:
         file = folder(self.name) / "machine.toml" if self.design else self.build_file()
         return tomllib.loads(file.read_text(encoding="utf-8"))["machine"]["filament"]["material"]
 
+    @property
+    def described(self) -> dict:
+        """What `simd` runs, as far as it's written down: a design's boards and devices are made later."""
+        file = folder(self.name) / ("machine.toml" if self.design else "build.toml")
+        return tomllib.loads(file.read_text(encoding="utf-8"))
+
+    def for_page(self) -> dict:
+        """What the page needs to know about it before it runs. web/src/app/printers.ts reads this."""
+        described = self.described
+        look = {"main": "#0c0c0e", "accent": "#b01414", "frame": "black"} | self.page
+        changer = look.pop("changer", None)
+        entry = {"id": self.name, "structure": described["printer"]["structure"], "ports": self.ports, "look": look}
+        if changer:
+            entry |= {"changer": changer, "spools": [s["color"] for s in described["spools"]]}
+        return entry | ({"design": True} if self.design else {})
+
     def compose_env(self) -> dict[str, str]:
         """The variables in host/compose*.yml."""
         return self.build_args | {
@@ -124,3 +178,14 @@ class Printer:
             "DW_SIMD_TARGET": simulator()[1],
             "DW_PARTS": self.build_file().parent.as_posix(),
         } | ({"DW_FIRMWARE": (ROOT / self.design["firmware"]).as_posix()} if self.design else {})
+
+
+def for_page() -> list[dict]:
+    """Every printer, for the page. The ones that are on at first come first."""
+    printers = sorted((Printer.load(name) for name in names()), key=lambda p: (p.app.get("start") != "on", p.name))
+    return [p.for_page() for p in printers]
+
+
+if __name__ == "__main__":
+    # The folder of its config is for the page's server only (web/vite.config.ts)
+    print(json.dumps([p | {"config": config_folder(p["id"]).as_posix()} for p in for_page()]))

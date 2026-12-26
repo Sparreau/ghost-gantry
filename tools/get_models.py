@@ -1,6 +1,6 @@
 """Make the 3D models the page shows, from CAD that the parts' makers publish.
 
-    .\\get-models.cmd [voron-24 | ten-color] [--yes] [--list]
+    .\\get-models.cmd [voron-24 | ten-color | ...] [--yes] [--list]
 
 This project ships no CAD and no models: some makers' licenses don't allow it, and some state none. So this
 script downloads the files from the makers' own GitHub repos, at pinned versions with checked hashes, and
@@ -20,26 +20,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "catalog"
-sys.path.insert(0, str(ROOT / "tools" / "cad"))
+sys.path[:0] = [str(ROOT / "host"), str(ROOT / "tools" / "cad")]
 
 from paths import LOCAL  # noqa: E402
-
-# For each printer: a model's file, its assembly in catalog/, and the frame it's made for, if any.
-MODELS = {
-    "voron-24": [
-        ("voron24-350.glb", "voron24-350/frame.toml", None),
-        ("toolhead-stock.glb", "toolhead-stock/assembly.toml", None),
-        # Its trial builds
-        ("toolhead-a4t.glb", "toolhead-a4t/assembly.toml", None),
-        ("front-idlers-bfi-350.glb", "front-idlers-bfi/assembly.toml", "voron24-350/frame.toml"),
-    ],
-    "ten-color": [
-        ("voron24-330-tall.glb", "voron24-330-tall/frame.toml", None),
-        ("toolhead-emu.glb", "toolhead-emu/assembly.toml", None),
-        ("front-idlers-bfi-330-tall.glb", "front-idlers-bfi/assembly.toml", "voron24-330-tall/frame.toml"),
-        ("emu-ten-lanes.glb", "emu/assembly.toml", None),
-    ],
-}
+from printer import DEFAULT, Printer, names  # noqa: E402
 
 
 def read(file: Path) -> dict:
@@ -63,11 +47,13 @@ def run(*command: str, cwd: Path = ROOT) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("printer", nargs="?", choices=MODELS, default="voron-24")
+    parser.add_argument("printer", nargs="?", choices=names(), default=DEFAULT)
     parser.add_argument("--yes", action="store_true", help="download without asking")
     parser.add_argument("--list", action="store_true", help="say what's needed, and stop")
     args = parser.parse_args()
-    models = MODELS[args.printer]
+    models = [(m["file"], m["assembly"], m.get("frame")) for m in Printer.load(args.printer).models]
+    if not models:
+        raise SystemExit(f"printers/{args.printer}/host.toml names no [[models]].")
     needed = set().union(*(sources_of(CATALOG / assembly) for _, assembly, _ in models))
     own, shared = read(CATALOG / "sources.toml")["sources"], read(CATALOG / "schema" / "sources.toml")
 
@@ -100,8 +86,9 @@ def main() -> None:
         print(f"{name}: {time.monotonic() - started:.0f} s")
     run("uv", "run", "python", "workshop.py", "--all", "--quiet", cwd=ROOT / "tools" / "catalog")
     print("\nDone. Reload the page, or run start.cmd.")
-    if args.printer == "voron-24":
-        print("The models of the ten-color printer: .\\get-models.cmd ten-color")
+    for name in names():
+        if any(not (LOCAL / "models" / m["file"]).exists() for m in Printer.load(name).models):
+            print(f"The models of SIM {name}: .\\get-models.cmd {name}")
 
 
 if __name__ == "__main__":

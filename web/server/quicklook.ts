@@ -1,5 +1,5 @@
 // Lets the page make a quick look: it sends a G-code file, and firmware/quicklook/ works it out. One at a
-// time, for the printers named here, and only for this page. It runs inside Vite, and in the app as a
+// time, for the printers it's given, and only for this page. It runs inside Vite, and in the app as a
 // service of its own (quicklook-app.ts).
 //
 //   GET  /quicklook/job                                  the last one asked for, or null
@@ -35,7 +35,9 @@ export interface QuickLookOptions {
   local: string;
   /** Where a file from the page waits until it's done. Without it, a folder in `local`. */
   uploads?: string;
-  printers?: readonly string[];
+  printers: readonly string[];
+  /** Where a printer's config is, if not in its own folder. */
+  config?: (printer: string) => string;
   /** The program for a printer and a file. For tests. */
   command?: (printer: string, file: string) => [string, string[]];
   /** Milliseconds a canceled one gets to clean up after itself. */
@@ -44,7 +46,6 @@ export interface QuickLookOptions {
   allowed?: (req: IncomingMessage) => boolean;
 }
 
-export const QUICK_PRINTERS = ['voron-24', 'ten-color'] as const;
 const LARGEST = 2 ** 30, ENDED: Stage[] = ['done', 'failed', 'canceled'];
 const RESULT = /^[A-Za-z0-9_-]{1,100}$/;
 
@@ -73,15 +74,16 @@ export function fromThisPage(req: Pick<IncomingMessage, 'headers' | 'method'> & 
 /** One number for the whole description of a simulated printer. firmware/quicklook/shared.py's
  * `machine_sha256` writes the same one into a result; web/mock/quicklook.test.mts holds them together. */
 const MACHINE = ['build.toml', 'machine.toml', 'overrides.cfg', 'changer.config', 'config'];
-export function machineSha256(folder: string): string {
-  const files = (name: string): string[] => { const s = statSync(join(folder, name), { throwIfNoEntry: false }); return !s ? [] : s.isDirectory() ? readdirSync(join(folder, name)).flatMap((f) => files(`${name}/${f}`)) : [name]; };
+export function machineSha256(folder: string, config = join(folder, 'config')): string {
+  const at = (name: string) => name.startsWith('config') ? join(config, name.slice('config'.length)) : join(folder, name);
+  const files = (name: string): string[] => { const s = statSync(at(name), { throwIfNoEntry: false }); return !s ? [] : s.isDirectory() ? readdirSync(at(name)).flatMap((f) => files(`${name}/${f}`)) : [name]; };
   const total = createHash('sha256');
-  for (const name of MACHINE.flatMap(files).sort()) { const data = Buffer.from(readFileSync(join(folder, name), 'latin1').replaceAll('\r\n', '\n'), 'latin1'); total.update(`${name} ${data.length}\n`).update(data); }
+  for (const name of MACHINE.flatMap(files).sort()) { const data = Buffer.from(readFileSync(at(name), 'latin1').replaceAll('\r\n', '\n'), 'latin1'); total.update(`${name} ${data.length}\n`).update(data); }
   return total.digest('hex');
 }
 
 export function quickLook(options: QuickLookOptions) {
-  const known = options.printers ?? QUICK_PRINTERS;
+  const known = options.printers;
   const command = options.command ?? ((printer, file) => ['uv', ['run', '--no-project', 'python', join(options.root, 'web', 'server', 'quicklook_run.py'), printer, file]] as [string, string[]]);
   let job: Job | null = null, child: ChildProcess | null = null, stop: (() => void) | null = null;
 
@@ -153,7 +155,7 @@ export function quickLook(options: QuickLookOptions) {
   function older(printer: string, name: string): string[] | null {
     let made: any; try { made = results(printer).results.find((r: any) => r.name === name)?.made; } catch { /* none */ }
     if (!made) return null;
-    return made.machine_sha256 === machineSha256(join(options.root, 'printers', printer)) ? [] : ['Made with an older config or description of the simulated printer.'];
+    return made.machine_sha256 === machineSha256(join(options.root, 'printers', printer), options.config?.(printer)) ? [] : ['Made with an older config or description of the simulated printer.'];
   }
 
   const busy = () => job !== null && !ENDED.includes(job.stage);

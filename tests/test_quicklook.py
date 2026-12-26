@@ -52,6 +52,9 @@ class Machine(unittest.TestCase):
                                "host.toml": b"left out"}.items():  # fmt: skip
                 (folder / file).write_bytes(text)
             self.assertEqual(shared.machine_sha256(folder), "adcf444b2954451249a66e5744a4767fa9db288815c042ea045558496a6a1b8d")
+            before = shared.machine_sha256(folder)
+            (folder / "config").rename(folder / "elsewhere")
+            self.assertEqual(shared.machine_sha256(folder, folder / "elsewhere"), before)
 
 
 class Index(unittest.TestCase):

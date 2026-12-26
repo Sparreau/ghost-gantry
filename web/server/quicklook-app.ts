@@ -2,9 +2,11 @@
 // already checked who's asking.
 import { createServer } from 'node:http';
 import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { quickLook } from './quicklook.ts';
 
-const inside = '/srv/firmware/quicklook/inside.py', printers = process.env.DW_PRINTERS!.split(',');
+const inside = '/srv/firmware/quicklook/inside.py';
+const printers = (JSON.parse(readFileSync('/srv/prepared/printers.json', 'utf8')) as { id: string }[]).map((p) => p.id);
 // One that was under way when the app stopped won't be finished. This also empties /scratch.
 spawnSync('python3', [inside, '--clean', ...printers], { stdio: 'inherit' });
 const quick = quickLook({ root: '/srv', local: '/files', uploads: '/scratch/uploads', printers, allowed: () => true, command: (printer, file) => ['python3', [inside, printer, file]] });

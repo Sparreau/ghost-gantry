@@ -1,4 +1,4 @@
-"""Measure how busy SIM ten-color's CAN bus is, at 1,000,000 bits a second.
+"""Measure how busy the CAN bus of a printer with an EMU is, at 1,000,000 bits a second.
 
     uv run --no-project python emu/can_load.py "10 lanes, printing" [--seconds 30]
 
@@ -18,6 +18,9 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "host"))
+from printer import Printer, designs  # noqa: E402
+
 BITRATE = 1_000_000
 # Runs in the host's container, which is on the bus and shares simd's network. state.py goes first.
 CAPTURE = r"""
@@ -72,7 +75,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("doing", help="what the printer is doing, for the result's file")
     parser.add_argument("--seconds", type=float, default=30, help="real ones")
-    parser.add_argument("--host", default="gg-emu-host")
+    parser.add_argument("--host", default=Printer.load(designs()[0]).container("host"))
     parser.add_argument("--port", type=int, default=28200, help="simd's, inside the container")
     args = parser.parse_args()
     code = (HERE / "state.py").read_text(encoding="utf-8") + CAPTURE

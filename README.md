@@ -81,10 +81,9 @@ nothing: choose it on the page and click **Start**. For its models, run this in 
 Nobody has tried these yet. In a terminal, in the project's folder:
 
 ```
-export BUILDX_NO_DEFAULT_ATTESTATIONS=1    # so that starting again doesn't end a print
-docker compose up -d --build --wait         # start, then open http://127.0.0.1:28000
+sh start.sh                                 # start, then open http://127.0.0.1:28000
 docker compose build models && docker compose run --rm models
-docker compose down                         # stop
+docker compose down --remove-orphans        # stop
 ```
 
 ## Your own config
@@ -96,6 +95,31 @@ doesn't come back into the folder. To keep that, download the file in Mainsail f
 
 If you change pins, boards or sensors, `printers/voron-24/build.toml` has to say so too: it's the list of what's wired
 to what.
+
+### Add a printer
+
+A printer is a folder in `printers/`. The page, Mainsail, quick look and OrcaSlicer's preset all find it there.
+
+1. Copy `printers/voron-24` and give the copy a name in lower-case letters, digits and hyphens, such as `my-voron`.
+2. In its `build.toml` and `parts.toml`, change `voron-24` to that name in `name`, `printer`, `config` and `file`. Leave
+   the parts' ids, such as `voron-24-frame`.
+3. In its `host.toml`, change the `id`, `subnet`, `[ports]` and `[theme]` `color` to ones that no other printer has. The app
+   doesn't need that, but the tools for work on the project do. `[page]` has its colors on the page.
+4. Put your config in its `config/`, and run `start.cmd`.
+
+**Its config can stay in a folder of its own on this PC.** Leave `config/` out of the printer's folder, and name the
+other folder in a file called `.env` in this project's folder:
+
+```
+DW_CONFIGS=C:/my-configs
+```
+
+`my-voron` then gets the `.cfg` files in `C:/my-configs/my-voron/config/`. They're only read, never changed. A printer
+with a `config/` of its own uses that one. Git ignores `.env`, so it stays on this PC.
+
+All printers in the app run the Klipper version in `compose.yaml`.
+
+To leave a printer out without deleting its folder, put its name in `printers/leave-out.txt`, one on each line.
 
 **Don't put a real printer's `moonraker.conf`, keys or passwords in this folder.** The simulator doesn't need them.
 

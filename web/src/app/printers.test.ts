@@ -1,15 +1,15 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { PRINTERS } from './printers.ts';
+import { PRINTERS, findPrinters } from './printers.ts';
 import { offMiddle } from './views.ts';
 
-test('a printer that is off shows the spools it starts with', () => {
-  for (const p of PRINTERS.filter((p) => p.changer)) {
-    const text = readFileSync(new URL(`../../../printers/${p.id}/machine.toml`, import.meta.url), 'utf8');
-    const spools = text.split(/^\[\[spools\]\]/m).slice(1).map((s) => /^color = "(#[0-9a-f]{6})"/m.exec(s)?.[1]);
-    assert.ok(spools.length); assert.deepEqual(p.spools, spools);
-  }
+test('the page finds the printers where its server says they are', async (t) => {
+  const listed = [{ id: 'my-voron', structure: 'voron24-300', ports: { simd: 1, moonraker: 2, mainsail: 3 }, look: { main: '#000000', accent: '#ffffff', frame: 'black' } }];
+  t.mock.method(globalThis, 'fetch', async (url: string) => { assert.equal(url, '/printers.json'); return Response.json(listed); });
+  await findPrinters();
+  const { ports, ...rest } = listed[0];
+  assert.deepEqual(PRINTERS, [{ ...rest, state: 'ws://127.0.0.1:1/state', mainsail: 'http://127.0.0.1:3', moonraker: '/moonraker/my-voron' }]);
 });
 
 test('the camera places move along with a printer of another size', () => {

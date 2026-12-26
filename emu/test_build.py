@@ -1,4 +1,4 @@
-"""Check the build file that `simd` runs for SIM ten-color, against the config Klipper gets.
+"""Check the build file that `simd` runs for a printer with an EMU, against the config Klipper gets.
 
     uv run --no-project python emu/test_build.py
 
@@ -15,13 +15,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import make_build  # noqa: E402
 import make_config  # noqa: E402
+from printer import Printer, designs  # noqa: E402
+
+NAME = designs()[0]
 
 
 class Build(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.config = {n: make_config.make(n) / "config" for n in (5, 10)}
-        cls.build = {n: tomllib.loads(make_build.make(c)) for n, c in cls.config.items()}
+        cls.config = {n: make_config.make(NAME, n) / "config" for n in (5, 10)}
+        cls.build = {n: tomllib.loads(make_build.make(NAME, c)) for n, c in cls.config.items()}
 
     def test_one_board_and_one_motor_for_each_lane(self):
         for lanes, b in self.build.items():
@@ -52,7 +55,7 @@ class Build(unittest.TestCase):
 
     def test_a_pin_nobody_answers_is_refused(self):
         config = make_build.read(self.config[5])
-        side = tomllib.loads((make_build.ROOT / "printers/ten-color/machine.toml").read_text("utf-8"))
+        side = Printer.load(NAME).described
         for change, reason in [
             ({"servo cutter": {"pin": "toolhead:PB9"}}, "no device for"),
             ({"fan_generic extra": {"pin": "PA3", "max_power": "1.0"}}, "is used by"),

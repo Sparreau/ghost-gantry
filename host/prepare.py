@@ -2,13 +2,13 @@
 
     uv run --no-project python host/prepare.py voron-24
 
-Reads `printers/<name>/config/`, writes Moonraker settings made for the simulator, and prints every
+Reads `printers/<name>/config/`, or the folder that DW_CONFIGS names if there's none (README.md), writes Moonraker settings made for the simulator, and prints every
 difference from the original. If there's a `printers/<name>/overrides.cfg`, that goes above the
 SAVE_CONFIG block: use one to try a real printer's config here without changing it.
 
 The result goes to `local/run/<name>/`, replacing the last one:
 
-    real/                the config as it is in printers/<name>/config/
+    real/                the config as it is there
     config/              the working copy: the .cfg files, moonraker.conf, Mainsail's theme
     serial-links         serial ports the config names, and where the simulated board is
     mainsail-db.jsonl    the name and colors Mainsail shows
@@ -31,7 +31,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from printer import Printer, folder, names
+from printer import Printer, config_folder, folder, names, setting
 
 ROOT = Path(__file__).resolve().parent.parent
 HOST = ROOT / "host"
@@ -116,9 +116,11 @@ def config_hash(files: dict[str, bytes]) -> str:
 
 def read_config(name: str) -> dict[str, bytes]:
     """A printer's own .cfg files. Anything else in the folder configures other programs."""
-    files = read_tree(folder(name) / "config")
+    files = read_tree(config_folder(name))
     if "printer.cfg" not in files:
-        raise PrepareError(f"no printers/{name}/config/printer.cfg")
+        where = setting("DW_CONFIGS")
+        also = f"{where} has no {name}/config/printer.cfg either" if where else "DW_CONFIGS isn't set either: see README.md"
+        raise PrepareError(f"no printers/{name}/config/printer.cfg, and {also}")
     return {p: data for p, data in files.items() if p.endswith(".cfg")}
 
 
@@ -145,7 +147,7 @@ def prepare_design(printer: Printer, out: Path, trusted: str | None = None) -> d
     script = ROOT / printer.design["make"]
     sys.path.insert(0, str(script.parent))
     lanes = int(os.environ.get("DW_LANES") or printer.design["lanes"])
-    made = importlib.import_module(script.stem).make(lanes)
+    made = importlib.import_module(script.stem).make(printer.name, lanes)
     config = read_tree(made / "config")
     extra = (ROOT / printer.design["moonraker"]).read_text(encoding="utf-8")
     run = write(out, printer, config, config, moonraker_extra=extra, trusted=trusted)
@@ -155,7 +157,7 @@ def prepare_design(printer: Printer, out: Path, trusted: str | None = None) -> d
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
     build = ROOT / printer.design["build"]
-    text = importlib.import_module(build.stem).make(made / "config")
+    text = importlib.import_module(build.stem).make(printer.name, made / "config")
     (out / "build.toml").write_text(text, encoding="utf-8", newline="\n")
     run |= {"printer": printer.name, "config_sha256": config_hash(config), "lanes": lanes}
     (out / "run.json").write_text(json.dumps(run, indent=2) + "\n", encoding="utf-8")

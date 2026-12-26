@@ -1,5 +1,5 @@
 import { start } from './app/app';
-import { PRINTERS } from './app/printers';
+import { PRINTERS, findPrinters } from './app/printers';
 import { NoModels } from './model/load';
 
 const boot = document.querySelector<HTMLElement>('.boot')!, view = document.querySelector<HTMLElement>('#view')!;
@@ -11,7 +11,7 @@ const wait = async (sim: Awaited<ReturnType<typeof start>>) => {
   setTimeout(() => boot.remove(), 1000);   // once it has faded, so no screen reader finds it
 };
 
-start((text) => { boot.querySelector('span')!.textContent = text; }).then(wait).catch((e) => {
+findPrinters().then(() => start((text) => { boot.querySelector('span')!.textContent = text; })).then(wait).catch((e) => {
   console.error(e);
   boot.remove();
   const box = document.createElement('div');

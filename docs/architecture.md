@@ -5,18 +5,19 @@ here, change this file too.
 
 ## The app
 
-What `start.cmd` runs (`compose.yaml`): containers named `ghost-gantry-*`, all built from `docker/Dockerfile`, with one
+What `start.cmd` runs (`compose.yaml`, and `local/printers.yaml`, which it writes): containers named `ghost-gantry-*`, all built from `docker/Dockerfile`, with one
 address, `http://127.0.0.1:28000`.
 
 | Container | What it is |
 |---|---|
 | `web` | The page, Mainsail for each printer, and the one way in: `web/server/serve.ts` passes everything else on |
-| `voron-24`, `ten-color` | `simd`, Klipper and Moonraker in one container, looked after by `docker/run.py`. On or off, and that's kept |
+| `voron-24`, `ten-color`: one for each folder in `printers/` | `simd`, Klipper and Moonraker in one container, looked after by `docker/run.py`. On or off, and that's kept |
 | `quicklook` | Quick look, one at a time (`firmware/quicklook/inside.py`) |
 | `models` | Only when asked: `get-models.cmd` makes the 3D models in `local/models/` |
 
 - The configs are made ready while the images are built (`docker/bake.py`), so a config that can't be used stops the
-  build, and what's running goes on.
+  build, and what's running goes on. It also writes `printers.json`, from which the page, Mainsail and quick look know
+  the printers.
 - `web/server/serve.ts` has no login. It answers only for its own address, and lets only its own page, or a program
   that isn't a browser, reach a printer.
 - The printers' network is internal: there's no way out of it.
@@ -39,7 +40,7 @@ Each simulated printer has its own set of the first three, so several can run at
 | Printer | `simd`: state and control | Moonraker | Mainsail | Containers |
 |---|---|---|---|---|
 | `SIM voron-24` | 28200 | 27125 | 28080 | `gg-v24-*` |
-| `SIM ten-color` (a design) | 28220 | 27127 | 28082 | `gg-emu-*` |
+| `SIM ten-color` (a design) | 28220 | 27127 | 28082 | `gg-ten-*` |
 
 The web page in development: 28100 beads bench, 28101 scene, 28104 compare demo, 28112 CAD preview.
 
@@ -101,11 +102,13 @@ Devices know wires and protocols. The machine knows physics. Neither knows about
 One stack for each printer: compose project `gg-<id>`. `host/sim.py up voron-24` starts one;
 `stop` and `saved` take a name too. A printer that's printing or paused, or that another folder
 started, is only replaced with `--replace` (`host/README.md`). Whatever sets a printer's host apart is in
-`printers/<name>/host.toml`: versions, id, ports, subnet, board dictionaries, Mainsail's colors and
-what the OrcaSlicer preset needs. `host/printer.py` reads it, and nothing in `host/` or `tests/` names a
-printer's port or container. `host/workshop.py` starts and stops
-a printer and the page together; what they started is in `local/run/workshop.json`. To add a printer, write its `host.toml`, `overrides.cfg` and `build.toml`,
-a service in `compose.yaml`, and a row in the table of ports above.
+`printers/<name>/host.toml`: versions, id, ports, subnet, board dictionaries, Mainsail's colors,
+what the OrcaSlicer preset needs, how the page shows it, its 3D models, and whether the app has it on at first.
+`host/printer.py` reads it, and nothing in `host/` or `tests/` names a printer's port or container. Run by itself, it
+prints the list that the page gets as `/printers.json`; Vite asks it once, so start the page again after adding a
+printer. `printers/leave-out.txt`, if there is one, names folders to skip. `host/workshop.py` starts and stops
+a printer and the page together; what they started is in `local/run/workshop.json`. `README.md` says how to add a printer. One that comes with this
+project also gets a row in the table of ports above.
 
 | Container | What it is |
 |---|---|
@@ -132,6 +135,10 @@ What `simd` provides, and what `gg-<id>-host` expects:
   45000 until something writes to it, and nothing does yet. Write in place: Klipper keeps the file open.
 - `simd` always listens on 28200. `gg-<id>-net` publishes that as the printer's own port, since
   `simd` shares its network.
+
+A printer without a `config/` gets its config from `<name>/config/` in the folder that `DW_CONFIGS` names, in the
+environment or in `.env` (`config_folder` in `host/printer.py`). The app's build sees that folder only while
+`docker/bake.py` runs, and takes nothing but `.cfg` files from it.
 
 Each run copies `printers/<name>/config/` into `local/run/<name>/`, adds `printers/<name>/overrides.cfg`,
 if there is one, above the SAVE_CONFIG block, and prints every difference. The

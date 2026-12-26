@@ -51,6 +51,11 @@ def inner_network() -> str:
     return f"{socket.inet_ntoa(struct.pack('!I', address & mask))}/{bin(mask).count('1')}"
 
 
+def at_first() -> str:
+    """Whether it's on until someone says otherwise: `[app]` in its host.toml, as docker/bake.py left it."""
+    return json.loads((PREPARED / "app.json").read_text()).get("start", "off")
+
+
 def moonraker(path: str) -> dict:
     with urllib.request.urlopen(f"http://127.0.0.1:7125{path}", timeout=2) as answer:
         return json.load(answer)["result"]
@@ -66,8 +71,7 @@ class Simulated:
         self.started = None
         self.trouble = None
         self.over = False
-        said = KEPT.read_text().strip() if KEPT.exists() else os.environ.get("DW_START", "on")
-        self.wanted = said == "on"
+        self.wanted = (KEPT.read_text().strip() if KEPT.exists() else at_first()) == "on"
 
     def want(self, on: bool, again: bool = False) -> None:
         self.wanted, self.again = on, self.again or again

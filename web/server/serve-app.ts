@@ -1,4 +1,5 @@
-// Starts serve.ts with the settings from compose.yaml.
+// Starts serve.ts with the settings from compose.yaml, and the printers that docker/bake.py found.
+import { readFileSync } from 'node:fs';
 import { serve } from './serve.ts';
 
 const need = (name: string) => process.env[name] || (() => { throw new Error(`${name} isn't set`); })();
@@ -7,7 +8,7 @@ const origins = need('DW_ORIGINS').split(/[\s,]+/).filter(Boolean).map((o) => {
   return new URL(o).origin;
 });
 // Each printer's container has the printer's name (docker/run.py).
-const printers = Object.fromEntries(need('DW_PRINTERS').split(',').map((p) => [p, {
+const printers = Object.fromEntries((JSON.parse(readFileSync('/srv/page/printers.json', 'utf8')) as { id: string }[]).map(({ id: p }) => [p, {
   state: { host: p, port: 28200 }, moonraker: { host: p, port: 7125 }, control: { host: p, port: 28290 },
 }]));
 const server = serve({

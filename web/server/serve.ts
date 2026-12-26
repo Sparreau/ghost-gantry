@@ -7,6 +7,7 @@
 //   /sim/<printer>/            Mainsail and Moonraker, just as at a printer's own address. OrcaSlicer uses it too
 //   /printers/<printer>/on     and /off and /restart (POST)
 //   /quicklook/                quick look (quicklook.ts)
+//   /printers.json             every printer there is (host/printer.py)
 //   /orca/                     printer presets for OrcaSlicer
 //   /workshop.json             what's running, and how full the disk is
 //   /health                    for Docker

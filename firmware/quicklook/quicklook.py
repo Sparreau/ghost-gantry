@@ -83,7 +83,7 @@ def about(printer: Printer, run: dict, build: Path, gcode: Path, data: bytes, sh
         "config_sha256": run["config_sha256"],
         "build": f"printers/{printer.name}/build.toml",
         "build_sha256": hashlib.sha256(build.read_bytes()).hexdigest(),
-        "machine_sha256": machine_sha256(printers.folder(printer.name)),
+        "machine_sha256": machine_sha256(printers.folder(printer.name), printers.config_folder(printer.name)),
         "commit": git("rev-parse", "HEAD"),
         "uncommitted": bool(git("status", "--porcelain", "--untracked-files=no")),
     }

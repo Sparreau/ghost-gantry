@@ -4,12 +4,17 @@ printers get in each other's way, and the test cube.
     uv run --no-project python tests/test_prepare.py
 """
 
+import itertools
 import json
+import os
 import re
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "host"), str(ROOT / "host" / "orca")]
@@ -17,6 +22,7 @@ sys.path[:0] = [str(ROOT / "host"), str(ROOT / "host" / "orca")]
 import make_cube  # noqa: E402
 import make_preset  # noqa: E402
 import prepare  # noqa: E402
+import printer as printers  # noqa: E402
 from printer import Printer, names  # noqa: E402
 
 SAVED = (
@@ -100,6 +106,82 @@ class EachPrinter(unittest.TestCase):
                                         f"{config['stepper_y']['position_max']}")  # fmt: skip
 
 
+class Folders(unittest.TestCase):
+    """A printer is a folder in printers/, and nothing else has to know about it."""
+
+    def setUp(self):
+        self.place = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.place)
+        for name in ("voron-24", "ten-color"):
+            shutil.copytree(ROOT / "printers" / name, self.place / "printers" / name)
+        env = mock.patch.dict(os.environ, {"DW_PRINTERS": str(self.place / "printers"), "DW_CONFIGS": ""})
+        env.start()
+        self.addCleanup(env.stop)
+
+    def add(self, name: str) -> Path:
+        return Path(shutil.copytree(self.place / "printers/voron-24", self.place / "printers" / name))
+
+    def test_a_new_folder_is_on_the_page(self):
+        self.add("a-voron")
+        self.assertEqual([p["id"] for p in printers.for_page()], ["a-voron", "voron-24", "ten-color"], "on at first comes first")
+        (self.place / "printers/leave-out.txt").write_text("ten-color\n")
+        self.assertEqual(names(), ["a-voron", "voron-24"])
+        self.assertEqual(printers.designs(), [])
+        ten = Printer.load("ten-color").for_page()
+        self.assertEqual((ten["changer"], len(ten["spools"]), ten["design"]), ("emu", 10, True))
+
+    def test_a_name_that_docker_or_the_app_cant_use_is_refused(self):
+        for name in ("My Voron", "web", "quicklook"):
+            self.add(name)
+            with self.assertRaisesRegex(ValueError, "lower-case"):
+                Printer.load(name)
+
+    def test_its_config_may_be_in_another_folder(self):
+        own, elsewhere = self.add("a-voron") / "config", self.place / "configs/a-voron/config"
+        before = prepare.read_config("a-voron")
+        shutil.move(own, elsewhere)
+        (elsewhere / "moonraker.conf").write_text("not a .cfg file")
+        with self.assertRaisesRegex(prepare.PrepareError, "DW_CONFIGS isn't set"):
+            prepare.read_config("a-voron")
+        with mock.patch.dict(os.environ, {"DW_CONFIGS": str(self.place / "configs")}):
+            self.assertEqual(prepare.read_config("a-voron"), before)
+            self.assertEqual(printers.config_folder("voron-24"), self.place / "printers/voron-24/config", "its own wins")
+            shutil.rmtree(elsewhere)
+            with self.assertRaisesRegex(prepare.PrepareError, "either"):
+                prepare.read_config("a-voron")
+
+    def test_the_other_folder_can_be_named_in_env(self):
+        (self.place / ".env").write_text("OTHER=1\nDW_CONFIGS='C:/my configs'\n")
+        with mock.patch.dict(os.environ), mock.patch.object(printers, "ROOT", self.place):
+            del os.environ["DW_CONFIGS"]
+            self.assertEqual(printers.setting("DW_CONFIGS"), "C:/my configs")
+
+    def test_the_app_starts_each_of_them(self):
+        """start.cmd and start.sh write the same list, as neither may need more than Docker."""
+        self.add("a-voron")
+        self.add("b-voron")
+        shell = shutil.which("sh") or shutil.which("bash", path=r"C:\Program Files\Git\bin")
+        ways = {"start.sh": [shell, "start.sh", "--list"] if shell else None,
+                "start.cmd": ["cmd", "/d", "/c", str(self.place / "start.cmd"), "--list"] if os.name == "nt" else None}  # fmt: skip
+        for (script, command), newline in itertools.product(ways.items(), ("\n", "\r\n")):
+            if not command:
+                continue
+            with self.subTest(script, newline=newline):
+                (self.place / "printers/leave-out.txt").write_text("ten-color\nb-voron\n", newline=newline)
+                self.assertEqual(names(), ["a-voron", "voron-24"])
+                shutil.copy(ROOT / script, self.place)
+                run = subprocess.run(command, cwd=self.place, capture_output=True, text=True, stdin=subprocess.DEVNULL)
+                self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+                lines = (self.place / "local/printers.yaml").read_text("utf-8").splitlines()[1:]
+                wanted = ["services:"]
+                for p in names():
+                    wanted += [f"  {p}:", "    extends: { file: compose.yaml, service: printer }", "    profiles: !reset []",
+                               f"    hostname: SIM-{p}", f"    environment: {{ DW_PRINTER: {p} }}",
+                               f'    volumes: ["{p}:/home/dw/printer_data", "{p}-state:/data"]']  # fmt: skip
+                wanted += ["volumes:", *(line for p in names() for line in (f"  {p}:", f"  {p}-state:"))]
+                self.assertEqual([line.rstrip() for line in lines], wanted)
+
+
 class Together(unittest.TestCase):
     """No two printers may share anything, so that all of them can run at once."""
 
@@ -117,14 +199,19 @@ class Together(unittest.TestCase):
 
     def test_ports_are_in_the_architecture(self):
         text = (ROOT / "docs" / "architecture.md").read_text(encoding="utf-8")
-        for name in names():
-            row = next(li for li in text.splitlines() if li.startswith(f"| `SIM {name}`"))
-            for port in Printer.load(name).ports.values():
-                self.assertIn(str(port), row)
+        rows = dict(re.findall(r"(?m)^\| `SIM ([\w-]+)`(.*)$", text))
+        self.assertLessEqual({"voron-24", "ten-color"}, set(rows), "a printer of your own needn't be in it")
+        for name, row in rows.items():
+            printer = Printer.load(name)
+            for value in (*printer.ports.values(), f"`{printer.container('*')}`"):
+                self.assertIn(str(value), row)
 
     def test_no_file_names_one_printers_containers(self):
         """A container, port or address written into the code would break every other printer."""
-        fixed = re.compile(r"gg-(?:v24|emu)-|\b(?:2712|2808|282[012])\d\b|10\.214\.")
+        all_of = [Printer.load(name) for name in names()]
+        ports = "|".join(str(port) for p in all_of for port in p.ports.values())
+        subnets = "|".join(re.escape(str(p.subnet.network_address).rsplit(".", 1)[0]) for p in all_of)
+        fixed = re.compile(rf"gg-(?:{'|'.join(p.id for p in all_of)})-|\b(?:{ports})\b|{subnets}")
         skip = {"test_prepare.py", "README.md"}
         files = [p for folder in ("host", "tests") for p in (ROOT / folder).rglob("*")
                  if p.is_file() and p.name not in skip and "__pycache__" not in p.parts]  # fmt: skip
