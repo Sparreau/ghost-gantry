@@ -128,6 +128,9 @@ progress::-webkit-progress-bar { background: rgb(255 255 255 / .14); } progress:
 /* The legend and the notes stand on the bottom bar once they'd meet it. */
 @media (max-width: 1800px) { .offline { top: 66px; } }
 @media (max-width: 1420px) { body:not(.bare) .logo { bottom: calc(var(--dock, 88px) + 28px); width: 130px; } }
+/* Beside an open panel, not under it. */
+body.with-parts:not(.bare) .logo { right: 420px; bottom: calc(var(--dock, 88px) + 28px); width: 130px; }
+body.with-parts:not(.bare):has(.controls:not([hidden])) .logo { right: 352px; } body.with-parts:not(.bare):has(.compare:not([hidden])) .logo { right: 360px; }
 @media (max-width: 1300px) { .corner, .note { bottom: calc(var(--dock, 88px) + 28px); } }
 @media (max-width: 1100px) { .offline { left: 296px; translate: none; } }
 /* A narrow window: the buttons fold into a menu, and the bottom bar takes the whole width and wraps. */
@@ -146,6 +149,7 @@ progress::-webkit-progress-bar { background: rgb(255 255 255 / .14); } progress:
 /* A phone, or as narrow: time gets a row of its own, and a panel leaves the top of the picture free. */
 @media (max-width: 620px) {
   .transport { flex-wrap: wrap; } .transport .time { order: -1; flex: 1 0 100%; margin: 0 4px 4px; } .when, .whole .when { flex: 1; min-width: 0; }
+  body.with-parts:not(.bare) .logo, body.with-parts:not(.bare):has(.controls:not([hidden])) .logo, body.with-parts:not(.bare):has(.compare:not([hidden])) .logo { right: 12px; bottom: calc(56% + 8px); width: 110px; }
   .parts, .controls, .compare, .with-parts .controls { left: 8px; right: 8px; width: auto; top: 44%; bottom: 8px; max-height: none; z-index: 3; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
