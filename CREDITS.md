@@ -24,13 +24,22 @@
 ## CAD that `tools/get_models.py` gets from its makers
 
 It isn't in this repository, and neither are the models made from it. "None stated" means that the maker names no license,
-so keep those files, and what's made from them, to yourself. **CC BY-NC-SA doesn't allow commercial use.**
+so keep those files, and what's made from them, to yourself. **CC BY-NC-SA and Annex's license don't allow commercial
+use**, and both want the maker named, a link to the license and a word on what was changed. That goes for a picture or a
+film of the model too. What this project changes: the parts are put together, colored and turned into triangles, and
+the Sherpa Mini's motor is cut in two so that its gear can turn.
+
+The hotends of the Dragon, Rapido, V6 and Bambu-style mounts are plain shapes this project draws itself
+(`tools/cad/made.py`): their makers' names only say which hotend a mount is for.
 
 | Part | Maker | License |
 |---|---|---|
 | [Voron 2.4](https://github.com/VoronDesign/Voron-2), [Stealthburner and Clockwork 2](https://github.com/VoronDesign/Voron-Stealthburner), [Tap](https://github.com/VoronDesign/Voron-Tap) | Voron Design | GPL-3.0 |
 | [Galileo 2](https://github.com/JaredC01/Galileo2) | JaredC01 | GPL-3.0 |
 | [WristWatch G2](https://github.com/tetsu97/WristWatch-G2-Extruder) | tetsu97 | GPL-3.0 |
+| [WristWatch BMG](https://github.com/bythorsthunder/Voron_Mods), as drawn in A4T and A4Tv2 for their own spacing | bythorsthunder; A4T's version DW-Tas and Armchair Heavy Industries | GPL-3.0; A4T's version CC BY-NC-SA 4.0 |
+| [Sherpa Mini](https://github.com/Annex-Engineering/Sherpa_Mini-Extruder) | Annex Engineering | [ANNEX Engineering License Agreement](https://github.com/Annex-Engineering/ANNEX-Engineering-License-Agreement): personal, academic or non-commercial use only |
+| [Ramalama2's front idlers](https://github.com/Ramalama2/Voron-2-Mods) | Ramalama2 | GPL-3.0 |
 | [Beefy Front Idlers](https://github.com/clee/VoronBFI) | clee | GPL-3.0 |
 | [A4T](https://github.com/Armchair-Heavy-Industries/A4T) | Armchair Heavy Industries | CC BY-NC-SA 4.0 |
 | [A4Tv2](https://github.com/DW-Tas/A4Tv2), [EMU](https://github.com/DW-Tas/EMU), [Crossbow](https://github.com/DW-Tas/Crossbow-Filament-Cutter), [Printed Xol Carriage v2](https://github.com/DW-Tas/Printed-Xol-Carriage-v2) | DW-Tas | CC BY-NC-SA 4.0 |

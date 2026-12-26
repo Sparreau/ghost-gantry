@@ -13,7 +13,8 @@ sits where it did. All five sizes pass.
 | `voron24-330-tall` | 330 x 330 x 470 | Worked out: 500 nominal height. SIM ten-color's frame |
 | `voron24-200` | 200 x 200 x 170 | Worked out: every length 50 mm under the 250's |
 
-`../voron24-350-a4t/` is the same frame file as the 350 with another toolhead and front idlers.
+`../voron24-350-a4t/` and the other `../voron24-350-*/` are the same frame file as the 350 with another toolhead
+or other front idlers.
 
 ## Lengths
 

@@ -6,6 +6,7 @@ hits what, what it weighs, and which lines of `printer.cfg` change. The web page
 - `catalog/parts/` has one file for each part. Every number says how it's known: published, measured,
   derived or a guess.
 - `printers/<name>/parts.toml` is what's on the printer, and `printers/<name>/what-if/` has the trial builds.
+  Their `[[swap]]` tables say where the page's Parts panel lists them.
 - `catalog/schema/` explains the format.
 
 Run these in `tools/catalog`. Each says more in its file's first lines.
