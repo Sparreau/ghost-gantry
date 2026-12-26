@@ -36,3 +36,12 @@ body = "toolhead"
 parts = 'MR693zz'
 axis = [0, -1, 0]
 filament = { pushed_by = "shaft_gear", per_turn = 22.679 }
+
+# The A4T's cable, to the top of this mount's shorter arm.
+[[chain]]
+id = "umbilical"
+kind = "cable"
+width = 7
+from = { body = "gantry", beside = "z_chain", offset = [1, 6, 14], dir = [0, 0, 1] }
+to = { body = "toolhead", at = [8.92, 45.6, 135.8], dir = [0, 0, 1] }
+slack = 1.25

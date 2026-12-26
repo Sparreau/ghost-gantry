@@ -39,3 +39,12 @@ module = 0.5
 teeth = 17  # its groove for the filament has 100
 parts = 'idler_gear_assy[^/]*/idler_gear'
 axis = [0, -1, 0]
+
+# The A4T's cable, to the top of this mount's shorter arm.
+[[chain]]
+id = "umbilical"
+kind = "cable"
+width = 7
+from = { body = "gantry", beside = "z_chain", offset = [1, 6, 14], dir = [0, 0, 1] }
+to = { body = "toolhead", at = [-0.02, 45.8, 137.7], dir = [0, 0, 1] }
+slack = 1.25

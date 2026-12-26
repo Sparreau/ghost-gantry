@@ -903,8 +903,8 @@
    "id": "umbilical",
    "kind": "cable",
    "from": {"body": "gantry", "at": [319.802, 445.106, 104.0], "dir": [0, 0, 1]},
-   "to": {"body": "toolhead", "at": [168.84, 228.85, 174.83], "dir": [0, 0, 1]},
-   "length": 650.0,
+   "to": {"body": "toolhead", "at": [185.94, 223.45, 164.63], "dir": [0, 0, 1]},
+   "length": 640.0,
    "width": 7.0
   }
  ],
