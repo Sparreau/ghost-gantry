@@ -30,7 +30,7 @@ BLOCKED_SUFFIXES = {".gcode", ".bgcode", ".mkv", ".img", ".step", ".stp", ".stl"
 SIZE_OK: set[str] = {
     f"web/public/room/{name}"
     for name in ("room.glb", *(f"{kind}-{lamp}.hdr" for kind in ("near", "set") for lamp in ("bar", "lamp", "window")))
-}
+} | {"docs/images/vase.webp"}
 # Per project: files whose job is to hold fake keys (a scrubber's own tests).
 SECRET_OK: set[str] = set()
 

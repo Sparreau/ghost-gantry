@@ -123,8 +123,9 @@ progress::-webkit-progress-bar { background: rgb(255 255 255 / .14); } progress:
 @media (max-width: 1240px) { .slider span { display: none; } .dock .line { gap: 7px; } .views button { padding: 6px 7px; } .slider input { width: 70px; } }
 /* The legend and the notes stand on the bottom bar once they'd meet it. */
 @media (max-width: 1800px) { .offline { top: 66px; } }
+@media (max-width: 1420px) { body:not(.bare) .logo { bottom: calc(var(--dock, 88px) + 28px); width: 130px; } }
 @media (max-width: 1300px) { .corner, .note { bottom: calc(var(--dock, 88px) + 28px); } }
-@media (max-width: 1100px) { .offline { left: 296px; translate: none; } body:not(.bare) .logo { right: 10px; bottom: calc(var(--dock, 88px) + 28px); width: 120px; } }
+@media (max-width: 1100px) { .offline { left: 296px; translate: none; } }
 /* A narrow window: the buttons fold into a menu, and the bottom bar takes the whole width and wraps. */
 @media (max-width: 900px) {
   .machine { top: 10px; left: 10px; } .top { top: 10px; right: 10px; display: block; } .top .menu { display: block; margin-left: auto; padding: 7px 13px; }
