@@ -71,7 +71,7 @@ need, and builds the simulator and the boards' firmware. After that it takes sec
 
 **The page starts without a printer in it**, and says so. The 3D models are made from CAD that the parts' makers
 publish, and not all of them allow others to pass it on. Double-click **`get-models.cmd`**: it says what it would
-download (about 350 MB), from whom and under which license, asks you, and makes the models. That takes about 30 minutes
+download (about 390 MB), from whom and under which license, asks you, and makes the models. That takes about 30 minutes
 after the download. Then reload the page.
 
 Everything else works without the models: Mainsail, printing and quick looks.

@@ -69,15 +69,15 @@ def main() -> None:
         raise SystemExit("Nothing was downloaded.")
 
     if ids := sorted(needed & own.keys()):
-        run("uv", "run", "--no-project", "python", "tools/cad/fetch.py", *ids)
+        run(sys.executable, "tools/cad/fetch.py", *ids)
     if ids := sorted(needed - own.keys()):
         run("uv", "run", "python", "fetch.py", *ids, cwd=ROOT / "tools" / "catalog")
-    for name, assembly, frame in models:
+    for number, (name, assembly, frame) in enumerate(models, 1):
         if (LOCAL / "models" / name).exists():
             print(f"{name} is already here")
             continue
         started = time.monotonic()
-        print(f"\nMaking {name}. The frame takes the longest, several minutes.", flush=True)
+        print(f"\nMaking {name}, {number} of {len(models)}. Some take several minutes.", flush=True)
         extra = ("--frame", f"catalog/{frame}") if frame else ()
         run("uv", "run", "--project", "tools/cad", "python", "-I", "tools/cad/step2glb.py",
             "--assembly", f"catalog/{assembly}", *extra)  # fmt: skip

@@ -238,4 +238,4 @@ COPY tools tools
 COPY host/printer.py host/
 COPY catalog catalog
 COPY printers printers
-ENTRYPOINT ["uv", "run", "--no-project", "python", "tools/get_models.py"]
+ENTRYPOINT ["python", "tools/get_models.py"]
