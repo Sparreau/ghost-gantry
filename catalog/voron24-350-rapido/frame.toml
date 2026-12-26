@@ -1,0 +1,6 @@
+# SIM voron-24 with the printhead for a Rapido. The same frame .glb as ../voron24-350.
+
+like = "../voron24-350/frame.toml"
+name = "voron24-350-rapido"
+printers = ["voron-24"]
+toolhead = "../toolhead-rapido/assembly.toml"

@@ -273,6 +273,13 @@ def _match(path: str, patterns: list[str]) -> bool:
     return any(fnmatch.fnmatchcase(path, x) for p in patterns for x in (p, f"{p}/*"))
 
 
+def _within(node: Node, world: np.ndarray, room: dict) -> bool:
+    if not room:
+        return True
+    middle = sum(bbox(node, world)) / 2
+    return all(low <= middle["xyz".index(axis)] <= high for axis, (low, high) in room.items())
+
+
 def split(node: Node, names: list[str]) -> list[Node]:
     """A part made of several solids, as one part per name."""
     solids, ex = [], TopExp_Explorer(node.part.shape, TopAbs_SOLID)
@@ -360,6 +367,8 @@ def read_assembly(path: Path, sources: dict, frame: Path | None = None) -> tuple
     file     which of the source's files, if it has more than one; for "made", a name made.py knows
     group    where the parts go in the tree, such as "tap_moving/extruder"
     pick     name paths below the top node to take (default: all); drop: ones to leave out
+    within   {x = [low, high]}: only parts whose middle is there, in the file's own axes, to tell apart
+             parts with the same name
     move     mm, applied after `rotate`
     rotate   3 x 3 matrix, rows, in CAD axes
     merge    one name: join everything picked into a single part (circuit boards)
@@ -377,7 +386,8 @@ def read_assembly(path: Path, sources: dict, frame: Path | None = None) -> tuple
     tag      goes in front of the parts' paths, to tell apart parts that are used more than once
 
     [finish], [rename] and [colors] (finish = [CAD colors]) at the top hold for every [[use]].
-    [[include]] file, groups: also take another assembly file's [[use]]s that go into those groups.
+    [[include]] file, groups: also take another assembly file's [[use]]s that go into those groups. `move`
+    puts them somewhere else, in mm.
 
     With a [resize] table the assembly can be made in other sizes; resize.py has the rules. A size
     is a frame.toml that names this file: `assembly`, `name`, `size`, `grow` (mm in x, y and z),
@@ -417,6 +427,8 @@ def read_assembly(path: Path, sources: dict, frame: Path | None = None) -> tuple
         other = tomllib.loads((path.parent / inc["file"]).read_text(encoding="utf-8"))
         its = [u for u in other["use"] if u.get("group") in inc["groups"]]
         for u in its:
+            by = inc.get("move", [0, 0, 0])
+            u["move"] = [round(a + b, 3) for a, b in zip(u.get("move", [0, 0, 0]), by, strict=True)]
             u["finish"] = {**u.get("finish", {}), **other.get("finish", {})}
             u["rename"] = {**u.get("rename", {}), **other.get("rename", {})}
         spec["use"] = its + spec["use"]
@@ -454,7 +466,7 @@ def read_assembly(path: Path, sources: dict, frame: Path | None = None) -> tuple
             rel = node.path[len(root.path) + 1 :] or node.name
             if "tag" in use:
                 node = replace(node, path=f"{root.path}/{use['tag']}/{rel}")
-            if _match(rel, pick) and not _match(rel, use.get("drop", [])):
+            if _match(rel, pick) and not _match(rel, use.get("drop", [])) and _within(node, world, use.get("within", {})):
                 into = next((v for k, v in use.get("split", {}).items() if re.search(k, rel)), None)
                 cut = next((v for k, v in use.get("carve", {}).items() if re.search(k, rel)), None)
                 for one in split(node, into) if into else carve(node, place @ world, cut) if cut else [node]:

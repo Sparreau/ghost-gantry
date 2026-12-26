@@ -1,0 +1,39 @@
+# ../toolhead-a4t's machine, with a Sherpa Mini. Same rules as ../voron24/machine.toml.
+like = "../toolhead-a4t/machine.toml"
+
+# ---- Sherpa Mini: 10 teeth on the motor, 50 on the shaft, whose drive gear turns the idler gear across the filament.
+
+[[motor]]
+id = "extruder"
+body = "toolhead"
+parts = 'NEMA14.*/motor$'
+axis = [0, -1, 0]
+turns = -1
+
+[[wheel]]
+id = "motor_gear"
+kind = "gear"
+body = "toolhead"
+shaft = "extruder"
+module = 0.5
+parts = '10T motor gear'
+axis = [0, -1, 0]
+[[wheel]]
+id = "shaft_gear"
+kind = "gear"
+body = "toolhead"
+shaft = "drive"
+meshes_with = "motor_gear"
+module = 0.5
+teeth = 50
+parts = 'sherpa_mini_gear_50t'
+axis = [0, -1, 0]
+with = ['drive_core[^/]*/(shaft|filament_gear|m3_set_screw)']
+[[wheel]]
+id = "idler_gear"
+kind = "gear"
+body = "toolhead"
+meshes_with = "shaft_gear"
+module = 0.5
+parts = 'idler_gear_assy[^/]*/idler_gear'
+axis = [0, -1, 0]

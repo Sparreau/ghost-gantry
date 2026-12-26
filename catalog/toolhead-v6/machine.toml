@@ -1,0 +1,13 @@
+# ../toolhead-stock's machine, with another hotend. Same rules as ../voron24/machine.toml.
+like = "../toolhead-stock/machine.toml"
+
+[[hot]]
+stream = "extruder"
+part = "nozzle"
+body = "toolhead"
+parts = '^Nozzle$'
+[[hot]]
+stream = "extruder"
+part = "heater"
+body = "toolhead"
+parts = '^Heater$'

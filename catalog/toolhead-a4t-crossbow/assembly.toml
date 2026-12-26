@@ -1,0 +1,38 @@
+# ../toolhead-a4t with a Crossbow filament cutter between the toolhead and the extruder: its holder takes the
+# adapter's place. The extruder and its board sit 0.4 mm higher than without. Places from the parts
+# catalog's joints, the same as on SIM ten-color's toolhead (../toolhead-emu), which has a Xol carriage.
+#
+# A4T doesn't say whether this holder fits a cowling for a Tap: that's a guess. Not here: the arm on the gantry
+# that presses the lever, because nobody has worked out its place.
+
+name = "toolhead-a4t-crossbow"
+
+[[include]]
+file = "../toolhead-stock/assembly.toml"
+groups = ["tap_fixed", "tap_moving/tap"]
+
+[[include]]
+file = "../toolhead-a4t/assembly.toml"
+groups = ["tap_moving/a4t", "tap_moving/hotend", "tap_moving/a4t/right", "tap_moving/a4t/left", "tap_moving/a4t/logo_light", "tap_moving/a4t/nozzle_light_right", "tap_moving/a4t/nozzle_light_left", "tap_moving/a4t/cowling", "tap_moving/a4t/screws_low", "tap_moving/a4t/screws_top"]
+
+[[include]]
+file = "../toolhead-a4t/assembly.toml"
+groups = ["tap_moving/extruder", "tap_moving/electronics"]
+move = [0, 0, 0.4]
+
+[[use]]
+source = "a4t"
+file = "Crossbow cutter holder - WW-G2 (Oribiter2 Spacing).step"
+group = "tap_moving/cutter"
+rotate = [[-1, 0, 0], [0, 1, 0], [0, 0, -1]]
+move = [-0.02, 0.6, 76.81]
+part_id = "a4t-crossbow-holder-wwg2"
+finish = { "." = "printed_main" }
+
+[[use]]
+source = "crossbow"
+file = "Crossbow CNC filament cutter assembly.step"
+group = "tap_moving/cutter"
+move = [-0.02, 0.6, 67.81]
+part_id = "crossbow"
+finish = { "blade" = "steel", "Magnet" = "magnet", "crew" = "steel_black", "." = "aluminum" }

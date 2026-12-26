@@ -1,0 +1,130 @@
+# An A4Tv2 toolhead (a prerelease) on a Tap, with ../toolhead-a4t's extruder, board and hotend.
+#
+# All of A4Tv2 comes from its designer's own assembly, moved as one: its nozzle tip, at Z -66 there, goes where
+# A4T holds it. The low hotend fan and high logo light are the pair for a Bambu-style hotend's body: its fan
+# hole is at Z -35. The extruder's underside is 8.8 mm over the body's top, 0.4 more than on an A4T.
+
+name = "toolhead-a4tv2"
+
+[[include]]
+file = "../toolhead-stock/assembly.toml"
+groups = ["tap_fixed", "tap_moving/tap"]
+
+[[include]]
+file = "../toolhead-a4t/assembly.toml"
+groups = ["tap_moving/hotend"]
+
+[[include]]
+file = "../toolhead-a4t/assembly.toml"
+groups = ["tap_moving/extruder", "tap_moving/electronics"]
+move = [0, 0, 0.4]
+
+[[use]]
+source = "a4tv2"
+file = "A4Tv2_assembly/A4Tv2_assembly.step"
+group = "tap_moving/a4tv2"
+move = [-0.02, 0.6, 67.81]
+pick = ["Main_Bodies <1>/Hex_main_bodies_bambulab <1>/main-body_bambulab_o2_tap"]
+finish = { "." = "printed_accent" }
+part_id = "a4tv2-body-bambu-o2-tap"
+
+[[use]]
+source = "a4tv2"
+file = "A4Tv2_assembly/A4Tv2_assembly.step"
+group = "tap_moving/a4tv2"
+move = [-0.02, 0.6, 67.81]
+pick = ["Main_Bodies <1>/LED_High_Hex_Pattern <1>/*"]
+finish = { "." = "printed_main" }
+
+[[use]]
+source = "a4tv2"
+file = "A4Tv2_assembly/A4Tv2_assembly.step"
+group = "tap_moving/a4tv2"
+move = [-0.02, 0.6, 67.81]
+pick = ["Ducts <1>/Ducts_PCF <1>/*Duct-4015-right", "Ducts <1>/Ducts_PCF <1>/*Duct-4015-left"]
+finish = { "." = "printed_main" }
+part_id = "a4tv2-ducts-4015"
+
+[[use]]
+source = "a4tv2"
+file = "A4Tv2_assembly/A4Tv2_assembly.step"
+group = "tap_moving/a4tv2"
+move = [-0.02, 0.6, 67.81]
+pick = ["Ducts <1>/Ducts_HEF <1>/Ducts_HEF_low <1>/Duct-HEF-Default"]
+finish = { "." = "printed_main" }
+part_id = "a4tv2-hotend-duct"
+
+[[use]]
+source = "a4tv2"
+file = "A4Tv2_assembly/A4Tv2_assembly.step"
+group = "tap_moving/adapter"
+move = [-0.02, 0.6, 67.81]
+pick = ["Extruder_Adapters <1>/Extruder_Adapters_Standard <1>/*_wwg2-adapter_o2_tap"]
+finish = { "." = "printed_main" }
+part_id = "a4tv2-adapter-wwg2-tap"
+
+[[use]]
+source = "a4tv2"
+file = "A4Tv2_assembly/A4Tv2_assembly.step"
+group = "tap_moving/a4tv2"
+move = [-0.02, 0.6, 67.81]
+pick = ["Hardware <1>/Hardware_Tap <1>/*", "Hardware <1>/Hardware_Carriage <1>/*", "Hardware <1>/Hardware_HEF <1>/Hardware_HEF_low <1>/*", "Hardware <1>/Hardware_PCF_Ducts <1>/*", "Hardware <1>/Hardware_Orbiter <1>/*"]
+finish = { "nut|washer" = "steel_zinc", "." = "steel_black" }
+
+[[use]]
+source = "a4tv2"
+file = "A4Tv2_assembly/A4Tv2_assembly.step"
+group = "tap_moving/a4tv2"
+move = [-0.02, 0.6, 67.81]
+pick = ["fans <1>/Hotend_Fan <1>/HEF_low <1>/2510 Fan"]
+finish = { "." = "plastic_black" }
+rename = { "impeller" = "2510 hotend fan impeller", "frame" = "2510 hotend fan frame" }
+carve = { "2510 Fan" = { name = "impeller", axis = "y", center = [-0.02, 32.81], radius = 11.8, between = [-27.7, -19.6] } }
+
+[[use]]
+source = "a4tv2"
+file = "A4Tv2_assembly/A4Tv2_assembly.step"
+group = "tap_moving/a4tv2/right"
+move = [-0.02, 0.6, 67.81]
+pick = ["fans <1>/Part_Fans <1>/4015_*"]
+tag = "right"
+finish = { "." = "plastic_black" }
+within = { x = [0, 50] }
+
+[[use]]
+source = "a4tv2"
+file = "A4Tv2_assembly/A4Tv2_assembly.step"
+group = "tap_moving/a4tv2/nozzle_light_right"
+move = [-0.02, 0.6, 67.81]
+pick = ["Nozzle_LEDs <1>/rgbw_led_pcb"]
+tag = "right"
+finish = { "." = "pcb" }
+within = { x = [0, 50] }
+
+[[use]]
+source = "a4tv2"
+file = "A4Tv2_assembly/A4Tv2_assembly.step"
+group = "tap_moving/a4tv2/left"
+move = [-0.02, 0.6, 67.81]
+pick = ["fans <1>/Part_Fans <1>/4015_*"]
+tag = "left"
+finish = { "." = "plastic_black" }
+within = { x = [-50, 0] }
+
+[[use]]
+source = "a4tv2"
+file = "A4Tv2_assembly/A4Tv2_assembly.step"
+group = "tap_moving/a4tv2/nozzle_light_left"
+move = [-0.02, 0.6, 67.81]
+pick = ["Nozzle_LEDs <1>/rgbw_led_pcb"]
+tag = "left"
+finish = { "." = "pcb" }
+within = { x = [-50, 0] }
+
+[[use]]
+source = "a4tv2"
+file = "A4Tv2_assembly/A4Tv2_assembly.step"
+group = "tap_moving/a4tv2/logo_light"
+move = [-0.02, 0.6, 67.81]
+pick = ["LED_high <1>/*"]
+finish = { "LED_Carrier" = "printed_main", "rgbw_led_pcb" = "pcb", "filter|diffuser" = "printed_clear" }

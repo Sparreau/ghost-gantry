@@ -1,0 +1,7 @@
+# SIM voron-24 with an A4Tv2 toolhead and Beefy Front Idlers. The same frame .glb as ../voron24-350.
+
+like = "../voron24-350/frame.toml"
+name = "voron24-350-a4tv2"
+printers = ["voron-24"]
+toolhead = "../toolhead-a4tv2/assembly.toml"
+swap = ["../front-idlers-bfi/assembly.toml"]

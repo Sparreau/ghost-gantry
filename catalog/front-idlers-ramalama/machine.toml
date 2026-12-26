@@ -1,0 +1,21 @@
+# What changes in a machine's structure when these replace the stock front idlers. Each [[wheel]]
+# takes the place of the machine's wheel with the same id.
+
+without = ["gantry/front_idlers"]
+
+[[body]]
+id = "gantry"
+nodes = ["front_idlers_ramalama"]
+
+[[wheel]]
+id = "b_front"
+kind = "bearing"
+body = "gantry"
+parts = 'Front Idler B:1/.*F695'
+axis = [0, 0, 1]
+[[wheel]]
+id = "a_front"
+kind = "bearing"
+body = "gantry"
+parts = 'Front Idler A:1/.*F695'
+axis = [0, 0, 1]

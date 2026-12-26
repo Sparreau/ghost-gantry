@@ -1,0 +1,13 @@
+# ../toolhead-a4t's machine on a Xol carriage. Same rules as ../voron24/machine.toml.
+like = "../toolhead-a4t/machine.toml"
+
+belt_clamp = '^Xol-Carriage V2'
+# From the model's origin to where the Xol carriage holds this toolhead: ../toolhead-emu's place, for these axes.
+place = [0, 7.6, -2.6]
+# No Tap, so no rail in the toolhead.
+rail = []
+
+[[body]]
+id = "x_carriage"
+label = "X carriage"
+nodes = ["x_carriage", "carriage"]

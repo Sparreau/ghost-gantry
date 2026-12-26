@@ -1,0 +1,28 @@
+# Voron's own toolhead with the printhead for a Phaetus Dragon. Everything but the printhead and the hotend is
+# ../toolhead-stock's, and so are the axes and the origin. Voron draws every printhead in the same place,
+# nozzle tip at 0, so it takes the same move.
+#
+# Voron's file has no hotend in it. The one here is a stand-in, drawn to the printhead's pocket: four screws, 8.0 mm from the middle, and its top at 49.5 mm.
+
+name = "toolhead-dragon"
+
+[[include]]
+file = "../toolhead-stock/assembly.toml"
+groups = ["tap_fixed", "tap_moving/tap", "tap_moving/stealthburner", "tap_moving/extruder", "tap_moving/electronics"]
+
+[[use]]
+source = "sb-printhead-dragon"
+group = "tap_moving/printhead"
+move = [0, 0, -0.49]
+part_id = "sb-printhead-dragon"
+finish = { "." = "printed_main" }
+split = { "." = ["Printhead rear", "Printhead front"] }
+
+[[use]]
+source = "made"
+file = "dragon-hotend"
+group = "tap_moving/hotend"
+move = [0, 0, -0.49]
+part_id = "phaetus-dragon"
+finish = { "Heat sink" = "aluminum", "Heat break" = "steel", "Heater cartridge" = "steel", "Heater" = "metal", "Nozzle" = "brass" }
+note = "Stand-in: drawn to the printhead's pocket"

@@ -1,0 +1,94 @@
+# An A4T toolhead on a Tap with a Sherpa Mini extruder. Everything but the extruder, the cowling made for its
+# screws and the board's mount is ../toolhead-a4t's, and so are the axes and the origin.
+#
+# - Sherpa Mini's two M3x12 screws go straight into the cowling, without an adapter. They're centered on X 4.3,
+#   Z 6.0 in its CAD, where the gears' groove takes the filament too, and its underside is at Y -13.2.
+# - The board's mount: its two holes are 43.84 mm apart, as are the motor's ears, on two 20 mm standoffs.
+
+name = "toolhead-a4t-sherpa"
+
+[[include]]
+file = "../toolhead-stock/assembly.toml"
+groups = ["tap_fixed", "tap_moving/tap"]
+
+[[include]]
+file = "../toolhead-a4t/assembly.toml"
+groups = ["tap_moving/a4t", "tap_moving/hotend", "tap_moving/a4t/right", "tap_moving/a4t/left", "tap_moving/a4t/logo_light", "tap_moving/a4t/nozzle_light_right", "tap_moving/a4t/nozzle_light_left", "tap_moving/a4t/screws_low", "tap_moving/a4t/screws_top"]
+
+[[use]]
+source = "a4t"
+file = "A4T Cowling - Bambulab [cw2-tap].step"
+group = "tap_moving/a4t/cowling"
+rotate = [[1, 0, 0], [0, 0, 1], [0, -1, 0]]
+move = [-0.02, -31.25, 45.31]
+drop = ["Support_*"]
+part_id = "a4t-cowling-bambu-sherpa-tap"
+finish = { "." = "printed_accent" }
+
+[[use]]
+source = "sherpa"
+group = "tap_moving/extruder"
+rotate = [[1, 0, 0], [0, 0, -1], [0, 1, 0]]
+move = [-4.32, 6.6, 81.01]
+drop = ["*/housing_front_k*", "*/idler_arm_long*"] # the other versions
+part_id = "sherpa-mini"
+[use.finish]
+"housing_|idler_arm" = "printed_accent"
+"motor gear|gear|shaft|MR85|needle|idler_pin|spring" = "steel"
+"thumbscrew" = "steel_black"
+"insert" = "brass"
+"NEMA14" = "aluminum_black" # lavender in the CAD
+[use.carve] # one solid in the CAD: the gear in front of the motor's shoulder
+"NEMA14" = { name = "10T motor gear", rest = "motor", axis = "y", center = [-0.02, 94.86], radius = 3.6, between = [7, 12.4] }
+
+[[use]]
+source = "a4t"
+file = "A4T - THB Mount - Sherpa-Mini.step"
+group = "tap_moving/electronics"
+rotate = [[1, 0, 0], [0, 0, 1], [0, -1, 0]]
+move = [-0.02, 35.6, 94.79]
+part_id = "a4t-board-mount-sherpa-mini"
+finish = { "." = "printed_main" }
+[[use]]
+source = "made"
+file = "M3 standoff 20"
+group = "tap_moving/electronics"
+tag = "left"
+rotate = [[1, 0, 0], [0, 0, 1], [0, -1, 0]]
+move = [-21.94, 15.60, 94.86]
+finish = { "." = "aluminum" }
+[[use]]
+source = "made"
+file = "M3 standoff 20"
+group = "tap_moving/electronics"
+tag = "right"
+rotate = [[1, 0, 0], [0, 0, 1], [0, -1, 0]]
+move = [21.90, 15.60, 94.86]
+finish = { "." = "aluminum" }
+
+# The board goes on the mount's two bosses, as on ../toolhead-a4t's.
+[[use]]
+source = "ebb"
+group = "tap_moving/electronics"
+merge = "EBB36 CAN V1.1"
+drop = ["*CP1/*", "*CP2/*"]
+rotate = [[-1, 0, 0], [0, 0, 1], [0, 1, 0]]
+move = [25.70, 44.20, 76.90]
+part_id = "ebb36-v12"
+note = "V1.2 looks the same: only a pin changed"
+[[use]]
+source = "made"
+file = "M3x12 BHCS"
+group = "tap_moving/electronics"
+tag = "left"
+rotate = [[1, 0, 0], [0, 0, 1], [0, -1, 0]]
+move = [-21.94, 44.20, 94.86]
+finish = { "." = "steel_black" }
+[[use]]
+source = "made"
+file = "M3x12 BHCS"
+group = "tap_moving/electronics"
+tag = "right"
+rotate = [[1, 0, 0], [0, 0, 1], [0, -1, 0]]
+move = [21.90, 44.20, 94.86]
+finish = { "." = "steel_black" }

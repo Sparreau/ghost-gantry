@@ -1,0 +1,85 @@
+# Ramalama2's front idlers for the 2.4, in place of the stock ones (frame group `gantry/front_idlers`).
+# The machine's axes, for the published 250 mm frame; `--frame` moves the right one out:
+#   step2glb.py --assembly catalog/front-idlers-ramalama/assembly.toml --frame catalog/voron24-350/frame.toml
+#
+# The three files are drawn for printing, the same for both sides. How they go together:
+# - Housing: its pocket for the 2020 extrusion, centered on X -10, Y 20, goes on the Y extrusion's front end
+#   (X -68, Y -8, Z 78 on the left, X 322 on the right), and the left one is turned over. Its slide, at
+#   X -29, Y 25, then holds the bearings at X -49, Z 73 and X 303, Z 83: exactly the stock ones' places.
+# - Inlet, which holds the bearings: between the slide's two screws. How far out it sits depends on the belts, so
+#   here its bearings stay where the stock ones are. The slide reaches from 1 mm behind that to 7.5 in front.
+# - Cover: on the housing's four pins and over its three screws.
+# - Bearings: the stock ones, which these reuse.
+
+name = "front-idlers-ramalama"
+
+[[use]]
+source = "ramalama"
+file = "Front-Idlers_Housing.stp"
+group = "front_idlers_ramalama/left"
+tag = "left"
+rotate = [[-1, 0, 0], [0, 0, -1], [0, -1, 0]]
+move = [-78, -8, 98]
+part_id = "ramalama-24-front-idler-left"
+finish = { "." = "printed_main" }
+
+[[use]]
+source = "ramalama"
+file = "Front-Idlers_Housing-Cover.stp"
+group = "front_idlers_ramalama/left"
+tag = "left"
+rotate = [[-1, 0, 0], [0, 0, -1], [0, -1, 0]]
+move = [-41.5, -24, 98]
+part_id = "ramalama-24-front-idler-left"
+finish = { "." = "printed_accent" }
+
+[[use]]
+source = "ramalama"
+file = "Front-Idlers_Inlet.stp"
+group = "front_idlers_ramalama/left"
+tag = "left"
+rotate = [[-1, 0, 0], [0, 0, -1], [0, -1, 0]]
+move = [-49, 6.5, 73]
+part_id = "ramalama-24-front-idler-left"
+finish = { "." = "printed_accent" }
+
+[[use]]
+source = "ramalama"
+file = "Front-Idlers_Housing.stp"
+group = "front_idlers_ramalama/right"
+tag = "right"
+rotate = [[1, 0, 0], [0, 0, -1], [0, 1, 0]]
+move = [332, -8, 58]
+part_id = "ramalama-24-front-idler-right"
+finish = { "." = "printed_main" }
+
+[[use]]
+source = "ramalama"
+file = "Front-Idlers_Housing-Cover.stp"
+group = "front_idlers_ramalama/right"
+tag = "right"
+rotate = [[1, 0, 0], [0, 0, -1], [0, 1, 0]]
+move = [295.5, -24, 58]
+part_id = "ramalama-24-front-idler-right"
+finish = { "." = "printed_accent" }
+
+[[use]]
+source = "ramalama"
+file = "Front-Idlers_Inlet.stp"
+group = "front_idlers_ramalama/right"
+tag = "right"
+rotate = [[1, 0, 0], [0, 0, -1], [0, 1, 0]]
+move = [303, 6.5, 83]
+part_id = "ramalama-24-front-idler-right"
+finish = { "." = "printed_accent" }
+
+[[use]]
+source = "voron-2.4r2"
+group = "front_idlers_ramalama/left"
+pick = ["Gantry:1/Front Idlers:1/Front Idler B:1/Tensioner B:1/Idler Assembly:4/*"]
+zone = { "." = { z = 0 } }
+[[use]]
+source = "voron-2.4r2"
+group = "front_idlers_ramalama/right"
+pick = ["Gantry:1/Front Idlers:1/Front Idler A:1/Tensioner A:1/Idler Assembly (10):1/*"]
+zone = { "." = { z = 0 } }

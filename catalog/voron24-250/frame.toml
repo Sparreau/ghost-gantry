@@ -1,11 +1,11 @@
-# The published machine, as Voron drew it. No printer here is this size; it's the check for the others.
+# The published machine, as Voron drew it, and the check for the other sizes. SIM voron-250 is this size.
 # How sure we are, and what to measure: ../voron24/NOTES.md
 
 assembly = "../voron24/assembly.toml"
 machine = "../voron24/machine.toml"
 name = "voron24-250"
 size = "250"
-printers = []
+printers = ["voron-250"]
 # Height from docs.vorondesign.com/hardware.html.
 build = [250, 250, 220]
 skirts = "250"

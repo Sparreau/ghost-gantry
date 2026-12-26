@@ -1,0 +1,38 @@
+# ../toolhead-a4t on a printed Xol carriage v2 in place of a Tap. The cowling and the extruder's adapter are the
+# ones made for a Xol. The axes are ../toolhead-a4t's; `place` in machine.toml puts them on the X rail. The
+# carriage's place is ../toolhead-emu's, worked out from the project's own assembly.
+#
+# There's no probe in the picture, because the catalog names none that goes on it.
+
+name = "toolhead-a4t-xol"
+
+[[include]]
+file = "../toolhead-a4t/assembly.toml"
+groups = ["tap_moving/a4t", "tap_moving/hotend", "tap_moving/a4t/right", "tap_moving/a4t/left", "tap_moving/a4t/logo_light", "tap_moving/a4t/nozzle_light_right", "tap_moving/a4t/nozzle_light_left", "tap_moving/a4t/screws_low", "tap_moving/extruder", "tap_moving/electronics"]
+
+[[use]]
+source = "emu-xol2"
+group = "carriage"
+move = [-0.02, 22.21, 2.11]
+drop = ["*Belt*", "*MGN12H*", "*Klicky*", "*proble_cable*"]
+part_id = "xol-carriage-v2"
+finish = { "MGN|rail" = "steel", "." = "printed_main" }
+
+[[use]]
+source = "a4t"
+file = "A4T Cowling - Bambulab - G2-Orbiter spacing [xol-carriage].step"
+group = "tap_moving/a4t/cowling"
+rotate = [[1, 0, 0], [0, 0, 1], [0, -1, 0]]
+move = [-0.02, -31.25, 45.31]
+drop = ["Support_*"]
+part_id = "a4t-cowling-bambu-o2-xol"
+finish = { "." = "printed_accent" }
+
+[[use]]
+source = "a4t"
+file = "A4T - WWG2 - Extruder Adapter [xol-carriage].step"
+group = "tap_moving/adapter"
+rotate = [[-1, 0, 0], [0, 1, 0], [0, 0, -1]]
+move = [-0.02, 0.6, 76.21]
+part_id = "a4t-adapter-wwg2-xol"
+finish = { "." = "printed_main" }

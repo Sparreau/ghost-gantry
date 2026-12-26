@@ -1,0 +1,986 @@
+{
+ "$schema": "../voron24/structure.schema.json",
+ "schema": 1,
+ "printer": "voron24-350-a4t-crossbow",
+ "source": "VoronDesign/Voron-2 Voron_2.4r2_Assembly.step (the 250 mm machine, resized by tools/cad/resize.py) and the sources of catalog/toolhead-stock; commits in catalog/sources.toml",
+ "model": {
+  "files": ["voron24-350.glb", "toolhead-a4t-crossbow.glb", "front-idlers-bfi-350.glb"],
+  "without": [
+   "chains/x_chain",
+   "chains/y_chain",
+   "x_beam/x_chain_end",
+   "x_beam/y_chain_end",
+   "gantry/y_chain_end",
+   "tap_moving_x_chain_end",
+   "gantry/front_idlers"
+  ],
+  "origin": [177.02, 177.85, 28.83]
+ },
+ "pose": {"xyz": [177.0, 178.45, 30.64], "tap": 0},
+ "build": {"min": [0, 0, 0], "max": [350.0, 350.0, 330.0]},
+ "nozzle": {"body": "toolhead", "at": [177.0, 178.45, 30.64]},
+ "corners": [
+  {"id": "z0", "motor": "stepper_z", "at": [-68.0, 5.977, -0.109]},
+  {"id": "z1", "motor": "stepper_z1", "at": [-67.989, 428.0, 0.387]},
+  {"id": "z2", "motor": "stepper_z2", "at": [422.0, 428.0, 0.387]},
+  {"id": "z3", "motor": "stepper_z3", "at": [422.0, 6.0, -0.109]}
+ ],
+ "bodies": [
+  {"id": "frame", "label": "Frame", "motion": {"type": "fixed"}},
+  {"id": "gantry", "label": "Gantry", "parent": "frame", "motion": {"type": "gantry"}, "nodes": ["gantry", "front_idlers_bfi"]},
+  {"id": "z0_carriage", "label": "Z carriage, front left", "parent": "frame", "motion": {"type": "corner", "corner": "z0"}, "nodes": ["z0_carriage"]},
+  {"id": "z1_carriage", "label": "Z carriage, rear left", "parent": "frame", "motion": {"type": "corner", "corner": "z1"}, "nodes": ["z1_carriage"]},
+  {"id": "z2_carriage", "label": "Z carriage, rear right", "parent": "frame", "motion": {"type": "corner", "corner": "z2"}, "nodes": ["z2_carriage"]},
+  {
+   "id": "z3_carriage",
+   "label": "Z carriage, front right",
+   "parent": "frame",
+   "motion": {"type": "corner", "corner": "z3"},
+   "nodes": ["z3_carriage"]
+  },
+  {"id": "x_beam", "label": "X beam", "parent": "gantry", "motion": {"type": "slide", "by": "y", "axis": [0, 1, 0]}, "nodes": ["x_beam"]},
+  {
+   "id": "x_carriage",
+   "label": "X carriage, the fixed half of Tap",
+   "parent": "x_beam",
+   "motion": {"type": "slide", "by": "x", "axis": [1, 0, 0]},
+   "nodes": ["x_carriage", "tap_fixed"]
+  },
+  {
+   "id": "toolhead",
+   "label": "Toolhead, the half of Tap that lifts",
+   "parent": "x_carriage",
+   "motion": {"type": "slide", "by": "tap", "axis": [0, 0, 1]},
+   "nodes": ["tap_moving"]
+  }
+ ],
+ "motors": [
+  {"id": "stepper_x", "body": "gantry", "center": [-19.003, 447.055, 51.424], "axis": [0.0, 0.0, 1.0]},
+  {"id": "stepper_y", "body": "gantry", "center": [373.003, 447.032, 51.424], "axis": [0.0, 0.0, 1.0]},
+  {"id": "stepper_z", "body": "frame", "center": [-10.2, 4.276, -87.096], "axis": [0.0, -1.0, 0.0]},
+  {"id": "stepper_z1", "body": "frame", "center": [-10.2, 429.724, -87.096], "axis": [0.0, 1.0, 0.0]},
+  {"id": "stepper_z2", "body": "frame", "center": [364.2, 429.724, -87.096], "axis": [0.0, 1.0, 0.0]},
+  {"id": "stepper_z3", "body": "frame", "center": [364.2, 4.276, -87.096], "axis": [0.0, -1.0, 0.0]},
+  {"id": "extruder", "body": "toolhead", "center": [168.727, 206.188, 125.938], "axis": [0.0, -1.0, 0.0], "turns": -1}
+ ],
+ "wheels": [
+  {
+   "id": "b_joint_left",
+   "kind": "idler",
+   "body": "x_beam",
+   "center": [-35.88, 203.48, 72.913],
+   "axis": [0.0, 0.0, 1.0],
+   "width": 7.0,
+   "teeth": 20,
+   "flange": 7.5,
+   "bore": 5.0,
+   "nodes": ["(Unsaved)/Gantry:1/X Axis:1/XY Joint - Left:1/GT2 20T Idler Gates (1):1"]
+  },
+  {
+   "id": "b_front",
+   "kind": "bearing",
+   "body": "gantry",
+   "center": [-48.998, -12.904, 72.996],
+   "axis": [0.0, 0.0, 1.0],
+   "width": 6.2,
+   "radius": 6.5,
+   "flange": 7.5,
+   "bore": 5.0,
+   "nodes": [
+    "BFI_Main_Assembly v1/BFI-V2.4:1:1/V2_BFI_Assembly v5:2/V2_BFI_Hardware v13:1/Bearing_Stack_Assembly:1/F695_Bearing:1",
+    "BFI_Main_Assembly v1/BFI-V2.4:1:1/V2_BFI_Assembly v5:2/V2_BFI_Hardware v13:1/Bearing_Stack_Assembly:1/F695_Bearing:2"
+   ]
+  },
+  {
+   "id": "b_rear_left",
+   "kind": "bearing",
+   "body": "gantry",
+   "center": [-49.173, 462.53, 73.0],
+   "axis": [0.0, 0.0, 1.0],
+   "width": 6.2,
+   "radius": 6.5,
+   "flange": 7.5,
+   "bore": 5.0,
+   "nodes": [
+    "(Unsaved)/Gantry:1/A/B Drives:1/B Drive:1/Idler Assembly (3):1/F695 ZZ (2):1",
+    "(Unsaved)/Gantry:1/A/B Drives:1/B Drive:1/Idler Assembly (3):1/F695 ZZ (1):1"
+   ]
+  },
+  {
+   "id": "b_pulley",
+   "kind": "pulley",
+   "body": "gantry",
+   "center": [-18.977, 447.03, 72.998],
+   "axis": [0.0, 0.0, 1.0],
+   "width": 7.21,
+   "teeth": 20,
+   "flange": 8.0,
+   "bore": 5.0,
+   "shaft": "stepper_x",
+   "nodes": ["(Unsaved)/Gantry:1/A/B Drives:1/B Drive:1/GT2 20T 6mm:7"]
+  },
+  {
+   "id": "b_drive",
+   "kind": "bearing",
+   "body": "gantry",
+   "center": [-12.173, 462.507, 73.0],
+   "axis": [0.0, 0.0, 1.0],
+   "width": 6.2,
+   "radius": 6.5,
+   "flange": 7.5,
+   "bore": 5.0,
+   "nodes": [
+    "(Unsaved)/Gantry:1/A/B Drives:1/B Drive:1/Idler Assembly (4):1/F695 ZZ (3):1",
+    "(Unsaved)/Gantry:1/A/B Drives:1/B Drive:1/Idler Assembly (4):1/F695 ZZ (19):1"
+   ]
+  },
+  {
+   "id": "b_rear_right",
+   "kind": "bearing",
+   "body": "gantry",
+   "center": [403.173, 462.53, 73.0],
+   "axis": [0.0, 0.0, 1.0],
+   "width": 6.2,
+   "radius": 6.5,
+   "flange": 7.5,
+   "bore": 5.0,
+   "nodes": [
+    "(Unsaved)/Gantry:1/A/B Drives:1/A Drive:1/Idler Assembly (8):1/F695 ZZ (7):1",
+    "(Unsaved)/Gantry:1/A/B Drives:1/A Drive:1/Idler Assembly (8):1/F695 ZZ (9):1"
+   ]
+  },
+  {
+   "id": "b_joint_right",
+   "kind": "bearing",
+   "body": "x_beam",
+   "center": [403.173, 216.6, 72.913],
+   "axis": [0.0, 0.0, 1.0],
+   "width": 6.2,
+   "radius": 6.5,
+   "flange": 7.5,
+   "bore": 5.0,
+   "nodes": [
+    "(Unsaved)/Gantry:1/X Axis:1/XY Joint - Right:1/Idler Assembly (9):1/F695 ZZ (13):1",
+    "(Unsaved)/Gantry:1/X Axis:1/XY Joint - Right:1/Idler Assembly (9):1/F695 ZZ (14):1"
+   ]
+  },
+  {
+   "id": "a_joint_right",
+   "kind": "idler",
+   "body": "x_beam",
+   "center": [389.88, 203.48, 82.913],
+   "axis": [0.0, 0.0, 1.0],
+   "width": 7.0,
+   "teeth": 20,
+   "flange": 7.5,
+   "bore": 5.0,
+   "nodes": ["(Unsaved)/Gantry:1/X Axis:1/XY Joint - Right:1/GT2 20T Idler Gates:1"]
+  },
+  {
+   "id": "a_front",
+   "kind": "bearing",
+   "body": "gantry",
+   "center": [403.004, -12.904, 82.996],
+   "axis": [0.0, 0.0, 1.0],
+   "width": 6.2,
+   "radius": 6.5,
+   "flange": 7.5,
+   "bore": 5.0,
+   "nodes": [
+    "BFI_Main_Assembly v1/BFI-V2.4:1:1/V2_BFI_Assembly v5:1/V2_BFI_Hardware v13:1/Bearing_Stack_Assembly:1/F695_Bearing:1",
+    "BFI_Main_Assembly v1/BFI-V2.4:1:1/V2_BFI_Assembly v5:1/V2_BFI_Hardware v13:1/Bearing_Stack_Assembly:1/F695_Bearing:2"
+   ]
+  },
+  {
+   "id": "a_rear_right",
+   "kind": "bearing",
+   "body": "gantry",
+   "center": [403.173, 462.53, 83.0],
+   "axis": [0.0, 0.0, 1.0],
+   "width": 6.2,
+   "radius": 6.5,
+   "flange": 7.5,
+   "bore": 5.0,
+   "nodes": [
+    "(Unsaved)/Gantry:1/A/B Drives:1/A Drive:1/Idler Assembly (6):1/F695 ZZ (5):1",
+    "(Unsaved)/Gantry:1/A/B Drives:1/A Drive:1/Idler Assembly (6):1/F695 ZZ (8):1"
+   ]
+  },
+  {
+   "id": "a_pulley",
+   "kind": "pulley",
+   "body": "gantry",
+   "center": [372.977, 447.007, 83.0],
+   "axis": [0.0, 0.0, 1.0],
+   "width": 7.21,
+   "teeth": 20,
+   "flange": 8.0,
+   "bore": 5.0,
+   "shaft": "stepper_y",
+   "nodes": ["(Unsaved)/Gantry:1/A/B Drives:1/A Drive:1/GT2 20T 6mm (1):1"]
+  },
+  {
+   "id": "a_drive",
+   "kind": "bearing",
+   "body": "gantry",
+   "center": [366.173, 462.507, 83.0],
+   "axis": [0.0, 0.0, 1.0],
+   "width": 6.2,
+   "radius": 6.5,
+   "flange": 7.5,
+   "bore": 5.0,
+   "nodes": [
+    "(Unsaved)/Gantry:1/A/B Drives:1/A Drive:1/Idler Assembly (7):1/F695 ZZ (6):1",
+    "(Unsaved)/Gantry:1/A/B Drives:1/A Drive:1/Idler Assembly (7):1/F695 ZZ (10):1"
+   ]
+  },
+  {
+   "id": "a_rear_left",
+   "kind": "bearing",
+   "body": "gantry",
+   "center": [-49.173, 462.53, 83.0],
+   "axis": [0.0, 0.0, 1.0],
+   "width": 6.2,
+   "radius": 6.5,
+   "flange": 7.5,
+   "bore": 5.0,
+   "nodes": [
+    "(Unsaved)/Gantry:1/A/B Drives:1/B Drive:1/Idler Assembly (5):1/F695 ZZ (4):1",
+    "(Unsaved)/Gantry:1/A/B Drives:1/B Drive:1/Idler Assembly (5):1/F695 ZZ (17):1"
+   ]
+  },
+  {
+   "id": "a_joint_left",
+   "kind": "bearing",
+   "body": "x_beam",
+   "center": [-49.173, 216.6, 82.913],
+   "axis": [0.0, 0.0, 1.0],
+   "width": 6.2,
+   "radius": 6.5,
+   "flange": 7.5,
+   "bore": 5.0,
+   "nodes": [
+    "(Unsaved)/Gantry:1/X Axis:1/XY Joint - Left:1/Idler Assembly (2):1/F695 ZZ (12):1",
+    "(Unsaved)/Gantry:1/X Axis:1/XY Joint - Left:1/Idler Assembly (2):1/F695 ZZ (11):1"
+   ]
+  },
+  {
+   "id": "z0_motor_pulley",
+   "kind": "pulley",
+   "body": "frame",
+   "center": [-10.2, -21.5, -87.096],
+   "axis": [0.0, -1.0, 0.0],
+   "width": 8.18,
+   "teeth": 16,
+   "flange": 6.95,
+   "bore": 5.0,
+   "shaft": "stepper_z",
+   "nodes": ["(Unsaved)/Z Assembly:1/Z Belt Drive A (1):1/Z Motor Unit (2):1/GT2 16T (2):1"]
+  },
+  {
+   "id": "z1_motor_pulley",
+   "kind": "pulley",
+   "body": "frame",
+   "center": [-10.2, 455.5, -87.096],
+   "axis": [0.0, 1.0, 0.0],
+   "width": 8.18,
+   "teeth": 16,
+   "flange": 6.95,
+   "bore": 5.0,
+   "shaft": "stepper_z1",
+   "nodes": ["(Unsaved)/Z Assembly:1/Z Belt Drive B:2/Z Motor Unit (1):1/GT2 16T (1):1"]
+  },
+  {
+   "id": "z2_motor_pulley",
+   "kind": "pulley",
+   "body": "frame",
+   "center": [364.2, 455.5, -87.096],
+   "axis": [0.0, 1.0, 0.0],
+   "width": 8.18,
+   "teeth": 16,
+   "flange": 6.95,
+   "bore": 5.0,
+   "shaft": "stepper_z2",
+   "nodes": ["(Unsaved)/Z Assembly:1/Z Belt Drive A:3/Z Motor Unit:1/GT2 16T:1"]
+  },
+  {
+   "id": "z3_motor_pulley",
+   "kind": "pulley",
+   "body": "frame",
+   "center": [364.2, -21.5, -87.096],
+   "axis": [0.0, -1.0, 0.0],
+   "width": 8.18,
+   "teeth": 16,
+   "flange": 6.95,
+   "bore": 5.0,
+   "shaft": "stepper_z3",
+   "nodes": ["(Unsaved)/Z Assembly:1/Z Belt Drive B (1):1/Z Motor Unit (3):1/GT2 16T (3):1"]
+  },
+  {
+   "id": "z0_big_pulley",
+   "kind": "pulley",
+   "body": "frame",
+   "center": [-51.2, -21.5, -88.096],
+   "axis": [0.0, -1.0, 0.0],
+   "width": 7.87,
+   "teeth": 80,
+   "flange": 27.5,
+   "bore": 5.0,
+   "shaft": "z0_drive",
+   "nodes": [
+    "(Unsaved)/Z Assembly:1/Z Belt Drive A (1):1/Belt Drive Shaft Assembly (2):1/GT2 80T Pulley Powge (2):1",
+    "(Unsaved)/Z Assembly:1/Z Belt Drive A (1):1/Belt Drive Shaft Assembly (2):1/5x60 Shaft - With Flat (2):1"
+   ]
+  },
+  {
+   "id": "z1_big_pulley",
+   "kind": "pulley",
+   "body": "frame",
+   "center": [-51.2, 455.5, -88.096],
+   "axis": [0.0, 1.0, 0.0],
+   "width": 7.87,
+   "teeth": 80,
+   "flange": 27.5,
+   "bore": 5.0,
+   "shaft": "z1_drive",
+   "nodes": [
+    "(Unsaved)/Z Assembly:1/Z Belt Drive B:2/Belt Drive Shaft Assembly (1):1/GT2 80T Pulley Powge (1):1",
+    "(Unsaved)/Z Assembly:1/Z Belt Drive B:2/Belt Drive Shaft Assembly (1):1/5x60 Shaft - With Flat:1"
+   ]
+  },
+  {
+   "id": "z2_big_pulley",
+   "kind": "pulley",
+   "body": "frame",
+   "center": [405.2, 455.5, -88.096],
+   "axis": [0.0, 1.0, 0.0],
+   "width": 7.87,
+   "teeth": 80,
+   "flange": 27.5,
+   "bore": 5.0,
+   "shaft": "z2_drive",
+   "nodes": [
+    "(Unsaved)/Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/GT2 80T Pulley Powge:1",
+    "(Unsaved)/Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/5x60 Shaft - With Flat (1):1"
+   ]
+  },
+  {
+   "id": "z3_big_pulley",
+   "kind": "pulley",
+   "body": "frame",
+   "center": [405.2, -21.5, -88.096],
+   "axis": [0.0, -1.0, 0.0],
+   "width": 7.87,
+   "teeth": 80,
+   "flange": 27.5,
+   "bore": 5.0,
+   "shaft": "z3_drive",
+   "nodes": [
+    "(Unsaved)/Z Assembly:1/Z Belt Drive B (1):1/Belt Drive Shaft Assembly (3):1/GT2 80T Pulley Powge (3):1",
+    "(Unsaved)/Z Assembly:1/Z Belt Drive B (1):1/Belt Drive Shaft Assembly (3):1/5x60 Shaft - With Flat (3):1"
+   ]
+  },
+  {
+   "id": "z0_pulley",
+   "kind": "pulley",
+   "body": "frame",
+   "center": [-51.2, 6.15, -88.096],
+   "axis": [0.0, -1.0, 0.0],
+   "width": 10.21,
+   "teeth": 20,
+   "flange": 8.0,
+   "bore": 5.0,
+   "shaft": "z0_drive",
+   "nodes": ["(Unsaved)/Z Assembly:1/Z Belt Drive A (1):1/Belt Drive Shaft Assembly (2):1/GT2 20T 9mm (1):1"]
+  },
+  {
+   "id": "z1_pulley",
+   "kind": "pulley",
+   "body": "frame",
+   "center": [-51.2, 427.85, -88.096],
+   "axis": [0.0, 1.0, 0.0],
+   "width": 10.21,
+   "teeth": 20,
+   "flange": 8.0,
+   "bore": 5.0,
+   "shaft": "z1_drive",
+   "nodes": ["(Unsaved)/Z Assembly:1/Z Belt Drive B:2/Belt Drive Shaft Assembly (1):1/GT2 20T 9mm:1"]
+  },
+  {
+   "id": "z2_pulley",
+   "kind": "pulley",
+   "body": "frame",
+   "center": [405.2, 427.85, -88.096],
+   "axis": [0.0, 1.0, 0.0],
+   "width": 10.21,
+   "teeth": 20,
+   "flange": 8.0,
+   "bore": 5.0,
+   "shaft": "z2_drive",
+   "nodes": ["(Unsaved)/Z Assembly:1/Z Belt Drive A:3/Belt Drive Shaft Assembly:1/GT2 20T 9mm (2):1"]
+  },
+  {
+   "id": "z3_pulley",
+   "kind": "pulley",
+   "body": "frame",
+   "center": [405.2, 6.15, -88.096],
+   "axis": [0.0, -1.0, 0.0],
+   "width": 10.21,
+   "teeth": 20,
+   "flange": 8.0,
+   "bore": 5.0,
+   "shaft": "z3_drive",
+   "nodes": ["(Unsaved)/Z Assembly:1/Z Belt Drive B (1):1/Belt Drive Shaft Assembly (3):1/GT2 20T 9mm (3):1"]
+  },
+  {
+   "id": "z0_idler",
+   "kind": "idler",
+   "body": "frame",
+   "center": [-51.2, 6.05, 437.078],
+   "axis": [0.0, -1.0, 0.0],
+   "width": 10.0,
+   "teeth": 20,
+   "flange": 7.5,
+   "bore": 5.0,
+   "nodes": ["(Unsaved)/Z Assembly:1/Z Idlers:1/Z Idler A:3/Z Tensioner 9mm (3):1/GT2 20T Idler Gates 9mm:1"]
+  },
+  {
+   "id": "z1_idler",
+   "kind": "idler",
+   "body": "frame",
+   "center": [-51.2, 428.15, 437.078],
+   "axis": [0.0, 1.0, 0.0],
+   "width": 10.0,
+   "teeth": 20,
+   "flange": 7.5,
+   "bore": 5.0,
+   "nodes": ["(Unsaved)/Z Assembly:1/Z Idlers:1/Z Idler B:3/Z Tensioner 9mm:2/GT2 20T Idler Gates 9mm (1):1"]
+  },
+  {
+   "id": "z2_idler",
+   "kind": "idler",
+   "body": "frame",
+   "center": [405.2, 427.95, 437.078],
+   "axis": [0.0, 1.0, 0.0],
+   "width": 10.0,
+   "teeth": 20,
+   "flange": 7.5,
+   "bore": 5.0,
+   "nodes": ["(Unsaved)/Z Assembly:1/Z Idlers:1/Z Idler A (1):1/Z Tensioner 9mm (1):1/GT2 20T Idler Gates 9mm (2):1"]
+  },
+  {
+   "id": "z3_idler",
+   "kind": "idler",
+   "body": "frame",
+   "center": [405.2, 5.85, 437.078],
+   "axis": [0.0, -1.0, 0.0],
+   "width": 10.0,
+   "teeth": 20,
+   "flange": 7.5,
+   "bore": 5.0,
+   "nodes": ["(Unsaved)/Z Assembly:1/Z Idlers:1/Z Idler B (1):1/Z Tensioner 9mm (2):1/GT2 20T Idler Gates 9mm (3):1"]
+  },
+  {
+   "id": "sun",
+   "kind": "gear",
+   "body": "toolhead",
+   "center": [168.728, 195.688, 125.945],
+   "axis": [0.0, -1.0, 0.0],
+   "width": 5.0,
+   "teeth": 9,
+   "radius": 2.25,
+   "shaft": "extruder",
+   "nodes": ["Wristwatch_G2 v1/Wristwatch G2:1/Galileo Module:1/G2 Motor and Shaft:1/LDO_36STH20-1004AHG v6 (1):1/T9 SpurGear (1):1"]
+  },
+  {
+   "id": "planet_1",
+   "kind": "gear",
+   "body": "toolhead",
+   "center": [162.762, 195.687, 117.751],
+   "axis": [0.0, -1.0, 0.0],
+   "width": 5.0,
+   "teeth": 31,
+   "radius": 7.75,
+   "planet": {"sun": "sun", "ring_teeth": 72, "carrier": "drive"},
+   "nodes": [
+    "Wristwatch_G2 v1/Wristwatch G2:1/Galileo Module:1/G2 Motor and Shaft:1/Planetary Set (1):1/Spur Gear (31 teeth) (1):1",
+    "Wristwatch_G2 v1/Wristwatch G2:1/Galileo Module:1/G2 Motor and Shaft:1/Planetary Set (1):1/MR115 Bearing (1):1"
+   ]
+  },
+  {
+   "id": "planet_2",
+   "kind": "gear",
+   "body": "toolhead",
+   "center": [164.625, 195.687, 135.188],
+   "axis": [0.0, -1.0, 0.0],
+   "width": 5.0,
+   "teeth": 31,
+   "radius": 7.75,
+   "planet": {"sun": "sun", "ring_teeth": 72, "carrier": "drive"},
+   "nodes": [
+    "Wristwatch_G2 v1/Wristwatch G2:1/Galileo Module:1/G2 Motor and Shaft:1/Planetary Set (1):1/Spur Gear (31 teeth) (1):2",
+    "Wristwatch_G2 v1/Wristwatch G2:1/Galileo Module:1/G2 Motor and Shaft:1/Planetary Set (1):1/MR115 Bearing (1):2"
+   ]
+  },
+  {
+   "id": "planet_3",
+   "kind": "gear",
+   "body": "toolhead",
+   "center": [178.795, 195.687, 124.856],
+   "axis": [0.0, -1.0, 0.0],
+   "width": 5.0,
+   "teeth": 31,
+   "radius": 7.75,
+   "planet": {"sun": "sun", "ring_teeth": 72, "carrier": "drive"},
+   "nodes": [
+    "Wristwatch_G2 v1/Wristwatch G2:1/Galileo Module:1/G2 Motor and Shaft:1/Planetary Set (1):1/Spur Gear (31 teeth) (1):3",
+    "Wristwatch_G2 v1/Wristwatch G2:1/Galileo Module:1/G2 Motor and Shaft:1/Planetary Set (1):1/MR115 Bearing (1):3"
+   ]
+  },
+  {
+   "id": "drive_gear",
+   "kind": "gear",
+   "body": "toolhead",
+   "center": [168.73, 176.55, 125.919],
+   "axis": [0.0, -1.0, 0.0],
+   "width": 8.0,
+   "teeth": 101,
+   "shaft": "drive",
+   "nodes": [
+    "Wristwatch_G2 v1/Wristwatch G2:1/Galileo Module:1/Drive Gear:1",
+    "Wristwatch_G2 v1/Wristwatch G2:1/Galileo Module:1/G2 Motor and Shaft:1/Carrier (1):1"
+   ]
+  },
+  {
+   "id": "pressure_bearing",
+   "kind": "bearing",
+   "body": "toolhead",
+   "center": [183.618, 178.488, 125.985],
+   "axis": [0.0, -1.0, 0.0],
+   "width": 3.8,
+   "radius": 5.5,
+   "bore": 5.0,
+   "filament": {"pushed_by": "drive_gear", "per_turn": 47.088},
+   "nodes": ["Wristwatch_G2 v1/Wristwatch G2:1/Galileo Module:1/Bearings:1/Idler Bearing:1"]
+  }
+ ],
+ "belts": [
+  {
+   "id": "b_belt",
+   "label": "B belt",
+   "body": "gantry",
+   "normal": [0.0, 0.0, 1.0],
+   "teeth_side": "left",
+   "width": 6.0,
+   "path": [
+    {"anchor": {"body": "x_carriage", "at": [153.925, 209.846, 72.913]}},
+    {"wheel": "b_joint_left", "contact": "teeth"},
+    {"wheel": "b_front", "contact": "back"},
+    {"wheel": "b_rear_left", "contact": "back"},
+    {"wheel": "b_pulley", "contact": "teeth"},
+    {"wheel": "b_drive", "contact": "back"},
+    {"wheel": "b_rear_right", "contact": "back"},
+    {"wheel": "b_joint_right", "contact": "back"},
+    {"anchor": {"body": "x_carriage", "at": [200.106, 209.724, 72.913]}}
+   ],
+   "nodes": ["(Unsaved)/Gantry:1/B Belt:1"]
+  },
+  {
+   "id": "a_belt",
+   "label": "A belt",
+   "body": "gantry",
+   "normal": [0.0, 0.0, 1.0],
+   "teeth_side": "right",
+   "width": 6.0,
+   "path": [
+    {"anchor": {"body": "x_carriage", "at": [200.106, 209.846, 82.913]}},
+    {"wheel": "a_joint_right", "contact": "teeth"},
+    {"wheel": "a_front", "contact": "back"},
+    {"wheel": "a_rear_right", "contact": "back"},
+    {"wheel": "a_pulley", "contact": "teeth"},
+    {"wheel": "a_drive", "contact": "back"},
+    {"wheel": "a_rear_left", "contact": "back"},
+    {"wheel": "a_joint_left", "contact": "back"},
+    {"anchor": {"body": "x_carriage", "at": [153.925, 209.724, 82.913]}}
+   ],
+   "nodes": ["(Unsaved)/Gantry:1/A Belt:1"]
+  },
+  {
+   "id": "z0_belt",
+   "label": "Z belt, front left",
+   "body": "frame",
+   "normal": [0.0, 1.0, 0.0],
+   "teeth_side": "right",
+   "width": 9.0,
+   "path": [
+    {"anchor": {"body": "gantry", "at": [-57.566, 6.15, 62.315]}},
+    {"wheel": "z0_pulley", "contact": "teeth"},
+    {"wheel": "z0_idler", "contact": "teeth"},
+    {"anchor": {"body": "gantry", "at": [-57.566, 6.05, 94.1]}}
+   ],
+   "nodes": ["(Unsaved)/Z Assembly:1/Z Belts:1/Z Belt:4"]
+  },
+  {
+   "id": "z1_belt",
+   "label": "Z belt, rear left",
+   "body": "frame",
+   "normal": [0.0, 1.0, 0.0],
+   "teeth_side": "right",
+   "width": 9.0,
+   "path": [
+    {"anchor": {"body": "gantry", "at": [-57.566, 427.85, 62.695]}},
+    {"wheel": "z1_pulley", "contact": "teeth"},
+    {"wheel": "z1_idler", "contact": "teeth"},
+    {"anchor": {"body": "gantry", "at": [-57.566, 428.15, 93.715]}}
+   ],
+   "nodes": ["(Unsaved)/Z Assembly:1/Z Belts:1/Z Belt (1):1"]
+  },
+  {
+   "id": "z2_belt",
+   "label": "Z belt, rear right",
+   "body": "frame",
+   "normal": [0.0, 1.0, 0.0],
+   "teeth_side": "left",
+   "width": 9.0,
+   "path": [
+    {"anchor": {"body": "gantry", "at": [411.566, 427.85, 62.315]}},
+    {"wheel": "z2_pulley", "contact": "teeth"},
+    {"wheel": "z2_idler", "contact": "teeth"},
+    {"anchor": {"body": "gantry", "at": [411.566, 427.95, 94.1]}}
+   ],
+   "nodes": ["(Unsaved)/Z Assembly:1/Z Belts:1/Z Belt (3):1"]
+  },
+  {
+   "id": "z3_belt",
+   "label": "Z belt, front right",
+   "body": "frame",
+   "normal": [0.0, 1.0, 0.0],
+   "teeth_side": "left",
+   "width": 9.0,
+   "path": [
+    {"anchor": {"body": "gantry", "at": [411.566, 6.15, 62.695]}},
+    {"wheel": "z3_pulley", "contact": "teeth"},
+    {"wheel": "z3_idler", "contact": "teeth"},
+    {"anchor": {"body": "gantry", "at": [411.566, 5.85, 93.715]}}
+   ],
+   "nodes": ["(Unsaved)/Z Assembly:1/Z Belts:1/Z Belt (2):1"]
+  },
+  {
+   "id": "z0_loop",
+   "label": "Z drive belt, front left",
+   "body": "frame",
+   "normal": [0.0, 1.0, 0.0],
+   "teeth_side": "left",
+   "width": 6.0,
+   "path": [{"wheel": "z0_motor_pulley", "contact": "teeth"}, {"wheel": "z0_big_pulley", "contact": "teeth"}],
+   "nodes": ["(Unsaved)/Z Assembly:1/Z Belt Drive A (1):1/GT2 188mm Belt Loop (2):1"]
+  },
+  {
+   "id": "z1_loop",
+   "label": "Z drive belt, rear left",
+   "body": "frame",
+   "normal": [0.0, 1.0, 0.0],
+   "teeth_side": "left",
+   "width": 6.0,
+   "path": [{"wheel": "z1_motor_pulley", "contact": "teeth"}, {"wheel": "z1_big_pulley", "contact": "teeth"}],
+   "nodes": ["(Unsaved)/Z Assembly:1/Z Belt Drive B:2/GT2 188mm Belt Loop (1):1"]
+  },
+  {
+   "id": "z2_loop",
+   "label": "Z drive belt, rear right",
+   "body": "frame",
+   "normal": [0.0, 1.0, 0.0],
+   "teeth_side": "right",
+   "width": 6.0,
+   "path": [{"wheel": "z2_motor_pulley", "contact": "teeth"}, {"wheel": "z2_big_pulley", "contact": "teeth"}],
+   "nodes": ["(Unsaved)/Z Assembly:1/Z Belt Drive A:3/GT2 188mm Belt Loop:1"]
+  },
+  {
+   "id": "z3_loop",
+   "label": "Z drive belt, front right",
+   "body": "frame",
+   "normal": [0.0, 1.0, 0.0],
+   "teeth_side": "right",
+   "width": 6.0,
+   "path": [{"wheel": "z3_motor_pulley", "contact": "teeth"}, {"wheel": "z3_big_pulley", "contact": "teeth"}],
+   "nodes": ["(Unsaved)/Z Assembly:1/Z Belt Drive B (1):1/GT2 188mm Belt Loop (3):1"]
+  }
+ ],
+ "rails": [
+  {
+   "id": "z0_rail",
+   "body": "frame",
+   "start": [-68.0, -18.0, -35.496],
+   "end": [-68.0, -18.0, 364.504],
+   "up": [0.0, 1.0, 0.0],
+   "size": "MGN9",
+   "nodes": ["(Unsaved)/Frame:1/Verticals Extrusions:1/HFSB5-2020-430-LCP-RCP (3):2/MGN9 - 300mm:1/SOLID"]
+  },
+  {
+   "id": "z1_rail",
+   "body": "frame",
+   "start": [-68.0, 452.0, -35.496],
+   "end": [-68.0, 452.0, 364.504],
+   "up": [0.0, -1.0, 0.0],
+   "size": "MGN9",
+   "nodes": ["(Unsaved)/Frame:1/Verticals Extrusions:1/HFSB5-2020-430-LCP-RCP (3)(Mirror):2/MGN9 - 300mm (1):1/SOLID"]
+  },
+  {
+   "id": "z2_rail",
+   "body": "frame",
+   "start": [422.0, 452.0, -35.496],
+   "end": [422.0, 452.0, 364.504],
+   "up": [0.0, -1.0, 0.0],
+   "size": "MGN9",
+   "nodes": ["(Unsaved)/Frame:1/Verticals Extrusions:1/HFSB5-2020-430-LCP-RCP (3):1/MGN9 - 300mm:1/SOLID"]
+  },
+  {
+   "id": "z3_rail",
+   "body": "frame",
+   "start": [422.0, -18.0, -35.496],
+   "end": [422.0, -18.0, 364.504],
+   "up": [0.0, 1.0, 0.0],
+   "size": "MGN9",
+   "nodes": ["(Unsaved)/Frame:1/Verticals Extrusions:1/HFSB5-2020-430-LCP-RCP (3)(Mirror):1/MGN9 - 300mm (1):1/SOLID"]
+  },
+  {
+   "id": "y_rail_left",
+   "body": "gantry",
+   "start": [-68.0, 17.0, 67.913],
+   "end": [-68.0, 417.0, 67.913],
+   "up": [0.0, 0.0, -1.0],
+   "size": "MGN9",
+   "nodes": ["(Unsaved)/Gantry:1/Gantry Extrusions:1/HFSB5-2020-350 (1):1/MGN9 - 300mm (6):1/SOLID"]
+  },
+  {
+   "id": "y_rail_right",
+   "body": "gantry",
+   "start": [422.0, 17.0, 67.913],
+   "end": [422.0, 417.0, 67.913],
+   "up": [0.0, 0.0, -1.0],
+   "size": "MGN9",
+   "nodes": ["(Unsaved)/Gantry:1/Gantry Extrusions:1/HFSB5-2020-350:1/MGN9 - 300mm (7):1/SOLID"]
+  },
+  {
+   "id": "x_rail",
+   "body": "x_beam",
+   "start": [-23.0, 223.0, 77.913],
+   "end": [377.0, 223.0, 77.913],
+   "up": [0.0, -1.0, 0.0],
+   "size": "MGN12",
+   "nodes": ["(Unsaved)/Gantry:1/X Axis:1/HFSB5-20-330:1/MGN12 rail (1):1/SOLID"]
+  },
+  {
+   "id": "tap_rail",
+   "body": "x_carriage",
+   "start": [177.0, 207.004, 35.279],
+   "end": [177.0, 207.004, 85.279],
+   "up": [0.0, -1.0, 0.0],
+   "size": "MGN9",
+   "nodes": ["Tap RC 8 v3/MGN9:1/SOLID"]
+  }
+ ],
+ "carriages": [
+  {
+   "id": "z0_block",
+   "rail": "z0_rail",
+   "body": "z0_carriage",
+   "center": [-68.0, -12.023, 23.354],
+   "size": "MGN9H",
+   "nodes": ["(Unsaved)/Gantry:1/Z_Joints:1/Z Joint (1):1/MGN9H (3):1"]
+  },
+  {
+   "id": "z1_block",
+   "rail": "z1_rail",
+   "body": "z1_carriage",
+   "center": [-68.0, 446.0, 23.85],
+   "size": "MGN9H",
+   "nodes": ["(Unsaved)/Gantry:1/Z_Joints:1/Z Joint (2):1/MGN9H (4):1"]
+  },
+  {
+   "id": "z2_block",
+   "rail": "z2_rail",
+   "body": "z2_carriage",
+   "center": [422.0, 446.0, 23.354],
+   "size": "MGN9H",
+   "nodes": ["(Unsaved)/Gantry:1/Z_Joints:1/Z Joint with Hall Effect:1/MGN9H (5):1"]
+  },
+  {
+   "id": "z3_block",
+   "rail": "z3_rail",
+   "body": "z3_carriage",
+   "center": [422.0, -12.0, 23.354],
+   "size": "MGN9H",
+   "nodes": ["(Unsaved)/Gantry:1/Z_Joints:1/Z Joint:2/MGN9H:9"]
+  },
+  {
+   "id": "y_block_left",
+   "rail": "y_rail_left",
+   "body": "x_beam",
+   "center": [-68.0, 217.15, 61.913],
+   "size": "MGN9H",
+   "nodes": ["(Unsaved)/Gantry:1/X Axis:1/XY Joint - Left:1/MGN9H (2):1"]
+  },
+  {
+   "id": "y_block_right",
+   "rail": "y_rail_right",
+   "body": "x_beam",
+   "center": [422.0, 217.15, 61.913],
+   "size": "MGN9H",
+   "nodes": ["(Unsaved)/Gantry:1/X Axis:1/XY Joint - Right:1/MGN9H (7):1"]
+  },
+  {
+   "id": "x_block",
+   "rail": "x_rail",
+   "body": "x_carriage",
+   "center": [177.0, 215.0, 77.913],
+   "size": "MGN12H",
+   "nodes": ["(Unsaved)/Gantry:1/X Axis:1/X Carriage:1/MGN12H (1):1"]
+  },
+  {
+   "id": "tap_block",
+   "rail": "tap_rail",
+   "body": "toolhead",
+   "center": [177.0, 201.004, 63.829],
+   "size": "MGN9H",
+   "nodes": ["Tap RC 8 v3/MGN9:1/MGN9H v1 v1:1"]
+  }
+ ],
+ "fans": [
+  {
+   "id": "controller_fan",
+   "body": "frame",
+   "center": [425.737, 277.188, -88.909],
+   "axis": [1.0, 0.0, 0.0],
+   "radius": 27.5,
+   "depth": 10.526,
+   "max_rpm": 4200,
+   "nodes": ["(Unsaved)/Skirt:1/Sides:1/6020 Fan (4):1/6020 Impeller:1"]
+  },
+  {
+   "id": "controller_fan2",
+   "body": "frame",
+   "center": [425.737, 157.188, -88.909],
+   "axis": [1.0, 0.0, 0.0],
+   "radius": 27.5,
+   "depth": 10.526,
+   "max_rpm": 4200,
+   "nodes": ["(Unsaved)/Skirt:1/Sides:1/6020 Fan (3):1/6020 Impeller (2):1"]
+  },
+  {
+   "id": "part_fan_right",
+   "stream": "fan",
+   "body": "toolhead",
+   "kind": "blower",
+   "center": [202.522, 172.465, 69.34],
+   "axis": [0.98481, -0.17365, 0.0],
+   "radius": 14.609,
+   "depth": 12.022,
+   "max_rpm": 12000,
+   "nodes": ["blower-4010/right/4010 blower impeller"]
+  },
+  {
+   "id": "part_fan_left",
+   "stream": "fan",
+   "body": "toolhead",
+   "kind": "blower",
+   "center": [152.888, 164.468, 69.34],
+   "axis": [-0.98481, -0.17365, 0.0],
+   "radius": 14.609,
+   "depth": 12.022,
+   "max_rpm": 12000,
+   "nodes": ["blower-4010/left/4010 blower impeller"]
+  },
+  {
+   "id": "hotend_fan",
+   "body": "toolhead",
+   "center": [177.003, 154.225, 63.14],
+   "axis": [0.0, -1.0, 0.0],
+   "radius": 11.8,
+   "depth": 8.05,
+   "max_rpm": 12000,
+   "nodes": ["A4Tv2_assembly/fans <1>/Hotend_Fan <1>/HEF_high <1>/2510 Fan/impeller"]
+  }
+ ],
+ "chains": [
+  {
+   "id": "z_chain",
+   "kind": "chain",
+   "from": {"body": "frame", "at": [230.802, 439.106, -8.696], "dir": [0.0, 0.0, 1.0]},
+   "to": {"body": "gantry", "at": [318.802, 439.106, 90.0], "dir": [0.0, 0.0, 1.0]},
+   "length": 560.0,
+   "bend_radius": 44.0,
+   "width": 17.8,
+   "height": 19.3,
+   "pitch": 20.0,
+   "nodes": [
+    "(Unsaved)/Z Assembly:1/IGUS Z Chain:1/0 (19):1",
+    "(Unsaved)/Z Assembly:1/IGUS Z Chain:1/0 (18):1",
+    "(Unsaved)/Z Assembly:1/IGUS Z Chain:1/0 (17):1",
+    "(Unsaved)/Z Assembly:1/IGUS Z Chain:1/0 (16):1",
+    "(Unsaved)/Z Assembly:1/IGUS Z Chain:1/0 (49):1",
+    "(Unsaved)/Z Assembly:1/IGUS Z Chain:1/0 (48):1",
+    "(Unsaved)/Z Assembly:1/IGUS Z Chain:1/0 (47):1",
+    "(Unsaved)/Z Assembly:1/IGUS Z Chain:1/0 (46):1",
+    "(Unsaved)/Z Assembly:1/IGUS Z Chain:1/0 (45):1",
+    "(Unsaved)/Z Assembly:1/IGUS Z Chain:1/0 (40):1",
+    "(Unsaved)/Z Assembly:1/IGUS Z Chain:1/0 (36):1",
+    "(Unsaved)/Z Assembly:1/IGUS Z Chain:1/0 (37):1",
+    "(Unsaved)/Z Assembly:1/IGUS Z Chain:1/0 (38):1",
+    "(Unsaved)/Z Assembly:1/IGUS Z Chain:1/0 (39):1",
+    "(Unsaved)/Z Assembly:1/IGUS Z Chain:1/0 (15):1",
+    "(Unsaved)/Z Assembly:1/IGUS Z Chain:1/0 (44):1",
+    "(Unsaved)/Z Assembly:1/IGUS Z Chain:1/0 (43):1",
+    "(Unsaved)/Z Assembly:1/IGUS Z Chain:1/0 (42):1",
+    "(Unsaved)/Z Assembly:1/IGUS Z Chain:1/0 (41):1",
+    "(Unsaved)/Z Assembly:1/IGUS Z Chain:1/0 (19):1+1",
+    "(Unsaved)/Z Assembly:1/IGUS Z Chain:1/0 (19):1+2",
+    "(Unsaved)/Z Assembly:1/IGUS Z Chain:1/0 (19):1+3",
+    "(Unsaved)/Z Assembly:1/IGUS Z Chain:1/0 (19):1+4",
+    "(Unsaved)/Z Assembly:1/IGUS Z Chain:1/0 (19):1+5",
+    "(Unsaved)/Z Assembly:1/IGUS Z Chain:1/0 (19):1+6",
+    "(Unsaved)/Z Assembly:1/IGUS Z Chain:1/0 (19):1+7",
+    "(Unsaved)/Z Assembly:1/IGUS Z Chain:1/0 (19):1+8",
+    "(Unsaved)/Z Assembly:1/IGUS Z Chain:1/0 (19):1+9"
+   ],
+   "link_node": "(Unsaved)/Z Assembly:1/IGUS Z Chain:1/0 (18):1"
+  },
+  {
+   "id": "umbilical",
+   "kind": "cable",
+   "from": {"body": "gantry", "at": [319.802, 445.106, 104.0], "dir": [0, 0, 1]},
+   "to": {"body": "toolhead", "at": [168.84, 228.85, 174.83], "dir": [0, 0, 1]},
+   "length": 650.0,
+   "width": 7.0
+  }
+ ],
+ "lights": [
+  {
+   "stream": "sb_leds",
+   "index": 0,
+   "body": "toolhead",
+   "center": [177.0, 151.8, 83.789],
+   "normal": [0.0, -1.0, 0.0],
+   "size": [5, 5],
+   "nodes": ["plate 10x11.4x2.9/plate 10x11.4x2.9"]
+  },
+  {"stream": "sb_leds", "index": 1, "body": "toolhead", "center": [163.527, 155.162, 39.837], "normal": [0.25, 0.933, -0.2588], "size": [5, 5]},
+  {"stream": "sb_leds", "index": 2, "body": "toolhead", "center": [190.483, 155.164, 39.834], "normal": [-0.25, 0.933, -0.2588], "size": [5, 5]}
+ ],
+ "displays": [
+  {
+   "id": "mini12864",
+   "body": "frame",
+   "center": [164.025, -24.549, -90.569],
+   "normal": [0.0, -1.0, 0.0],
+   "up": [0.0, 0.0, 1.0],
+   "size": [53.0, 28.0],
+   "backlight": {"stream": "fysetc_mini12864", "index": 0}
+  }
+ ],
+ "hot": [
+  {"stream": "heater_bed", "part": "bed", "body": "frame", "nodes": ["305(12in) MIC6 Plate v1"]},
+  {"stream": "extruder", "part": "nozzle", "body": "toolhead", "nodes": ["bambu-hotend/Nozzle"]},
+  {"stream": "extruder", "part": "heater", "body": "toolhead", "nodes": ["bambu-hotend/Heater"]}
+ ]
+}

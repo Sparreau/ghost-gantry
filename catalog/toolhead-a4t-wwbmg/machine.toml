@@ -1,0 +1,38 @@
+# ../toolhead-a4t's machine, with a WristWatch BMG. Same rules as ../voron24/machine.toml.
+like = "../toolhead-a4t/machine.toml"
+
+# ---- WristWatch BMG: 10 teeth on the motor, 50 on the drive gear's. The filament runs between the drive gear
+# and a smooth idler.
+
+[[motor]]
+id = "extruder"
+body = "toolhead"
+parts = 'nema_14.*/motor$'
+axis = [0, -1, 0]
+turns = -1
+
+[[wheel]]
+id = "motor_gear"
+kind = "gear"
+body = "toolhead"
+shaft = "extruder"
+module = 0.5
+parts = '10T motor gear'
+axis = [0, -1, 0]
+[[wheel]]
+id = "shaft_gear"
+kind = "gear"
+body = "toolhead"
+shaft = "drive"
+meshes_with = "motor_gear"
+module = 0.5
+teeth = 50
+parts = 'RIDGA Drive Gear'
+axis = [0, -1, 0]
+[[wheel]]
+id = "idler"
+kind = "bearing"
+body = "toolhead"
+parts = 'MR693zz'
+axis = [0, -1, 0]
+filament = { pushed_by = "shaft_gear", per_turn = 22.679 }

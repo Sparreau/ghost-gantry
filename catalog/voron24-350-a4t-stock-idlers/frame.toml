@@ -1,0 +1,6 @@
+# SIM voron-24 with an A4T toolhead, its own front idlers kept. The same frame .glb as ../voron24-350.
+
+like = "../voron24-350/frame.toml"
+name = "voron24-350-a4t-stock-idlers"
+printers = ["voron-24"]
+toolhead = "../toolhead-a4t/assembly.toml"

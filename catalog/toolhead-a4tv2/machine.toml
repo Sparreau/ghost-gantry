@@ -1,0 +1,53 @@
+# ../toolhead-a4t's machine, with A4Tv2's own fans and lights. Same rules as ../voron24/machine.toml.
+like = "../toolhead-a4t/machine.toml"
+
+# ---- Fans: both blowers are on the part fan's output
+
+[[fan]]
+id = "part_fan_right"
+stream = "fan"
+kind = "blower"
+body = "toolhead"
+parts = '^right/.*4015_impeller'
+axis = [1, 0, 0]
+max_rpm = 12000
+[[fan]]
+id = "part_fan_left"
+stream = "fan"
+kind = "blower"
+body = "toolhead"
+parts = '^left/.*4015_impeller'
+axis = [-1, 0, 0]
+max_rpm = 12000
+[[fan]]
+id = "hotend_fan"
+body = "toolhead"
+parts = '2510 Fan/impeller'
+axis = [0, -1, 0]
+max_rpm = 12000
+
+[[light]]
+stream = "sb_leds"
+index = 0
+body = "toolhead"
+part = '^LED_high <1>/rgbw_led_pcb'
+area = [43, 45] # the board's back, mm2
+thick = 2.9
+size = [5, 5]
+lit = ['LED_high <1>/.*LED_diffuser']
+[[light]]
+stream = "sb_leds"
+index = 1
+body = "toolhead"
+part = '^left/Nozzle_LEDs <1>/rgbw_led_pcb'
+area = [43, 45]
+thick = 2.9
+size = [5, 5]
+[[light]]
+stream = "sb_leds"
+index = 2
+body = "toolhead"
+part = '^right/Nozzle_LEDs <1>/rgbw_led_pcb'
+area = [43, 45]
+thick = 2.9
+size = [5, 5]

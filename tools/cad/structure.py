@@ -426,6 +426,9 @@ def main() -> None:
     top = args.frame.parent / own["toolhead"] if "toolhead" in own else machine.parent / spec["toolhead"]
     head, tool = read_assembly(top, sources)
     about = tomllib.loads((top.parent / "machine.toml").read_text(encoding="utf-8"))
+    if "like" in about:  # another toolhead's, but for what this one says itself
+        other = tomllib.loads((top.parent / about.pop("like")).read_text(encoding="utf-8"))
+        about = {**other, **about}
     for own_body in about.pop("body", []):  # a toolhead without Tap says what these hold instead
         next(b for b in spec["body"] if b["id"] == own_body["id"]).update(own_body)
     for k, v in about.items():
