@@ -495,6 +495,9 @@ with its filament as far as the tip has come (`tubes`, written by `emu/make_lane
 
 - **Address options:** `printer=voron-24`, `view=nozzle`, `q=low|medium|high|ultra`, and
   `state=ws://127.0.0.1:<port>/state` (URL-encoded) for a simulator on another port.
+- **The logo** is a picture in `index.html`, before `#ui`: it stays when the panels are hidden, and an open panel covers it.
+  `PhotoMode.save` draws it on saved photos. `node brand/make.mjs` makes every size of it, the icon, the banner and the social
+  card.
 - **One printer at a time.** `mount` in `app.ts` swaps in another without restarting: the old picture
   is held while the new one's shaders compile. `Printer.dispose` must free all it drew.
 - **Builds** come from the parts catalog's results in `local/catalog/<printer>/`. `src/app/builds.ts` says

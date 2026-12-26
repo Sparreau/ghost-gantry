@@ -111,10 +111,20 @@ export class PhotoMode {
     if (this.samples >= 2) this.pipeline.render();   // until then the live picture stays up
   }
 
-  /** Saves what's on screen as a PNG. */
+  /** Saves what's on screen as a PNG, with the logo in its corner. */
   async save(name: string) {
+    const logo = new Image(); logo.src = '/logo.png';
+    const drawn = await logo.decode().then(() => true, () => false);   // a photo without it is still a photo
     this.pipeline.render();
-    const blob = await new Promise<Blob | null>((done) => this.renderer.domElement.toBlob(done, 'image/png'));
+    const from = this.renderer.domElement, sheet = document.createElement('canvas'), g = sheet.getContext('2d')!;
+    sheet.width = from.width; sheet.height = from.height;
+    g.drawImage(from, 0, 0);
+    if (drawn) {
+      const w = Math.min(from.width * 0.13, logo.naturalWidth), h = (w * logo.naturalHeight) / logo.naturalWidth, gap = from.width * 0.012;
+      g.globalAlpha = 0.7; g.imageSmoothingQuality = 'high';
+      g.drawImage(logo, from.width - w - gap, from.height - h - gap, w, h);
+    }
+    const blob = await new Promise<Blob | null>((done) => sheet.toBlob(done, 'image/png'));
     if (!blob) return;
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = `${name}-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.png`; a.click();

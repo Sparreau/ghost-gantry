@@ -8,6 +8,8 @@ html, body { margin: 0; height: 100%; background: #17181a; color: var(--text); o
 #ui { position: fixed; inset: 0; pointer-events: none; }
 #ui > * { pointer-events: auto; }
 .bare #ui { display: none; }
+/* Outside #ui, so that a screenshot without the panels still has it, and before it, so that an open panel covers it. */
+.logo { position: fixed; right: 16px; bottom: 14px; width: 150px; height: auto; opacity: .62; pointer-events: none; user-select: none; }
 .away, [hidden] { display: none !important; }
 
 .badge { font-size: 10.5px; font-weight: 700; letter-spacing: .09em; color: #1b1a19; background: #e9b44c; border-radius: 4px; padding: 1px 7px 2px; }
@@ -122,7 +124,7 @@ progress::-webkit-progress-bar { background: rgb(255 255 255 / .14); } progress:
 /* The legend and the notes stand on the bottom bar once they'd meet it. */
 @media (max-width: 1800px) { .offline { top: 66px; } }
 @media (max-width: 1300px) { .corner, .note { bottom: calc(var(--dock, 88px) + 28px); } }
-@media (max-width: 1100px) { .offline { left: 296px; translate: none; } }
+@media (max-width: 1100px) { .offline { left: 296px; translate: none; } body:not(.bare) .logo { right: 10px; bottom: calc(var(--dock, 88px) + 28px); width: 120px; } }
 /* A narrow window: the buttons fold into a menu, and the bottom bar takes the whole width and wraps. */
 @media (max-width: 900px) {
   .machine { top: 10px; left: 10px; } .top { top: 10px; right: 10px; display: block; } .top .menu { display: block; margin-left: auto; padding: 7px 13px; }

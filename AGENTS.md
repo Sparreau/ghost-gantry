@@ -13,6 +13,7 @@ browser. `README.md` says how to run it, `docs/architecture.md` how the pieces m
 | CAD import (Python) | `tools/cad/` |
 | One file per part; one build per printer | `catalog/`, `printers/` |
 | Filament changer | `emu/` |
+| Logo, made by `make.mjs` | `brand/` |
 
 ## Never
 

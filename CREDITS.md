@@ -8,6 +8,8 @@
 | `printers/voron-24/config/printer.cfg` | [Voron 2.4 stock Octopus config](https://github.com/VoronDesign/Voron-2/blob/7b32e405f0719881cca782500c822e01e3b16bf2/firmware/klipper_configurations/Octopus/Voron2_Octopus_Config.cfg), with changes marked `GG` | GPL-3.0, Voron Design |
 | `firmware/board/`, `firmware/quicklook/` | Written against, and in part from, [Klipper](https://github.com/Klipper3d/klipper) | GPL-3.0, Kevin O'Connor and contributors |
 | `web/public/room/` | Models and textures from [Poly Haven](https://polyhaven.com), baked into one room. `web/tools/room/fetch.mjs` lists them | CC0 |
+| `brand/`, `web/public/logo.png`, `web/public/icon.png` | The logo, drawn by `brand/make.mjs`. Its letters are set in [Tomorrow](https://fonts.google.com/specimen/Tomorrow) by Tony de Marco and Monica Rizzolli; the font itself isn't included | GPL-3.0; the font is under the SIL Open Font License 1.1 |
+| `docs/images/` | Pictures of the page. They show parts designed by the makers listed [below](#cad-that-toolsget_modelspy-gets-from-its-makers) | CC BY-NC-SA 4.0, as some of those designs require |
 | `catalog/` | Facts about parts: sizes, joints and settings, each with a link to where it's published. No CAD | GPL-3.0; the facts are the makers' |
 
 ## Downloaded when you build or start it

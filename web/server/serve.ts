@@ -45,7 +45,7 @@ export function whose(req: Pick<IncomingMessage, 'headers'>, origins: string[]):
 
 const escape = (t: string) => t.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 /** In place of Mainsail while there's no Moonraker for it to talk to. */
-const offPage = (printer: string, on: boolean, why: string) => `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SIM ${printer}</title><link rel="icon" href="data:,">
+const offPage = (printer: string, on: boolean, why: string) => `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SIM ${printer}</title><link rel="icon" type="image/png" href="/icon.png">
 <style>body{font:16px system-ui;background:#16181c;color:#e8e8ea;display:grid;place-content:center;gap:16px;min-height:90vh;text-align:center}button{font:inherit;padding:10px 24px;border:0;border-radius:8px;background:#2f6fed;color:#fff}</style>
 <h1>SIM ${printer} is ${on ? 'starting' : 'off'}</h1><p>${escape(why)}</p>${on ? '' : '<button>Start it</button>'}
 <script>const b=document.querySelector('button');const wait=async()=>{for(;;){await new Promise(r=>setTimeout(r,1000));const s=await fetch('/workshop.json').then(r=>r.json()).catch(()=>null);if(s?.printers['${printer}']?.answers)location.reload()}};

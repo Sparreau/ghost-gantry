@@ -221,7 +221,7 @@ export class Ui {
     menu.onclick = () => unfold(!top.classList.contains('open')); menu.setAttribute('aria-expanded', 'false'); menu.setAttribute('aria-controls', 'tools');
     tools.addEventListener('click', (e) => { if (!settings.contains(e.target as Node)) unfold(false); });
     // What stands above the bottom bar has to know how tall it is.
-    new ResizeObserver(() => { if (dock.offsetHeight) root.style.setProperty('--dock', `${dock.offsetHeight}px`); }).observe(dock);
+    new ResizeObserver(() => { if (dock.offsetHeight) document.documentElement.style.setProperty('--dock', `${dock.offsetHeight}px`); }).observe(dock);
 
     this.save.onclick = () => hooks.savePhoto();
     this.photo.append(el('span', { className: 'badge', textContent: 'SIMULATOR' }), el('div', { className: 'line' }, this.photoText, this.bar), el('div', { className: 'line' }, this.save, el('button', { type: 'button', textContent: 'Back to live', onclick: () => hooks.leavePhoto() })));
