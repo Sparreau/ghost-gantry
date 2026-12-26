@@ -1,0 +1,69 @@
+id = "xol-carriage-v1"
+name = "Xol carriage"
+kind = "carriage"
+made = "printed"
+source = "xol"
+tags = ["xol-carriage"]
+about = "Carriage with swappable probe modules. Tap isn't one of them: it would replace this carriage."
+mass = { known = "guess", check = "Weigh it once printed. The newer v2 comes to about 16 g." }
+
+[cad]
+file = "xol/Xol-Carriage_Parts.step"
+note = "Loose parts, not an assembly: not placed yet."
+
+[[mounts_to]]
+mount = "mgn12h"
+known = "published"
+link = "xol:docs/BOM.md#L11"
+
+[[offers]]
+mount = "xol-face"
+known = "derived"
+how = "Same six positions as the Xol carriage v2 assembly."
+
+[[offers]]
+mount = "xol-probe"
+known = "published"
+link = "xol:docs/README.md#L87"
+
+[[needs]]
+what = "A probe module and probe"
+tag = "probe"
+known = "published"
+link = "xol:docs/README.md#L119"
+
+[[hardware]]
+item = "M3 heat insert"
+qty = 5
+known = "published"
+link = "xol:docs/BOM.md#L10"
+
+[[hardware]]
+item = "M3x8 SHCS"
+qty = 6
+known = "published"
+link = "xol:docs/BOM.md#L11"
+
+[[hardware]]
+item = "M3 hex nut"
+qty = 4
+known = "published"
+link = "xol:docs/BOM.md#L12"
+
+[[hardware]]
+item = "M3 large washer (DIN 9021)"
+qty = 2
+known = "published"
+link = "xol:docs/BOM.md#L13"
+
+[[hardware]]
+item = "M3 x 30 pin"
+qty = 2
+known = "published"
+link = "xol:docs/BOM.md#L14"
+
+[[hardware]]
+item = "Metal tube, 4 mm outside, 3.1 to 3.2 mm inside, 22 mm long"
+qty = 2
+known = "published"
+link = "xol:docs/BOM.md#L15"

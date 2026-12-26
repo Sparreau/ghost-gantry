@@ -1,0 +1,356 @@
+# Mount types: the only names a part may plug into or offer. Two parts connect when one plugs
+# into a type the other offers and has free. Types that look alike but don't fit are separate.
+#
+# Frame: every type has an origin. All frames use the printer's directions: X right, Y back, Z up.
+# `at` in a part file and here is millimeters in that frame. A part's own frame is the frame of
+# the mount it plugs into, so a build is placed by adding offsets.
+#
+# known: published (needs link), measured (needs by and when), derived (needs how) or
+# guess (needs check). A link such as "a4t:README.md#L50" means that line of that project at
+# the commit in sources.toml.
+
+[mgn12h]
+name = "MGN12H rail block"
+about = "The X axis's sliding block. Four M3 screws into the block."
+frame = "Center of the block's front face."
+screw = "M3"
+holes = [
+  { name = "upper left", at = [-10, 0, 10] },
+  { name = "upper right", at = [10, 0, 10] },
+  { name = "lower left", at = [-10, 0, -10] },
+  { name = "lower right", at = [10, 0, -10] },
+]
+known = "derived"
+how = "Four 3.4 mm holes 20 x 20 mm apart in Tap R8's center part (local/cad/tap-r8). The Voron 2.4 r2 model has the same block."
+
+[cw2-tap-face]
+name = "Clockwork 2 and Tap toolhead face"
+about = "The face a Stealthburner hangs on: two M3 inserts at the bottom, two screws to hook over, and two M3 inserts at the top on a face 7.8 mm further back. The top screws go in from the front."
+frame = "Midway between the two lower inserts, on the flat face around them."
+screw = "M3"
+holes = [
+  { name = "lower left insert", at = [-16.25, 0, 0] },
+  { name = "lower right insert", at = [16.25, 0, 0] },
+  { name = "left hook screw", at = [-15.5, 0, 43.3] },
+  { name = "right hook screw", at = [15.5, 0, 43.3] },
+  { name = "upper left insert", at = [-16.2, 7.8, 51.6] },
+  { name = "upper right insert", at = [16.2, 7.8, 51.6] },
+]
+known = "derived"
+how = "Hole axes in Voron's Stealthburner CW2.5 assembly and in Tap R8; the two agree to 0.1 mm."
+
+[xol-face]
+name = "Xol carriage toolhead face"
+about = "The same six positions as the Clockwork 2 and Tap face, but the top screws come from behind, through the carriage, into nuts in the toolhead. So toolhead parts are printed for one face or the other."
+frame = "Midway between the two lower screws, on the flat face around them."
+screw = "M3"
+holes = [
+  { name = "lower left nut", at = [-16.25, 0, 0] },
+  { name = "lower right nut", at = [16.25, 0, 0] },
+  { name = "left hook screw", at = [-15.5, 0, 43.3] },
+  { name = "right hook screw", at = [15.5, 0, 43.3] },
+  { name = "upper left hole", at = [-16.2, 7.4, 51.6] },
+  { name = "upper right hole", at = [16.2, 7.4, 51.6] },
+]
+known = "derived"
+how = "Hole axes in the Xol carriage v2 assembly. That the top screws go in from the back is published: a4t:README.md#L159."
+
+[sb-hotend]
+name = "Stealthburner printhead's hotend pocket"
+about = "Different for every hotend: each printhead version is printed for one hotend."
+frame = "The nozzle's axis, at the hotend's upper mounting face."
+known = "published"
+link = "stealthburner:STLs/Stealthburner/Printheads"
+
+[a4t-hotend-bambu]
+name = "A4T pocket for a Bambu Lab-style hotend"
+about = "Two pairs of small screws from the side, 6.85 mm apart vertically."
+frame = "The nozzle's axis, midway between the four hotend screws."
+known = "derived"
+how = "Side holes in the A4T Bambulab cowling: 3.3 mm, 28.43 and 35.28 mm from the front face."
+
+[sb-extruder]
+name = "Stealthburner extruder position"
+about = "On top of the Stealthburner printhead, and screwed to the carriage's two upper inserts with M3x30 screws. Clockwork 2 and Galileo 2 (G2E) fit."
+frame = "The same origin as the toolhead face it's screwed to."
+screw = "M3"
+holes = [
+  { name = "upper left", at = [-16.2, 7.8, 51.6] },
+  { name = "upper right", at = [16.2, 7.8, 51.6] },
+]
+known = "derived"
+how = "M3x30 screws at X 16.2 on both sides in the Galileo 2 assembly, in the Stealthburner's own coordinates."
+
+[sb-front]
+name = "Stealthburner front cover position"
+about = "The Stealthburner body with its fans covers the printhead, held by two M3x50 screws through to the carriage's lower inserts."
+frame = "The same origin as the toolhead face."
+screw = "M3x50"
+known = "derived"
+how = "Hole axes in Voron's Stealthburner CW2.5 assembly."
+
+[a4t1-seat-o2-tap]
+name = "A4T top seat, Orbiter 2 spacing, CW2/Tap"
+about = "Where an extruder adapter sits in an A4T body made for Orbiter 2 spacing and a CW2/Tap carriage. The extruder's underside ends up 8.4 mm above the seat."
+frame = "On the filament's axis, on the seat's flat top."
+known = "derived"
+how = "Adapter hole lengths and the cowling. File names carry the spacing and the carriage: the CW2/Tap parts leave room for the two upper carriage screws, which go in from the front."
+
+[a4t1-seat-o2-xol]
+name = "A4T top seat, Orbiter 2 spacing, Xol"
+about = "Where an extruder adapter sits in an A4T body made for Orbiter 2 spacing and a Xol carriage. The extruder's underside ends up 8.4 mm above the seat."
+frame = "On the filament's axis, on the seat's flat top."
+known = "derived"
+how = "Adapter hole lengths and the cowling. File names carry the spacing and the carriage: the CW2/Tap parts leave room for the two upper carriage screws, which go in from the front."
+
+[a4t1-seat-sherpa-tap]
+name = "A4T top seat, Sherpa Mini spacing, CW2/Tap"
+about = "Where an extruder adapter sits in an A4T body made for Sherpa Mini spacing and a CW2/Tap carriage. The extruder's underside ends up 5.6 mm above the seat."
+frame = "On the filament's axis, on the seat's flat top."
+known = "derived"
+how = "Adapter hole lengths and the cowling. File names carry the spacing and the carriage: the CW2/Tap parts leave room for the two upper carriage screws, which go in from the front."
+
+[a4t1-seat-sherpa-xol]
+name = "A4T top seat, Sherpa Mini spacing, Xol"
+about = "Where an extruder adapter sits in an A4T body made for Sherpa Mini spacing and a Xol carriage. The extruder's underside ends up 5.6 mm above the seat."
+frame = "On the filament's axis, on the seat's flat top."
+known = "derived"
+how = "Adapter hole lengths and the cowling. File names carry the spacing and the carriage: the CW2/Tap parts leave room for the two upper carriage screws, which go in from the front."
+
+[a4t2-seat-o2-tap]
+name = "A4Tv2 top seat, Orbiter 2 spacing, CW2/Tap"
+about = "Where an extruder adapter sits in an A4Tv2 body made for Orbiter 2 spacing and a CW2/Tap carriage. The extruder's underside ends up 8.8 mm above the seat."
+frame = "On the filament's axis, on the seat's flat top."
+known = "derived"
+how = "Placement in the A4Tv2 assembly. File names carry the spacing and the carriage: the CW2/Tap parts leave room for the two upper carriage screws, which go in from the front."
+
+[a4t2-seat-o2-xol]
+name = "A4Tv2 top seat, Orbiter 2 spacing, Xol"
+about = "Where an extruder adapter sits in an A4Tv2 body made for Orbiter 2 spacing and a Xol carriage. The extruder's underside ends up 8.8 mm above the seat."
+frame = "On the filament's axis, on the seat's flat top."
+known = "derived"
+how = "Placement in the A4Tv2 assembly. File names carry the spacing and the carriage: the CW2/Tap parts leave room for the two upper carriage screws, which go in from the front."
+
+[a4t2-seat-sherpa-tap]
+name = "A4Tv2 top seat, Sherpa Mini spacing, CW2/Tap"
+about = "Where an extruder adapter sits in an A4Tv2 body made for Sherpa Mini spacing and a CW2/Tap carriage. The extruder's underside ends up 6.6 mm above the seat."
+frame = "On the filament's axis, on the seat's flat top."
+known = "derived"
+how = "Placement in the A4Tv2 assembly. File names carry the spacing and the carriage: the CW2/Tap parts leave room for the two upper carriage screws, which go in from the front."
+
+[a4t2-seat-sherpa-xol]
+name = "A4Tv2 top seat, Sherpa Mini spacing, Xol"
+about = "Where an extruder adapter sits in an A4Tv2 body made for Sherpa Mini spacing and a Xol carriage. The extruder's underside ends up 6.6 mm above the seat."
+frame = "On the filament's axis, on the seat's flat top."
+known = "derived"
+how = "Placement in the A4Tv2 assembly. File names carry the spacing and the carriage: the CW2/Tap parts leave room for the two upper carriage screws, which go in from the front."
+
+[extruder-orbiter2]
+name = "Orbiter 2 extruder spacing"
+about = "Two vertical M3 screws, 37 mm apart, off center: 17.5 mm to one side of the filament and 19.5 mm to the other."
+frame = "Where the filament crosses the extruder's underside."
+screw = "M3"
+holes = [
+  { name = "left", at = [-19.5, 0, 0] },
+  { name = "right", at = [17.5, 0, 0] },
+]
+known = "derived"
+how = "Hole axes in the A4T and A4Tv2 Orbiter and WristWatch G2 adapters, the WristWatch G2 body and the Crossbow. WristWatch G2's own notes call it the Orbiter 2 pattern (wwg2:README.md)."
+
+[extruder-sherpa-mini]
+name = "Sherpa Mini extruder spacing"
+about = "Two vertical M3 screws, 43.5 mm apart, centered on the filament."
+frame = "Where the filament crosses the extruder's underside."
+screw = "M3"
+holes = [
+  { name = "left", at = [-21.75, 0, 0] },
+  { name = "right", at = [21.75, 0, 0] },
+]
+known = "derived"
+how = "Hole axes in the A4T WristWatch BMG adapter and the Crossbow. Sherpa Mini's own M3x12 screws are 43.8 mm apart."
+
+[cutter-crossbow]
+name = "Crossbow cutter pocket"
+about = "A pocket under the extruder for the 7.7 mm thick Crossbow. The extruder's two screws pass through the cutter."
+frame = "On the filament's axis, at the cutter's underside."
+known = "derived"
+how = "Placement in the A4Tv2 assembly."
+
+[board-stealthburner]
+name = "Stealthburner-shaped toolhead board position"
+about = "On edge at the back of a Clockwork 2 or Galileo 2 extruder, in place of the cable cover. The board has two 3.5 mm holes, 17.5 mm apart on a slant."
+frame = "The same origin as the toolhead face the extruder is screwed to."
+screw = "M3"
+known = "derived"
+how = "Hole positions in BTT's own EBB SB2209 model: 12.8 mm apart across and 12.0 mm up."
+
+[board-36mm]
+name = "Round 36 mm toolhead board position"
+about = "Behind a round 36 mm extruder motor. The board has two 3.1 mm holes, 43.85 mm apart. Mounts for A4T and Xol have two M3 inserts at 43.84 mm."
+frame = "Midway between the two holes, on the side the board lies against."
+screw = "M3"
+holes = [
+  { name = "left", at = [-21.92, 0, 0] },
+  { name = "right", at = [21.92, 0, 0] },
+]
+known = "derived"
+how = "Hole axes in BTT's EBB36 V1.1 model and in the A4T and Xol board mounts."
+
+[motor-back-wwg2]
+name = "Back of the WristWatch G2's motor"
+about = "Two threaded standoffs, 20 or 21 mm long, on the motor's own screws hold a board mount made for this extruder."
+frame = "Where the filament crosses the extruder's underside."
+screw = "M3"
+known = "published"
+link = "a4t:README.md#L82"
+
+[motor-back-wwbmg]
+name = "Back of the WristWatch BMG's motor"
+about = "Two threaded standoffs, 20 or 21 mm long, on the motor's own screws hold a board mount made for this extruder."
+frame = "Where the filament crosses the extruder's underside."
+screw = "M3"
+known = "published"
+link = "a4t:README.md#L82"
+
+[motor-back-orbiter2]
+name = "Back of the Orbiter 2's motor"
+about = "Two threaded standoffs, 20 or 21 mm long, on the motor's own screws hold a board mount made for this extruder."
+frame = "Where the filament crosses the extruder's underside."
+screw = "M3"
+known = "published"
+link = "a4t:README.md#L82"
+
+[motor-back-sherpa-mini]
+name = "Back of the Sherpa Mini's motor"
+about = "Two threaded standoffs, 20 or 21 mm long, on the motor's own screws hold a board mount made for this extruder."
+frame = "Where the filament crosses the extruder's underside."
+screw = "M3"
+known = "published"
+link = "a4t:README.md#L82"
+
+[filament-sensor-spot]
+name = "Filament sensor beside the extruder"
+about = "A switch or Hall sensor just before or just after the extruder's gears. Printed into some extruder bodies, missing from most."
+frame = "Not worked out yet."
+known = "published"
+link = "a4t:STL/WW-BMG for A4T/README.md#L45"
+
+[fan-2510]
+name = "25 x 10 mm axial fan pocket"
+about = "The hotend fan of A4T and Xol toolheads."
+frame = "Center of the fan's front face."
+known = "published"
+link = "a4t:README.md#L75"
+
+[fan-4010-axial]
+name = "40 x 10 mm axial fan position"
+about = "The Stealthburner's hotend fan."
+frame = "Center of the fan's front face."
+screw = "M3"
+known = "derived"
+how = "The fan in Voron's Stealthburner assembly."
+
+[fan-5015-blower]
+name = "50 x 15 mm blower position"
+about = "The Stealthburner's part fan."
+frame = "Center of the blower's housing."
+known = "derived"
+how = "The fan in Voron's Stealthburner assembly."
+
+[fan-4010-blower]
+name = "40 x 10 mm blower slot"
+about = "One on each side of an A4T. A friction fit."
+frame = "Center of the blower's housing."
+known = "published"
+link = "a4t:README.md#L74"
+
+[fan-4015-blower]
+name = "40 x 15 mm blower slot"
+about = "One on each side of an A4Tv2 with the 4015 ducts."
+frame = "Center of the blower's housing."
+known = "published"
+link = "a4tv2:README.md"
+
+[a4tv2-ducts]
+name = "A4Tv2 duct pair position"
+about = "Left and right part-cooling ducts screw to the sides of the A4Tv2 body and carry the lower M3x50 screws."
+frame = "The same origin as the toolhead face."
+known = "derived"
+how = "Placement in the A4Tv2 assembly."
+
+[a4t-hotend-duct]
+name = "A4T hotend-fan duct slot"
+about = "Slides in from below and locks the 2510 fan. Made for one group of hotends each."
+frame = "The same origin as the toolhead face."
+known = "published"
+link = "a4t:README.md#L133"
+
+[leds-stealthburner]
+name = "Stealthburner light positions"
+about = "One logo light and two nozzle lights on small Neopixel boards."
+frame = "The same origin as the toolhead face."
+known = "derived"
+how = "The three light boards in Voron's Stealthburner assembly."
+
+[leds-a4t]
+name = "A4T light positions"
+about = "One status light and two nozzle lights. The same small Neopixel boards as the Stealthburner."
+frame = "The same origin as the toolhead face."
+known = "published"
+link = "a4t:README.md#L76"
+
+[front-idler-24-left]
+name = "Voron 2.4 front idler, left (B belt)"
+about = "The front end of the left Y extrusion."
+frame = "Center of the 20 x 20 mm extrusion's front end."
+known = "derived"
+how = "The left Y extrusion in the Voron 2.4 r2 model: X -78 to -58, front end at Y -8, Z 68 to 88."
+
+[front-idler-24-right]
+name = "Voron 2.4 front idler, right (A belt)"
+about = "The front end of the right Y extrusion. The two belts run at different heights, so left and right parts differ."
+frame = "Center of the 20 x 20 mm extrusion's front end."
+known = "derived"
+how = "The right Y extrusion in the Voron 2.4 r2 model: X 312 to 332, front end at Y -8, Z 68 to 88."
+
+[gantry-24]
+name = "Voron 2.4 gantry"
+about = "The flying gantry: X extrusion and rail, XY joints, AB drives, Y extrusions and rails."
+frame = "The printer's own origin: the bed's front-left corner, at the bed surface."
+known = "derived"
+how = "The Voron 2.4 r2 model, whose bed plate starts at X 0, Y 0."
+
+[frame-24]
+name = "Voron 2.4 frame"
+about = "Frame extrusions, bed, panels and doors."
+frame = "The printer's own origin: the bed's front-left corner, at the bed surface."
+known = "derived"
+how = "The Voron 2.4 r2 model."
+
+[depressor-24]
+name = "Voron 2.4 XY joint, cutter depressor position"
+about = "A fixed arm on the left XY joint that the cutter's lever is pushed against."
+frame = "Not worked out yet."
+known = "published"
+link = "crossbow:STL/README.md"
+
+[xol-probe]
+name = "Xol carriage probe module position"
+about = "Probe modules screw to the Xol carriage: Beacon, Cartographer, Klicky, Euclid and others. Tap isn't one: it replaces the carriage."
+frame = "The same origin as the toolhead face."
+known = "published"
+link = "xol:docs/README.md"
+
+[emu-lane]
+name = "A lane of an EMU filament changer"
+about = "Where a lane's own controller board goes."
+frame = "None."
+known = "published"
+link = "emu:docs/software_setup/01-board-setup.md"
+
+[bench]
+name = "Beside or on top of the printer"
+about = "Not bolted to the printer's moving parts; only a tube and a cable connect it."
+frame = "None."
+known = "published"
+link = "emu:README.md"

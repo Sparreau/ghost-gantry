@@ -1,0 +1,60 @@
+id = "ebb-sb2209-v10"
+name = "BTT EBB SB2209 CAN V1.0"
+kind = "board"
+made = "bought"
+source = "ebb"
+about = "Toolhead board in the shape of a Stealthburner's cable cover, with a TMC2209 and three fan outputs."
+mass = { known = "guess", check = "Weigh it with its small connection board." }
+
+[cad]
+hull = true
+file = "ebb-sb2209-can/BIGTREETECHEBB SB2209 CAN V1.0.step"
+origin = [127.22, 27.96, -18.97]
+axes = "z y -x"
+plugs = { board = "/PCB/Board/", headers = ["/MX1.25_"], covers = ["/cable_cover/"] }
+note = "Placed by the CAD import (catalog/toolhead-galileo2/assembly.toml): its two holes on Galileo 2's two board screws, 17.5 mm apart."
+
+[[mounts_to]]
+mount = "board-stealthburner"
+known = "derived"
+how = "Two 3.5 mm holes 17.5 mm apart in BTT's model."
+
+[board]
+mcu = "STM32G0B1"
+known = "published"
+link = "ebb:EBB SB2240_2209 CAN/SB2209/Hardware/SB2209.png"
+supplies = ["5V", "12V", "VIN"]
+fan_volts = ["5V", "12V", "VIN"]
+fans = ["fan1", "fan2", "fan4w"]
+max_fan_amps = 1.0
+
+[board.pins]
+extruder_step = "PD0"
+extruder_dir = "PD1"
+extruder_enable = "PD2"
+extruder_uart = "PA15"
+heater = "PB13"
+thermistor = "PA3"
+fan1 = "PA0"
+fan2 = "PA1"
+fan4w = "PB14"
+fan4w_tach = "PB15"
+neopixel = "PD3"
+board_ntc = "PA2"
+stop1 = "PB6"
+stop2 = "PB5"
+stop3 = "PB7"
+proximity = "PC13"
+probe = "PB8"
+servo = "PB9"
+adxl_cs = "PB12"
+adxl_sclk = "PB10"
+adxl_mosi = "PB11"
+adxl_miso = "PB2"
+rtd_cs = "PA4"
+
+[board.accel]
+chip = "adxl345"
+axes_map = "z,-y,x"
+known = "published"
+link = "ebb:EBB SB2240_2209 CAN/sample-bigtreetech-ebb-sb-canbus-v1.0.cfg"

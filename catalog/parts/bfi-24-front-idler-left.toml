@@ -1,0 +1,70 @@
+id = "bfi-24-front-idler-left"
+name = "Beefy Front Idler for the 2.4, left (B belt)"
+kind = "idler"
+made = "printed"
+source = "bfi"
+tags = ["slim-front-idler"]
+about = "Reaches 17 mm inward past the Y extrusion, 9 mm less than stock, and 24 mm in front of it."
+mass = { g = 23.2, known = "derived", how = "25.5 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill (housing, cover, carrier and belt clamp)" }
+
+[cad]
+file = "bfi/BFI.step"
+only = ["V2_BFI_Assembly"]
+skip = ["2020_Extrusion", "MGN9"]
+box = { x = [-5, 40] }
+origin = [9.12, 12.85, 88.41]
+
+[[mounts_to]]
+mount = "front-idler-24-left"
+known = "derived"
+how = "The project's assembly shows it on the end of the Y extrusion."
+
+[[prints]]
+file = "V2_Housing, V2_Trident_Front_Cover, V2_Trident_Front_Carrier, V2_Belt_Clamp"
+qty = 1
+known = "derived"
+how = "Part names in BFI.step."
+
+[[hardware]]
+item = "M5x30 BHCS"
+qty = 2
+known = "published"
+link = "bfi:README.md#L31"
+
+[[hardware]]
+item = "M5 hex nut"
+qty = 2
+known = "published"
+link = "bfi:README.md#L32"
+
+[[hardware]]
+item = "5 mm pin, 18 mm long"
+qty = 1
+known = "published"
+link = "bfi:README.md#L33"
+
+[[hardware]]
+item = "M3 T-nut"
+qty = 1
+known = "published"
+link = "bfi:README.md#L34"
+
+[[hardware]]
+item = "M3x16 BHCS"
+qty = 1
+known = "published"
+link = "bfi:README.md#L35"
+
+[[hardware]]
+item = "F695 bearing"
+qty = 2
+from = "stock-front-idler"
+known = "published"
+link = "bfi:README.md#L37"
+
+[[config]]
+section = "input_shaper"
+action = "recalibrate"
+why = "The belts are taken off and tensioned again."
+known = "derived"
+how = "Changing the idlers means loosening both belts."

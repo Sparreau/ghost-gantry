@@ -1,0 +1,21 @@
+id = "fan-2510-delta-5v"
+name = "Delta ASB02505SHA-AY6B, 25 x 10 mm, 5 V"
+kind = "fan"
+made = "bought"
+source = "none"
+url = "https://www.arrow.com/en/products/asb02505sha-ay6b/delta-electronics"
+volts = "5V"
+role = "hotend_fan"
+about = "A4T's recommended hotend fan: 15,000 rpm, with a speed signal."
+mass = { g = 6.4, known = "published", link = "https://it.farnell.com/en-IT/delta-electronics-fans/asb02505sha-ay6b/axial-fan-25mm-5vdc-4-31cfm-31dba/dp/3533309" }
+
+[[mounts_to]]
+mount = "fan-2510"
+known = "published"
+link = "a4t:README.md#L75"
+
+[[physics]]
+what = "airflow_cfm"
+value = 4.31
+known = "published"
+link = "https://it.farnell.com/en-IT/delta-electronics-fans/asb02505sha-ay6b/axial-fan-25mm-5vdc-4-31cfm-31dba/dp/3533309"

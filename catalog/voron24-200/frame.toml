@@ -1,0 +1,13 @@
+# 200 x 200 x 170. Voron has no such size: every length is one of its own steps under the 250's.
+# How sure we are, and what to measure: ../voron24/NOTES.md
+
+assembly = "../voron24/assembly.toml"
+machine = "../voron24/machine.toml"
+name = "voron24-200"
+size = "200"
+printers = []
+# Millimeters more than the published 250, in x, y and z.
+grow = [-50, -50, -50]
+# Build space.
+build = [200, 200, 170]
+skirts = "250"

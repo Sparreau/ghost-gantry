@@ -1,0 +1,58 @@
+id = "galileo2-g2e"
+name = "Galileo 2 extruder (G2E)"
+kind = "extruder"
+made = "assembly"
+source = "galileo2"
+tags = ["front-extruder", "galileo2-gears"]
+about = "A planetary extruder that replaces Clockwork 2 on a Stealthburner. LDO makes the only official kit."
+mass = { g = 184, known = "derived", how = "80 g of printed parts, a 92 g motor and 12 g of gears and screws. Printed parts from CAD in ASA with 1.6 mm walls and 40% infill" }
+
+[cad]
+file = "galileo2-extruder/Galileo 2 Extruder.step"
+skip = ["/X Carriage/", "Dummy Toolhead PCB", "cable_chain", "Fasteners/M3x50 SHCS"]
+origin = [0, 14.6, 19.3]
+note = "Without the cable chain anchor: a printer with a CAN cable has another holder there."
+
+[[mounts_to]]
+mount = "sb-extruder"
+known = "derived"
+how = "Its assembly is drawn in the Stealthburner's coordinates, with M3x30 screws at the carriage's upper inserts."
+
+[[offers]]
+mount = "board-stealthburner"
+at = [0, 0, 0]
+known = "derived"
+how = "Its two board screws are 17.5 mm apart, as the holes of the Stealthburner boards are."
+
+[[offers]]
+mount = "filament-sensor-spot"
+max = 2
+known = "guess"
+check = "Photograph where the two filament sensors sit."
+
+[[config]]
+section = "extruder"
+option = "rotation_distance"
+value = 47.088
+action = "set"
+why = "Starting value for the Galileo 2 gears. Then calibrate."
+known = "published"
+link = "galileo2:README.md#L52"
+
+[[config]]
+section = "extruder"
+option = "gear_ratio"
+value = "9:1"
+action = "set"
+why = "Galileo 2 gears."
+known = "published"
+link = "galileo2:README.md#L53"
+
+[[config]]
+section = "tmc2209 extruder"
+option = "run_current"
+value = 0.6
+action = "set"
+why = "For the Galileo 2 kit's motor."
+known = "published"
+link = "galileo2:README.md#L57"

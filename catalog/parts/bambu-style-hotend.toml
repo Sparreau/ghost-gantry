@@ -1,0 +1,34 @@
+id = "bambu-style-hotend"
+name = "Bambu-style hotend (unknown maker)"
+kind = "hotend"
+made = "bought"
+source = "none"
+tags = ["bambu-hotend"]
+stand_in = "Find the order, or photograph the hotend beside a ruler: overall length, screw holes and heat-sink height."
+about = "A copy of the Bambu Lab hotend, as several makers sell. Their sizes and rated temperatures differ."
+mass = { g = 30, known = "guess", check = "Weigh it, or find the order." }
+
+[[mounts_to]]
+mount = "sb-hotend"
+known = "guess"
+check = "Community printheads for the Stealthburner take one. Check yours."
+
+[[mounts_to]]
+mount = "a4t-hotend-bambu"
+known = "guess"
+check = "Compare the clone's screw spacing and heat-sink height with a real Bambu hotend before printing: four side screws, 6.85 mm apart vertically."
+
+[[config]]
+section = "extruder"
+option = "max_temp"
+action = "check"
+why = "The rated temperature of the clone isn't known."
+known = "guess"
+check = "Find the hotend's rating."
+
+[[physics]]
+what = "nozzle_mm"
+value = 0.4
+known = "derived"
+how = "The usual size."
+note = "The heater's watts aren't here, as they differ from maker to maker."

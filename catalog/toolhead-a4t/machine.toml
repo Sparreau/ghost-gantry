@@ -1,0 +1,153 @@
+# What the parts of the A4T toolhead are, for tools/cad/structure.py. Same rules as
+# ../voron24/machine.toml; patterns look in this folder's assembly.
+
+belt_clamp = "Tap_Center_6mm_rods"
+# Where A4T holds the nozzle's tip, from the model's origin: worked out from A4Tv2's own assembly.
+nozzle = [-0.02, 0.6, 1.81]
+
+# One cable to the board instead of the X and Y chains: the EBB36's mount has an arm to tie it to,
+# and nothing on this toolhead can hold a chain's end.
+without = ["chains/x_chain", "chains/y_chain", "x_beam/x_chain_end", "x_beam/y_chain_end", "gantry/y_chain_end", "tap_moving_x_chain_end"]
+without_chains = ["x_chain", "y_chain"]
+
+[[chain]]
+id = "umbilical"
+kind = "cable"
+width = 7
+# Out of the top of the Z chain, over to the top of the mount's arm. `slack` is its length compared
+# with the farthest corner's distance. All three are guesses.
+from = { body = "gantry", beside = "z_chain", offset = [1, 6, 14], dir = [0, 0, 1] }
+to = { body = "toolhead", at = [-8.18, 51, 146], dir = [0, 0, 1] }
+slack = 1.25
+
+[[rail]]
+id = "tap_rail"
+body = "x_carriage"
+size = "MGN9"
+part = 'MGN9:1/SOLID$'
+carriage = "tap_block"
+rides = "toolhead"
+block = 'MGN9:1/MGN9H'
+
+# ---- Fans: both blowers are on the part fan's output ----
+
+[[fan]]
+id = "part_fan_right"
+stream = "fan"
+kind = "blower"
+body = "toolhead"
+parts = '^right/4010 blower impeller'
+axis = [1, 0, 0]
+max_rpm = 12000
+[[fan]]
+id = "part_fan_left"
+stream = "fan"
+kind = "blower"
+body = "toolhead"
+parts = '^left/4010 blower impeller'
+axis = [-1, 0, 0]
+max_rpm = 12000
+[[fan]]
+id = "hotend_fan"
+body = "toolhead"
+parts = '2510 Fan/impeller'
+axis = [0, -1, 0]
+max_rpm = 12000
+
+# ---- Lights: the same chain of three as a Stealthburner has ----
+
+[[light]]
+stream = "sb_leds"
+index = 0
+body = "toolhead"
+part = '^LED_high <1>/rgbw_led_pcb'
+area = [43, 45] # the board's back, mm2
+thick = 2.9
+size = [5, 5]
+lit = ['^plate 10x11.4x2.9']
+[[light]]
+stream = "sb_leds"
+index = 1
+body = "toolhead"
+part = '^left/LED_high <1>/rgbw_led_pcb'
+area = [43, 45]
+thick = 2.9
+size = [5, 5]
+[[light]]
+stream = "sb_leds"
+index = 2
+body = "toolhead"
+part = '^right/LED_high <1>/rgbw_led_pcb'
+area = [43, 45]
+thick = 2.9
+size = [5, 5]
+
+[[hot]]
+stream = "extruder"
+part = "nozzle"
+body = "toolhead"
+parts = '^Nozzle$'
+[[hot]]
+stream = "extruder"
+part = "heater"
+body = "toolhead"
+parts = '^Heater$'
+
+# ---- WristWatch G2: the motor and gears of Galileo 2 in another body, so the same 9 to 1 ----
+
+[[motor]]
+id = "extruder"
+body = "toolhead"
+parts = 'LDO Stepper \(1\):1/'
+axis = [0, -1, 0]
+turns = -1
+
+[[wheel]]
+id = "sun"
+kind = "gear"
+body = "toolhead"
+shaft = "extruder"
+module = 0.5
+parts = 'T9 SpurGear \(1\):1'
+axis = [0, -1, 0]
+[[wheel]]
+id = "planet_1"
+kind = "gear"
+body = "toolhead"
+module = 0.5
+parts = 'Planetary Set \(1\):1/(Spur Gear \(31 teeth\) \(1\):1|MR115 Bearing \(1\):1)'
+axis = [0, -1, 0]
+planet = { sun = "sun", ring = 'Ring Gear \(1\):1', carrier = "drive" }
+[[wheel]]
+id = "planet_2"
+kind = "gear"
+body = "toolhead"
+module = 0.5
+parts = 'Planetary Set \(1\):1/(Spur Gear \(31 teeth\) \(1\):2|MR115 Bearing \(1\):2)'
+axis = [0, -1, 0]
+planet = { sun = "sun", ring = 'Ring Gear \(1\):1', carrier = "drive" }
+[[wheel]]
+id = "planet_3"
+kind = "gear"
+body = "toolhead"
+module = 0.5
+parts = 'Planetary Set \(1\):1/(Spur Gear \(31 teeth\) \(1\):3|MR115 Bearing \(1\):3)'
+axis = [0, -1, 0]
+planet = { sun = "sun", ring = 'Ring Gear \(1\):1', carrier = "drive" }
+[[wheel]]
+id = "drive_gear"
+kind = "gear"
+body = "toolhead"
+shaft = "drive"
+parts = 'Galileo Module:1/Drive Gear:1'
+axis = [0, -1, 0]
+with = ['G2 Motor and Shaft:1/Carrier \(1\):1']
+
+# `per_turn` is Galileo 2's published rotation_distance: the same gear moves over.
+[[wheel]]
+id = "pressure_bearing"
+kind = "bearing"
+body = "toolhead"
+parts = 'Bearings:1/Idler Bearing:1'
+axis = [0, -1, 0]
+filament = { pushed_by = "drive_gear", per_turn = 47.088 }

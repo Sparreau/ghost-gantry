@@ -1,0 +1,31 @@
+id = "a4t-crossbow-holder-orbiter2"
+name = "A4T Crossbow holder for Orbiter 2"
+kind = "extruder-adapter"
+made = "printed"
+source = "a4t"
+tags = ["crossbow-adapter"]
+about = "Replaces the extruder adapter and holds the Crossbow cutter under the extruder."
+mass = { g = 5.5, known = "derived", how = "5.78 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill" }
+
+[cad]
+file = "a4t/Crossbow cutter holder - Orbiter2.step"
+axes = "-x y -z"
+origin = [0, 0, 8.2]
+note = "Drawn upside down for printing. Its screw holes line up with the extruder's; its height is taken from its own thickness."
+
+[[mounts_to]]
+mount = "a4t1-seat-o2-xol"
+known = "published"
+link = "a4t:STL/Extruder Adapters/For Crossbow filament cutter"
+
+[[mounts_to]]
+mount = "a4t1-seat-o2-tap"
+known = "guess"
+check = "The A4T project offers one holder without saying which carriage it's for. On a Tap the two upper M3x8 screws go in from the front, behind the adapter: ask, or test-print it, to see whether they can still be reached."
+
+[[offers]]
+mount = "cutter-crossbow"
+at = [0, 0, 0]
+required = true
+known = "derived"
+how = "The holder's pocket and screw holes match the Crossbow in CAD."

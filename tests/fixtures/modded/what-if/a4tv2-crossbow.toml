@@ -1,0 +1,84 @@
+# A4Tv2 with a Crossbow cutter on a Tap. This one doesn't connect: see the results.
+base = "../parts.toml"
+name = "SIM modded, A4Tv2 with Crossbow"
+remove = ["printhead", "hotend", "cover", "hotend-fan", "part-fan", "lights", "extruder", "sensor-before", "sensor-after", "toolboard", "idler-left", "idler-right"]
+
+[[part]]
+id = "idler-left"
+part = "bfi-24-front-idler-left"
+on = "gantry"
+
+[[part]]
+id = "idler-right"
+part = "bfi-24-front-idler-right"
+on = "gantry"
+
+[[part]]
+id = "depressor"
+part = "crossbow-depressor-24"
+on = "gantry"
+
+[[part]]
+id = "body"
+part = "a4tv2-body-bambu-o2-tap"
+on = "carriage"
+
+[[part]]
+id = "ducts"
+part = "a4tv2-ducts-4010"
+on = "body"
+
+[[part]]
+id = "hotend"
+part = "bambu-style-hotend"
+on = "body"
+
+[[part]]
+id = "hotend-duct"
+part = "a4tv2-hotend-duct"
+on = "body"
+
+[[part]]
+id = "hotend-fan"
+part = "fan-2510-24v"
+on = "body"
+
+[[part]]
+id = "part-fan-left"
+part = "fan-4010-gdstime-12k-24v"
+on = "ducts"
+
+[[part]]
+id = "part-fan-right"
+part = "fan-4010-gdstime-12k-24v"
+on = "ducts"
+
+[[part]]
+id = "lights"
+part = "leds-neopixel-3"
+on = "body"
+
+[[part]]
+id = "adapter"
+part = "a4tv2-crossbow-adapter-wwg2-xol"
+on = "body"
+
+[[part]]
+id = "cutter"
+part = "crossbow"
+on = "adapter"
+
+[[part]]
+id = "extruder"
+part = "wristwatch-g2"
+on = "cutter"
+
+[[part]]
+id = "board-mount"
+part = "a4t-board-mount-wwg2"
+on = "extruder"
+
+[[part]]
+id = "toolboard"
+part = "ebb36-v12"
+on = "board-mount"

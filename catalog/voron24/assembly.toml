@@ -1,0 +1,427 @@
+# The Voron 2.4r2 without its toolhead, from Voron's published assembly, for every frame size.
+# catalog/voron24-<size>/frame.toml picks the size and is what step2glb.py reads:
+#
+#   step2glb.py --assembly catalog/voron24-330/frame.toml     writes local/models/voron24-330.glb
+#
+# Axes: X right, Y back, Z up, in mm. The CAD's origin is the bed's front-left corner. The model's
+# origin (`nozzle` below) is a fixed point on the X carriage, 0.49 mm above the tip of a Stealthburner's nozzle on Tap.
+# It's also where a toolhead model has its origin, so a frame and toolhead-stock.glb fit together as
+# they are. structure.json gives that point.
+#
+# Groups are named after the bodies in structure.json: frame, gantry, z0_carriage to z3_carriage,
+# x_beam, x_carriage. The toolhead's own file brings tap_fixed and tap_moving.
+#
+# The published file holds several versions of some parts, one on top of the other. Left out:
+# - 6 mm Z tensioners (the 9 mm ones are r2's), and the "GT2 20T Idler" twin of each "Gates" one
+# - controllers other than the Octopus
+# - the inductive probes and the Z endstop, which Tap replaces; the stock toolhead
+# - the Hall effect X/Y endstop pod (the microswitches are used)
+# - the 2-hole cable chain bridge, the unfiltered power inlets, skirts for other sizes
+
+quality = "normal"
+
+# How the published 250 mm machine becomes another size. Voron's own files show the pattern: its
+# skirts come in 250, 300 and 350 versions with the corners in the same place, and its panel
+# drawings grow by exactly the build size. So front, left and bottom parts stay, middle ones move
+# by half, right, rear and top ones by all of it. A part belongs to the left if its center is left
+# of the first cut, to the right past the second, and to the middle between them. Long parts are
+# cut open at the same planes. No hole or notch of a stretched part lies on a cut.
+[resize]
+cuts = { x = [40, 214], y = [60, 240], z = [110, 230] }
+# A smaller machine's long parts lose 25 mm past each of these planes instead: clear of every hole.
+shrink = { x = [5, 224], y = [40, 275], z = [110, 230] }
+# Long parts that are the same all along, by path. Everything else keeps its shape.
+stretch = [
+    "HFSB5-[^/]*/SOLID$", "Foam Tape", "/(Top|Side|Rear) Panel[^/]*/SOLID$", "Bottom Panel:1/Panel:1$",
+    "Deck Panel", "Front Door (Left|Right):1/SOLID$", "(A|B|Z) Belt( \\(\\d\\))?:\\d$", "Bed heater", "Magnet Sheet", "Flex Sheet",
+    "10in MIC6 Plate",
+]
+# Rails get more holes instead: a piece of their own middle, a whole number of holes long.
+rails = { "MGN9 - 300mm[^/]*/SOLID$" = 20, "MGN12 rail[^/]*/SOLID$" = 25 }
+# Cut from longer stock, slots 25 mm apart: trimmed at the right-hand end.
+stock = { "DIN3 Rail" = 25 }
+
+[nozzle]
+# The X rail's block has its front face at Y 160 and its four holes around X 127, Z 77.91. In
+# toolhead-stock's axes that face is at Y 32.15 and the holes are around X -0.02, Z 49.08.
+at = [127.02, 127.85, 28.83]
+zone = { x = 0.5, y = 0.5, z = 0 }
+
+# CAD color to finish, for parts whose name doesn't say. Voron draws main printed parts in grays
+# and accent ones in reds.
+[colors]
+printed_main = ["3f3f3f", "464646", "494949", "4b4b4b", "4d4d4d", "505050", "575757", "313131"]
+printed_accent = ["dd2f20", "c43527", "d60e00", "c50000"]
+
+[finish]
+"Belt Tensioner|Z Belt Drive [AB][^/]*/COMPOUND|Tensioner [AB]:1/SOLID|Fan Grill|Knob_Light_Shield" = "by_color"
+"Z Motor Mount|Bearing Block|case_front_insert|Belt_Guard|Bowden Tube Holder:1/SOLID|Mount.*Bracket|PSU Bracket" = "by_color"
+"F695|625 2RS|M4 Knurled|90deg Corner" = "steel"
+"GT2 (16|20|80)T" = "aluminum"
+"MGN9H - Carriage|PRODUCT_NAME" = { "c33527" = "plastic", "." = "steel" } # end caps, block
+"MIC6" = "aluminum"
+"Bed heater" = "silicone"
+"Magnet Sheet|Foam Tape|Rubber Foot" = "rubber"
+"Flex Sheet" = "pei"
+"(Side|Top) Panel[^/]*/SOLID|Front Door (Left|Right):1/SOLID" = "plastic_clear"
+"Rear Panel:1/SOLID|Bottom Panel:1/Panel|Deck Panel" = "panel_black"
+"VHB" = "rubber"
+"DIN3 Rail" = "steel_zinc"
+"IGUS|Cable.?Chain|Chain X:1/|/0 \\(?\\d|/0$|DIN Clips" = "plastic_black"
+"PFTE" = "ptfe"
+"Filter Element" = "plastic"
+"Meanwell|Raspberry Pi|Main Relay Body|221-415|Screen:1|c-3-1609115|Switch DPST|Thermal Fuse" = "electronics"
+"60mm_exhaust_fan_grill" = "by_color"
+
+[rename]
+"X Axis:1/HFSB5-20-330:1/SOLID$" = "X extrusion"
+"Gantry Extrusions:1/HFSB5-2020-240:1/SOLID$" = "Gantry rear extrusion"
+"Gantry Extrusions:1/HFSB5-2020-350:1/SOLID$" = "Gantry Y extrusion, right"
+"Gantry Extrusions:1/HFSB5-2020-350 \\(1\\):1/SOLID$" = "Gantry Y extrusion, left"
+"PRODUCT_NAME_1 " = "MGN12H block"
+"PRODUCT_NAME_[2-9] " = "MGN12H end"
+
+# ---- Frame ----
+
+[[use]]
+source = "voron-2.4r2"
+group = "frame/extrusions"
+pick = ["Frame:1"]
+when."200".shift = { "T-nut, M5 \\(67\\)" = [0, -10.6, 0] } # goes with the power supply's brace
+# Nuts go where their screws go. Found by check_size.py, which misses a screw without its nut.
+zone = { "T-nut, M3 \\(29\\)" = { x = 0 }, "T-nut, M3 \\(25\\)" = { x = 1 }, "T-nut, M3 \\(27\\)" = { x = 0.3 }, "T-nut, M3 \\(16\\)" = { x = 0.7 }, "HFSB5-2020-370-TPW \\(7\\):1/2020 Drop-in T-nut, M5:1" = { x = 0.88 } }
+when."350".place = { "Bed Supports:1/.*T-nut, M3" = { y = [-0.005, 1.005] } }
+when."330 330-tall".zone = { "T-nut, M3 \\(27\\)" = { x = 0.2875 }, "T-nut, M3 \\(16\\)" = { x = 0.7125 } }
+when."200".drop = ["*/2020 Drop-in T-nut, M3 (18):1", "*/2020 Drop-in T-nut, M3 (20):1", "*/2020 Drop-in T-nut, M3 (27):1", "*/2020 Drop-in T-nut, M3 (16):1"]
+
+[[use]]
+source = "voron-2.4r2"
+group = "frame/bed"
+pick = ["Bed Components:1"]
+drop = ["*/10in MIC6 Plate:1"]
+stretch_by = { "Bed heater" = { x = [[40, 0.5], [214, 0.5]], y = [[60, 0.5], [200, 0.5]] } }
+shrink_by = { "Bed heater" = { x = [[40, 0.5], [180, 0.5]], y = [[60, 0.5], [145, 0.5]] }, "Sheet" = { x = [[10, 0.5], [212, 0.5]], y = [[40, 0.5], [180, 0.5]] } }
+# The 350 plate is 355 mm, 1 mm more than the 250 plate's 254 plus 100.
+when."350".place = { "Knurled Nut|SHCS|BHCS|Washer|Fuse" = { y = [-0.005, 1.005] } }
+
+# Voron draws two plates, 254 mm for the 250 and 355 mm for the 350. Others are the 250's, resized.
+[[use]]
+skip_size = ["350"]
+source = "voron-2.4r2"
+group = "frame/bed"
+pick = ["Bed Components:1/10in Bed:1/10in MIC6 Plate:1"]
+shrink_by = { "." = { x = [[10, 0.5], [212, 0.5]], y = [[40, 0.5], [180, 0.5]] } }
+
+# Drawn turned by a quarter: its wide pair of holes runs front to back on the printer. Its center
+# goes to the middle of the bed, as on the 250.
+[[use]]
+only_size = ["350"]
+source = "voron-2.4-bed-350"
+group = "frame/bed"
+rotate = [[0, 1, 0], [-1, 0, 0], [0, 0, 1]]
+move = [50, 353.5, -11.28]
+fixed = true
+finish = { "." = "aluminum" }
+rename = { "." = "MIC6 plate, 355 mm" }
+
+[[use]]
+source = "voron-2.4r2"
+group = "frame/panels"
+pick = ["Panels:1"]
+zone = { "Front Door Right:1/Door Handle|Door Latch" = { x = 0.5 }, "Front Door Left:1/Door Handle" = { x = 0.5 } }
+
+[[use]]
+source = "voron-2.4r2"
+group = "frame/electronics"
+pick = [
+    "Electronics:1/Controllers (1):1/Octopus:1", "Electronics:1/Pi Assembly:1", "Electronics:1/Meanwell*",
+    "Electronics:1/SSR (1):1",
+]
+# The big power supply is braced against the right-hand extrusion, so it stays beside it.
+zone = { "." = { x = 0.5, y = 0.5 }, "Meanwell LRS" = { x = 1 } }
+# Voron's layout runs into the Z motors at 200 mm. This one holds the same parts: the Octopus between
+# the front motors with the 5 V supply on its left and the relay on its right, the Pi at the back left.
+[use.when."200".shift]
+"Octopus" = [-66, -3.5, 0]
+"Pi Assembly" = [-25, 105.4, 0]
+"Meanwell RS" = [19.3, -119.1, 0]
+"Meanwell LRS" = [0, -10.6, 0]
+"SSR" = [213, -118.5, 0]
+
+[[use]]
+source = "voron-2.4r2"
+group = "frame/electronics"
+pick = ["Electronics:1/DIN3 Rail*", "Electronics:1/WAGO*"]
+zone = { "WAGO" = { x = 0.5 } }
+when."200".shift = { "DIN3 Rail:1" = [0, -10.6, 0], "DIN3 Rail" = [0, -3.5, 0] }
+
+[[use]]
+source = "voron-2.4r2"
+group = "frame/skirt"
+pick = ["Skirt:1/Front:1/Front_Skirt_Logo:1", "Skirt:1/Front:1/Mini12864 Assembly:1"]
+# The plain logo skirt is the alternative to the screen.
+drop = ["Skirt:1/Front:1/Front_Skirt_Logo:1"]
+zone = { "." = { x = 0.5 } }
+
+[[use]]
+source = "voron-2.4r2"
+group = "frame/skirt"
+pick = ["Skirt:1/Front:1/Front Skirt A:1", "Skirt:1/Rear:1/Left_Power_Inlet:1/*"]
+drop = ["*/250*", "*/300*", "*/350*", "*/IEC-GS:1"]
+zone = { "." = { x = 0 }, "M3x8 SHCS \\(25\\)" = { x = 0.5 } } # the 350 skirt has this hole 50 mm further in
+when."200".drop = ["*/M3x8 SHCS (25):1"] # one hole is left there
+
+[[use]]
+source = "voron-2.4r2"
+group = "frame/skirt"
+pick = ["Skirt:1/Front:1/Front Skirt B:1", "Skirt:1/Rear:1/Right_Keystone:1"]
+drop = ["*/250*", "*/300*", "*/350*"]
+zone = { "." = { x = 1 }, "M3x8 SHCS \\(32\\)" = { x = 0.5 } }
+when."200".drop = ["*/M3x8 SHCS (32):1"]
+
+[[use]]
+source = "voron-2.4r2"
+group = "frame/skirt"
+pick = ["Skirt:1/Rear:1/Center:1", "Skirt:1/Sides:1/*"]
+drop = ["*/250*", "*/300*", "*/350*", "*/Side Skirt *"]
+zone = { "Sides:1" = { y = 0.5 }, "Center:1/M3x8 SHCS \\(48\\)" = { x = 0.3 }, "Center:1/M3x8 SHCS \\(47\\)" = { x = 0.7 } }
+when."330 330-tall".zone = { "Center:1/M3x8 SHCS \\(48\\)" = { x = 0.2875 }, "Center:1/M3x8 SHCS \\(47\\)" = { x = 0.7125 } }
+when."200".drop = ["*/M3x8 SHCS (47):1", "*/M3x8 SHCS (48):1"]
+
+[[use]]
+source = "voron-2.4r2"
+group = "frame/skirt"
+pick = ["Skirt:1/Sides:1/Side Skirt B:1", "Skirt:1/Sides:1/Side Skirt A (1):1"]
+drop = ["*/250*", "*/300*", "*/350*"]
+zone = { "." = { y = 0 } }
+
+[[use]]
+source = "voron-2.4r2"
+group = "frame/skirt"
+pick = ["Skirt:1/Sides:1/Side Skirt A:1", "Skirt:1/Sides:1/Side Skirt B (1):1"]
+drop = ["*/250*", "*/300*", "*/350*"]
+zone = { "." = { y = 1 } }
+
+# The skirts themselves. Voron draws them for 250, 300 and 350: the corners are the same, and the
+# honeycomb repeats every 25 mm. So the 200's are the 250's with one repeat cut out; at the back,
+# where 32 mm are left, only the plain middle with the logo stays. 330 isn't a whole number of
+# repeats: the 350's honeycomb is squeezed by 10 mm in each piece. Printed ones may look different.
+[[use]]
+source = "voron-2.4r2"
+group = "frame/skirt"
+pick = ["Skirt:1/Front:1/Front Skirt A:1/{skirts}*"]
+zone = { "." = { x = 0 } }
+when."200".cut_out = { "." = { axis = "x", at = 22, mm = 25 } }
+when."330 330-tall".squeeze = { "." = { x = [[34, 101, -10]] } }
+[[use]]
+source = "voron-2.4r2"
+group = "frame/skirt"
+pick = ["Skirt:1/Front:1/Front Skirt B:1/{skirts}*"]
+zone = { "." = { x = 1 } }
+when."200" = { cut_out = { "." = { axis = "x", at = 207, mm = 25 } }, offset = [25, 0, 0] }
+when."330 330-tall" = { squeeze = { "." = { x = [[153, 220, -10]] } }, offset = [10, 0, 0] }
+[[use]]
+source = "voron-2.4r2"
+group = "frame/skirt"
+pick = ["Skirt:1/Rear:1/Center:1/{skirts}*"]
+when."200".cut_out = { "." = { axis = "x", keep = [111, 143] } }
+when."330 330-tall" = { squeeze = { "." = { x = [[40, 77, -7], [86, 106, -3], [148, 168, -3], [177, 214, -7]] } }, offset = [10, 0, 0] }
+[[use]]
+source = "voron-2.4r2"
+group = "frame/skirt"
+pick = ["Skirt:1/Sides:1/Side Skirt B:1/{skirts}*", "Skirt:1/Sides:1/Side Skirt A (1):1/{skirts}*"]
+zone = { "." = { y = 0 } }
+when."200".cut_out = { "." = { axis = "y", at = 41, mm = 25 } }
+when."330 330-tall".squeeze = { "." = { y = [[39, 117, -10]] } }
+[[use]]
+source = "voron-2.4r2"
+group = "frame/skirt"
+pick = ["Skirt:1/Sides:1/Side Skirt A:1/{skirts}*", "Skirt:1/Sides:1/Side Skirt B (1):1/{skirts}*"]
+zone = { "." = { y = 1 } }
+when."200" = { cut_out = { "." = { axis = "y", at = 268, mm = 25 } }, offset = [0, 25, 0] }
+when."330 330-tall" = { squeeze = { "." = { y = [[217, 295, -10]] } }, offset = [0, 10, 0] }
+
+[[use]]
+source = "voron-2.4r2"
+group = "frame/z_drives"
+pick = ["Z Assembly:1/Z Belt Drive*", "Z Assembly:1/Z Chain Lower Mount:1"]
+drop = ["*/GT2 188mm Belt Loop*"]
+zone = { "Z Chain Lower Mount" = { x = 0.88 } } # 12 mm short of the rest, clear of the bed support
+
+[[use]]
+source = "voron-2.4r2"
+group = "frame/z_idlers"
+pick = ["Z Assembly:1/Z Idlers:1"]
+drop = ["*/Z Tensioner 6mm*", "*/GT2 20T Idler 9mm*"]
+
+[[use]]
+source = "voron-2.4r2"
+group = "frame/exhaust"
+pick = ["Exhaust Filter Assembly:1"]
+drop = ["*/4x3mm PTFE Guide Tube:1"]
+zone = { "." = { x = 0.5, y = 1, z = 1 } }
+
+[[use]]
+source = "voron-2.4r2"
+group = "frame/spool_holder"
+pick = ["Spool Holder:1"]
+zone = { "." = { y = 1, z = 1 }, "Bowden" = { x = 1 } }
+when."200".shift = { "Bowden" = [28, 0, 0] } # along its slot, clear of the exhaust, which is no narrower on a small frame
+
+# ---- Gantry: rides up and down on the four Z belts ----
+
+[[use]]
+source = "voron-2.4r2"
+group = "gantry/a_drive"
+pick = ["Gantry:1/A/B Drives:1/A Drive:1"]
+zone = { "." = { x = 1, z = 0 } }
+
+[[use]]
+source = "voron-2.4r2"
+group = "gantry/b_drive"
+pick = ["Gantry:1/A/B Drives:1/B Drive:1"]
+zone = { "." = { x = 0, z = 0 } }
+
+[[use]]
+source = "voron-2.4r2"
+group = "gantry/front_idlers"
+pick = ["Gantry:1/Front Idlers:1"]
+zone = { "." = { z = 0 } }
+
+[[use]]
+source = "voron-2.4r2"
+group = "gantry/extrusions"
+pick = ["Gantry:1/Gantry Extrusions:1", "Gantry:1/Z_Chain_Guide:1"]
+zone = { "." = { z = 0 }, "Z_Chain_Guide|T-nut, M5 \\(12\\)" = { x = 0.88 } }
+shrink_by = { "HFSB5-2020-240:1/SOLID$" = { x = [[40, 0.5], [190, 0.5]] } }
+
+# The Z joints: the lower half is bolted to a Z rail's block, the upper half to the gantry. A ball
+# joint between them lets the gantry tilt.
+[[use]]
+source = "voron-2.4r2"
+group = "gantry/z_joints"
+pick = ["Gantry:1/Z_Joints:1"]
+drop = ["*/Z Bearing Block Bottom*", "*/MGN9H*", "*/M3x20 SHCS*"]
+zone = { "." = { z = 0 } }
+
+[[use]]
+source = "voron-2.4r2"
+group = "z0_carriage"
+pick = ["Gantry:1/Z_Joints:1/Z Joint (1):1/Z Bearing Block Bottom*", "Gantry:1/Z_Joints:1/Z Joint (1):1/MGN9H*", "Gantry:1/Z_Joints:1/Z Joint (1):1/M3x20 SHCS*"]
+zone = { "." = { z = 0 } }
+[[use]]
+source = "voron-2.4r2"
+group = "z1_carriage"
+pick = ["Gantry:1/Z_Joints:1/Z Joint (2):1/Z Bearing Block Bottom*", "Gantry:1/Z_Joints:1/Z Joint (2):1/MGN9H*", "Gantry:1/Z_Joints:1/Z Joint (2):1/M3x20 SHCS*"]
+zone = { "." = { z = 0 } }
+[[use]]
+source = "voron-2.4r2"
+group = "z2_carriage"
+pick = ["Gantry:1/Z_Joints:1/Z Joint with Hall Effect:1/Z Bearing Block Bottom*", "Gantry:1/Z_Joints:1/Z Joint with Hall Effect:1/MGN9H*", "Gantry:1/Z_Joints:1/Z Joint with Hall Effect:1/M3x20 SHCS*"]
+zone = { "." = { z = 0 } }
+[[use]]
+source = "voron-2.4r2"
+group = "z3_carriage"
+pick = ["Gantry:1/Z_Joints:1/Z Joint:2/Z Bearing Block Bottom*", "Gantry:1/Z_Joints:1/Z Joint:2/MGN9H*", "Gantry:1/Z_Joints:1/Z Joint:2/M3x20 SHCS*"]
+zone = { "." = { z = 0 } }
+
+# ---- X beam: slides along Y ----
+
+[[use]]
+source = "voron-2.4r2"
+group = "x_beam/left_joint"
+pick = ["Gantry:1/X Axis:1/XY Joint - Left:1"]
+drop = ["*/GT2 20T Idler (1):1"]
+zone = { "." = { x = 0, y = 0.5, z = 0 } }
+
+[[use]]
+source = "voron-2.4r2"
+group = "x_beam/right_joint"
+pick = ["Gantry:1/X Axis:1/XY Joint - Right:1"]
+drop = ["*/GT2 20T Idler:1", "*/Hall Effect Endstop Pod:1", "*/XY Cable Chain Bridge - 2 Hole:1"]
+zone = { "." = { x = 1, y = 0.5, z = 0 } }
+
+[[use]]
+source = "voron-2.4r2"
+group = "x_beam/beam"
+pick = ["Gantry:1/X Axis:1/HFSB5-20-330:1"]
+shrink_by = { "HFSB5-20-330:1/SOLID$" = { x = [[5, 0.5], [200, 0.5]] } }
+zone = { "." = { y = 0.5, z = 0 } }
+
+[[use]]
+source = "voron-2.4r2"
+group = "x_carriage"
+pick = ["Gantry:1/X Axis:1/X Carriage:1/MGN12H (1):1"]
+zone = { "." = { x = 0.5, y = 0.5, z = 0 } }
+
+# ---- Belts: the browser hides these and draws moving ones with teeth ----
+
+[[use]]
+source = "voron-2.4r2"
+group = "belts"
+pick = ["Gantry:1/A Belt:1", "Gantry:1/B Belt:1", "Z Assembly:1/Z Belts:1", "Z Assembly:1/*/GT2 188mm Belt Loop*"]
+
+# ---- Cable chains ----
+#
+# The links are laid out again between the two ends: the fewest that still fold back when the machine
+# is at the far end of its travel. The Z chain stays on the right, because its upper end is screwed to
+# the A drive.
+
+[[use]]
+source = "voron-2.4r2"
+group = "frame/z_chain_end"
+pick = ["Z Assembly:1/IGUS Z Chain:1/IGUS Z chain end:1", "Z Assembly:1/IGUS Z Chain:1/M3x10 FHCS (3):1"]
+zone = { "." = { x = 0.88, y = 1, z = 0 } }
+[[use]]
+source = "voron-2.4r2"
+group = "gantry/z_chain_end"
+pick = ["Z Assembly:1/IGUS Z Chain:1/IGUS Z chain end (1):1", "Z Assembly:1/IGUS Z Chain:1/M3x10 FHCS (5):1"]
+zone = { "." = { x = 1, y = 1, z = 0 } }
+[[use]]
+source = "voron-2.4r2"
+group = "chains/z_chain"
+pick = ["Z Assembly:1/IGUS Z Chain:1/0 (*"]
+chain = { normal = [0, 1, 0], travel = "z" }
+
+[[use]]
+source = "voron-2.4r2"
+group = "gantry/y_chain_end"
+pick = ["Gantry:1/Y Cable Chain:3/0", "Gantry:1/Y Cable Chain:3/M3x6 FHCS (3):1"]
+zone = { "." = { x = 1, y = 1, z = 0 } }
+[[use]]
+source = "voron-2.4r2"
+group = "x_beam/y_chain_end"
+pick = ["Gantry:1/Y Cable Chain:3/0 (1):1", "Gantry:1/Y Cable Chain:3/M3x6 FHCS (4):1", "Gantry:1/Y Cable Chain:3/M3x6 FHCS (5):1"]
+zone = { "." = { x = 1, y = 0.5, z = 0 } }
+[[use]]
+source = "voron-2.4r2"
+group = "chains/y_chain"
+pick = ["Gantry:1/Y Cable Chain:3/0 (*"]
+drop = ["Gantry:1/Y Cable Chain:3/0 (1):1"]
+chain = { normal = [1, 0, 0], travel = "y" }
+
+# The published toolhead's cable anchor sits 21.5 mm lower than Galileo 2's, so on every size but the
+# published one the chain's end is moved onto Galileo 2's: its middle hole over the left screw, bottom on the plate.
+# It stays 2.9 mm behind that screw, in line with the other end.
+[[use]]
+source = "voron-2.4r2"
+group = "x_beam/x_chain_end"
+pick = ["Gantry:1/X Axis:1/X_Cable_Chain:1/10x11 Chain X:1/10x11 Unfixed End (1):1", "Gantry:1/X Axis:1/X_Cable_Chain:1/10x11 Chain X:1/M3x6 FHCS (7) (1):1"]
+zone = { "." = { x = 1, y = 0.5, z = 0 } }
+[[use]]
+only_size = ["250"]
+source = "voron-2.4r2"
+group = "tap_moving_x_chain_end"
+pick = ["Gantry:1/X Axis:1/X_Cable_Chain:1/10x11 Chain X:1/10x11 Fixed End (1):1", "Gantry:1/X Axis:1/X_Cable_Chain:1/10x11 Chain X:1/M3x6 FHCS (2):1", "Gantry:1/X Axis:1/X_Cable_Chain:1/10x11 Chain X:1/M3x6 FHCS (6) (1):1", "Gantry:1/X Axis:1/X_Cable_Chain:1/10x11 Chain X:1/M3x6 FHCS (13):1"]
+[[use]]
+skip_size = ["250"]
+source = "voron-2.4r2"
+group = "tap_moving_x_chain_end"
+pick = ["Gantry:1/X Axis:1/X_Cable_Chain:1/10x11 Chain X:1/10x11 Fixed End (1):1"]
+offset = [-2.71, 0, 21.51]
+zone = { "." = { x = 0.5, y = 0.5, z = 0 } }
+[[use]]
+source = "voron-2.4r2"
+group = "chains/x_chain"
+pick = ["Gantry:1/X Axis:1/X_Cable_Chain:1/10x11 Chain X:1/10x11 Chain Link*"]
+chain = { normal = [0, 1, 0], travel = "x" }

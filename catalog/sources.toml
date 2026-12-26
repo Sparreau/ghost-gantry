@@ -1,0 +1,186 @@
+# Published CAD files, pinned by commit. tools/cad/fetch.py downloads them to local/cad/<id>/.
+# "none stated": the repo has no license file, so treat the file as for private use only.
+
+[sources."voron-2.4r2"]
+repo = "VoronDesign/Voron-2"
+commit = "7b32e405f0719881cca782500c822e01e3b16bf2"
+path = "CAD/Voron_2.4r2_Assembly_STEP.zip"
+license = "GPL-3.0"
+note = "The whole printer"
+sha256 = "36c6c58e096aa89aa05a0ef22f3b49cbceedc950424332772461ab0c779cc1c6"
+
+[sources."voron-2.4-bed-350"]
+repo = "VoronDesign/Voron-2"
+commit = "7b32e405f0719881cca782500c822e01e3b16bf2"
+path = "Drawing_DXFs/Build_Plate/MIC6_Bed_V2_350.step"
+license = "GPL-3.0"
+note = "The 350 mm build plate, to check the resize"
+sha256 = "285a28c6662523aa04c7450b44224866ec4d7e3e06b6d51e6734f6b39435a7aa"
+
+[sources."stealthburner-cw2.5"]
+repo = "VoronDesign/Voron-Stealthburner"
+commit = "1572a42e6df5d2f0ddf04a2145be4dc9c3693723"
+path = "CAD/Stealthburner_CW2.5_Assembly.step"
+license = "GPL-3.0"
+note = "Stealthburner with Clockwork 2.5 and the carriage"
+sha256 = "afced4dad35ddf30f4a67d28e2ee8d9bef81b9459e6edcd806acb602ad2688fb"
+
+[sources."sb-printhead-dragon"]
+repo = "VoronDesign/Voron-Stealthburner"
+commit = "1572a42e6df5d2f0ddf04a2145be4dc9c3693723"
+path = "CAD/Printheads/Stealthburner_Printhead_Dragon.step"
+license = "GPL-3.0"
+note = "Printhead candidate for the hotend stand-in"
+sha256 = "7aac3531653de7c9b2f7cc15afce0bafbc063e0a075c85225cad53b33484df09"
+
+[sources."sb-printhead-v6"]
+repo = "VoronDesign/Voron-Stealthburner"
+commit = "1572a42e6df5d2f0ddf04a2145be4dc9c3693723"
+path = "CAD/Printheads/Stealthburner_Printhead_V6_R6.step"
+license = "GPL-3.0"
+note = "Printhead candidate for the hotend stand-in"
+sha256 = "0bb48d5067232f712c2bc303344534d525ca00f3ffdfabdd654672fb688f17a5"
+
+[sources."sb-printhead-rapido"]
+repo = "VoronDesign/Voron-Stealthburner"
+commit = "1572a42e6df5d2f0ddf04a2145be4dc9c3693723"
+path = "CAD/Printheads/Stealthburner_Printhead_Rapido.step"
+license = "GPL-3.0"
+note = "Printhead candidate for the hotend stand-in"
+sha256 = "2308d30775478dbf769bb4947d28ed2b337f6a50b63f0c861e475e91bf0d82dc"
+
+[sources."sb-printhead-revo-voron"]
+repo = "VoronDesign/Voron-Stealthburner"
+commit = "1572a42e6df5d2f0ddf04a2145be4dc9c3693723"
+path = "CAD/Printheads/Stealthburner_Printhead_RevoVoron.step"
+license = "GPL-3.0"
+note = "Printhead candidate for the hotend stand-in"
+sha256 = "f1305ea805b14e8bf6b0d503df72ef11ea17f1abe5654c3d7ff3081d81aa5535"
+
+[sources."tap-r8"]
+repo = "VoronDesign/Voron-Tap"
+commit = "29e900094a0f094aad88493c76ec5a6d39f94812"
+path = "CAD/VORON_Tap_R8.step"
+license = "GPL-3.0"
+note = "Tap probe and carriage"
+sha256 = "d65f031ba1c09e9278ef80314927b7f0f80990522f4ef4129052f0e7511a7e31"
+
+[sources."optotap-pcb-v2.4"]
+repo = "VoronDesign/Voron-Tap"
+commit = "29e900094a0f094aad88493c76ec5a6d39f94812"
+path = "OptoTap/Tap_Photosensor_PCB_v2/Tap_Photosensor_PCB_v2.4.STEP"
+license = "GPL-3.0"
+note = "Tap sensor board"
+sha256 = "edf52c0ecc7c27ab4349c60b7dc76eb6577b4e47fc1dcfd87637684772167c4b"
+
+[sources."galileo2-extruder"]
+repo = "JaredC01/Galileo2"
+commit = "98f8a37944d7277cd37231776400553cc402219f"
+path = "galileo2_extruder/cad/Galileo 2 Extruder.step"
+license = "GPL-3.0"
+note = "Extruder"
+sha256 = "d3a699b72a8cbdf7fc3acc70078870df141efb0a62991f8fa0bebd3ee56405bf"
+
+[sources."octopus-v1.0"]
+repo = "bigtreetech/BIGTREETECH-OCTOPUS-V1.0"
+commit = "9526ff16f68839626cb8875a299e73f99f2e57e8"
+path = "3D/BIGTREETECH Octopus V1.0.stp"
+license = "none stated"
+note = "Main board"
+sha256 = "05c0239d0a5158450dec00faa1d9877de55eb052ba706e1c908d061a1b69f68a"
+
+[sources."ebb-sb2209-can"]
+repo = "bigtreetech/EBB"
+commit = "2b839d629b174dc1da4f470cd703e5b5fcb43cbe"
+path = "EBB SB2240_2209 CAN/SB2209/3D/BIGTREETECHEBB SB2209 CAN V1.0.step"
+license = "none stated"
+note = "Toolhead board"
+sha256 = "498f0c39dcd7457446dbc7f4bd649a18bae3c2eb6b10f8df21040bd0fa32c2a4"
+
+[sources."ebb-sb0000-can"]
+repo = "bigtreetech/EBB"
+commit = "2b839d629b174dc1da4f470cd703e5b5fcb43cbe"
+path = "EBB SB2240_2209 CAN/SB2209/3D/BIGTREETECH EBB SB0000 CAN V1.0.step"
+license = "none stated"
+note = "Toolhead board: its small front board"
+sha256 = "897469be1286d281ab10544f6e31c589e39e0818ae14e05b39ba1201c2a1b309"
+
+[sources."ebb-sb-can-cable-cover"]
+repo = "bigtreetech/EBB"
+commit = "2b839d629b174dc1da4f470cd703e5b5fcb43cbe"
+path = "EBB SB2240_2209 CAN/CAD/Cable_Cover_EBB.STEP"
+license = "none stated"
+note = "Printed cover for the toolhead board"
+sha256 = "9ba19830827ce4d27a6ef0ad32adcdde65b2eca579b748bd45643d4a98c11d49"
+
+[sources."ebb-sb-can-cable-part"]
+repo = "bigtreetech/EBB"
+commit = "2b839d629b174dc1da4f470cd703e5b5fcb43cbe"
+path = "EBB SB2240_2209 CAN/CAD/Printed_Part_for_CAN_Cable_V1.2.STEP"
+license = "none stated"
+note = "Printed holder for the CAN cable"
+sha256 = "73a31de319dcf819917fc9c30c83aba75e3f949157b6d1151810cf719d285ba5"
+
+[sources."ebb-sb-can-cable"]
+repo = "bigtreetech/EBB"
+commit = "2b839d629b174dc1da4f470cd703e5b5fcb43cbe"
+path = "EBB SB2240_2209 CAN/CAD/CAN Cable V1.2.STEP"
+license = "none stated"
+note = "CAN cable"
+sha256 = "85be95ff9584556fecf35696bc4ddf20fe8311f6d8c386caa2908f454a907759"
+
+[sources."emu-five-lanes"]
+repo = "DW-Tas/EMU"
+commit = "d50fe0c298b512d9c21fe5e70f17bc96709e18ae"
+path = "CAD/EMU Full Assembly - Five Lanes.step"
+license = "CC-BY-NC-SA-4.0"
+note = "Five lanes of the EMU filament changer, put together"
+sha256 = "cbf6f4e5bcf84c578ac1d74be91e7aaf225535fa94b911de00ce0eb26f30a3f9"
+
+[sources."emu-xol2"]
+repo = "DW-Tas/Printed-Xol-Carriage-v2"
+commit = "cdf3241e8e9569ac478ad20761419c70701ae746"
+path = "CAD/Xol-Carriage v2 (assembly).step"
+license = "CC-BY-NC-SA-4.0"
+note = "For Printed Xol carriage v2"
+sha256 = "79f7072d2d3801ea9b2b1ce58a87f7fc719e29875b17d03cfd86c2f754fcc9a2"
+
+[sources."emu-a4t-cowling-bambu-o2-xol"]
+repo = "Armchair-Heavy-Industries/A4T"
+commit = "d675d3518c5a6213bb0d9dcc7380bbf9342066df"
+path = "CAD/Cowlings/A4T Cowling - Bambulab - G2-Orbiter spacing [xol-carriage].step"
+license = "CC-BY-NC-SA-4.0"
+note = "For A4T cowling for Bambu-style hotends, Orbiter 2 spacing, Xol"
+sha256 = "80e3997e1ab3ea2050659c1997c98bcd594711850143f09f1df3e5fc1eae1c1b"
+
+[sources."emu-a4t-crossbow-holder-wwg2"]
+repo = "Armchair-Heavy-Industries/A4T"
+commit = "d675d3518c5a6213bb0d9dcc7380bbf9342066df"
+path = "CAD/Extruder Adapters/For Crossbow filament cutter/Crossbow cutter holder - WW-G2 (Oribiter2 Spacing).step"
+license = "CC-BY-NC-SA-4.0"
+note = "For A4T Crossbow holder for WristWatch G2"
+sha256 = "040d56e6279472ae83b57e74a07650f59f272f6d2392ed91a88b16cb46f7b3f5"
+
+[sources."emu-crossbow"]
+repo = "DW-Tas/Crossbow-Filament-Cutter"
+commit = "5395af65bed8c26566069b7009b9a7f8b7a05bb5"
+path = "CAD/Crossbow CNC filament cutter assembly.step"
+license = "CC-BY-NC-SA-4.0"
+note = "For Crossbow filament cutter"
+sha256 = "7b58475368aa19fc4ff7a1ffd0200f05c8f5c9d7674b4e1fbdd20eae01b9e22e"
+
+[sources."emu-wwg2"]
+repo = "tetsu97/WristWatch-G2-Extruder"
+commit = "8b24c22c8f4301a6d1c691f4ccfa295f3dcf43f3"
+path = "CAD/Wristwatch_G2.step"
+license = "GPL-3.0"
+note = "For A4T board mount for WristWatch G2"
+sha256 = "2b6e0f4371b965903de94a95d035c323f4796caa06a2b6705321d255370a50ad"
+
+[sources."emu-ebb"]
+repo = "bigtreetech/EBB"
+commit = "2b839d629b174dc1da4f470cd703e5b5fcb43cbe"
+path = "EBB CAN V1.1 and V1.2 (STM32G0B1)/EBB36 CAN V1.1 and V1.2/3D/BIGTREETECH EBB36 CAN V1.1.step"
+license = "none stated"
+note = "For BTT EBB36 CAN V1.2"
+sha256 = "2a6c83ffbba84f0624d295ce9213ac8cf84e10fa4243b6cc3aa93bbfb7beb11c"

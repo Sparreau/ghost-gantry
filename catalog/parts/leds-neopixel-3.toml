@@ -1,0 +1,17 @@
+id = "leds-neopixel-3"
+name = "Three small Neopixel boards"
+kind = "light"
+made = "bought"
+source = "none"
+about = "The lights a Stealthburner uses. An A4T takes the same boards with solder pads."
+mass = { g = 2, known = "guess", check = "Too light to matter." }
+
+[[mounts_to]]
+mount = "leds-stealthburner"
+known = "derived"
+how = "Place in Voron's assembly."
+
+[[mounts_to]]
+mount = "leds-a4t"
+known = "published"
+link = "a4t:README.md#L76"

@@ -1,0 +1,22 @@
+id = "a4tv2-adapter-orbiter2-xol"
+name = "A4Tv2 extruder adapter for Orbiter 2, Xol"
+kind = "extruder-adapter"
+made = "printed"
+source = "a4tv2"
+mass = { g = 9.3, known = "derived", how = "12.28 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill" }
+
+[cad]
+file = "a4tv2/[a]_orbiter-adapter_o2_xol.step"
+axes = "-x y -z"
+origin = [0, 0, 8.8]
+
+[[mounts_to]]
+mount = "a4t2-seat-o2-xol"
+known = "derived"
+how = "File name, and placement in the A4Tv2 assembly."
+
+[[offers]]
+mount = "extruder-orbiter2"
+at = [0, 0, 8.8]
+known = "derived"
+how = "Placement in the A4Tv2 assembly."

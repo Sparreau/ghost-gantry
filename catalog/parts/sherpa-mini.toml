@@ -1,0 +1,73 @@
+id = "sherpa-mini"
+name = "Sherpa Mini extruder"
+kind = "extruder"
+made = "printed"
+source = "sherpa"
+tags = ["front-extruder"]
+about = "A small extruder from Annex Engineering for BMG or RIDGA v2 gears and a pancake motor with a 10-tooth gear."
+mass = { g = 112, known = "derived", how = "12 g of printed parts from CAD, a 92 g motor and 8 g of gears", check = "Weigh the motor you buy: pancake motors run from 70 to 95 g." }
+
+[cad]
+file = "sherpa/sherpa_mini_release_2_rev1.STEP"
+note = "In its own coordinates: not placed yet."
+
+[[mounts_to]]
+mount = "extruder-sherpa-mini"
+known = "derived"
+how = "Its two M3x12 mounting screws are 43.8 mm apart in CAD; A4T's adapters use 43.5 mm."
+
+[[offers]]
+mount = "motor-back-sherpa-mini"
+at = [0, 0, 0]
+known = "published"
+link = "a4t:README.md#L82"
+
+[[buys]]
+item = "Pancake motor with a 10-tooth gear"
+qty = 1
+known = "published"
+link = "sherpa:README.md#L24"
+
+[[buys]]
+item = "BMG or Bondtech RIDGA v2 gear set"
+qty = 1
+known = "published"
+link = "sherpa:README.md#L7"
+
+[[hardware]]
+item = "M3x12 SHCS or BHCS"
+qty = 2
+known = "published"
+link = "a4t:README.md#L73"
+
+[[notes]]
+text = "Annex Engineering has its own license agreement. Read it before selling or sharing prints."
+known = "published"
+link = "sherpa:LICENSE.md"
+
+[[config]]
+section = "extruder"
+option = "gear_ratio"
+value = "50:10"
+action = "set"
+why = "A 10-tooth motor gear drives a 50-tooth gear."
+known = "derived"
+how = "Part names in Annex's CAD: sherpa_mini_gear_50t and NEMA14_10t."
+
+[[config]]
+section = "extruder"
+option = "rotation_distance"
+value = 22.6789511
+action = "set"
+why = "Other gears than Galileo 2: with the old value and the new gear ratio, only about half the filament would come out. This is a starting value, so calibrate."
+known = "guess"
+link = "voron2:firmware/klipper_configurations/Octopus/Voron2_Octopus_Config.cfg#L241"
+check = "This is Voron's starting value for 5 mm Bondtech drive gears at 50:10. Annex names no drive gear, so measure 100 mm of filament before printing."
+
+[[config]]
+section = "tmc2209 extruder"
+option = "run_current"
+action = "check"
+why = "Another motor."
+known = "guess"
+check = "Set it from the motor's datasheet."

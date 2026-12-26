@@ -1,0 +1,140 @@
+# What the tests' made-up printer is made of. One [[part]] for each piece; `on` is the piece it plugs into.
+# Trial builds are separate files in what-if/ that name this one as their base.
+printer = "modded"
+name = "SIM modded"
+
+[config]
+file = "tests/fixtures/modded/config/printer.cfg"
+
+[size]
+bed = 330
+known = "derived"
+how = "Made up for the tests."
+
+[travel]
+x = [0, 330]
+y = [0, 335]
+z = [-5, 290]
+known = "derived"
+how = "Made up for the tests."
+
+[[part]]
+id = "frame"
+part = "voron-24-frame"
+known = "derived"
+how = "Made up for the tests."
+
+[[part]]
+id = "gantry"
+part = "voron-24-gantry"
+on = "frame"
+known = "derived"
+how = "Made up for the tests."
+
+[[part]]
+id = "idler-left"
+part = "voron-24-front-idler-left"
+on = "gantry"
+known = "derived"
+how = "Made up for the tests."
+
+[[part]]
+id = "idler-right"
+part = "voron-24-front-idler-right"
+on = "gantry"
+known = "derived"
+how = "Made up for the tests."
+
+[[part]]
+id = "carriage"
+part = "voron-tap-r8"
+on = "gantry"
+config = ["probe"]
+known = "derived"
+how = "Made up for the tests."
+
+[[part]]
+id = "printhead"
+part = "sb-printhead-bambu"
+on = "carriage"
+known = "derived"
+how = "Made up for the tests."
+
+[[part]]
+id = "hotend"
+part = "bambu-style-hotend"
+on = "printhead"
+config = ["extruder"]
+known = "derived"
+how = "Made up for the tests."
+
+[[part]]
+id = "cover"
+part = "stealthburner-cover"
+on = "printhead"
+known = "derived"
+how = "Made up for the tests."
+
+[[part]]
+id = "hotend-fan"
+part = "fan-4010-axial-24v"
+on = "cover"
+config = ["heater_fan hotend_fan"]
+known = "derived"
+how = "Made up for the tests."
+
+[[part]]
+id = "part-fan"
+part = "fan-5015-blower-24v"
+on = "cover"
+config = ["fan"]
+known = "derived"
+how = "Made up for the tests."
+
+[[part]]
+id = "lights"
+part = "leds-neopixel-3"
+on = "cover"
+config = ["neopixel sb_leds"]
+known = "derived"
+how = "Made up for the tests."
+
+[[part]]
+id = "extruder"
+part = "galileo2-g2e"
+on = "printhead"
+config = ["extruder", "tmc2209 extruder"]
+known = "derived"
+how = "Made up for the tests."
+
+[[part]]
+id = "sensor-before"
+part = "filament-sensor-before-extruder"
+on = "extruder"
+config = ["filament_switch_sensor pre_sensor"]
+known = "derived"
+how = "Made up for the tests."
+
+[[part]]
+id = "sensor-after"
+part = "filament-sensor-after-extruder"
+on = "extruder"
+config = ["filament_switch_sensor post_sensor"]
+known = "derived"
+how = "Made up for the tests."
+
+[[part]]
+id = "toolboard"
+part = "ebb-sb2209-v10"
+on = "extruder"
+config = ["mcu EBBCan", "adxl345", "temperature_sensor toolhead"]
+known = "derived"
+how = "Made up for the tests."
+
+[[part]]
+id = "mainboard"
+part = "octopus-v1"
+on = "frame"
+config = ["mcu"]
+known = "derived"
+how = "Made up for the tests."

@@ -1,0 +1,31 @@
+id = "a4tv2-ducts-4010"
+name = "A4Tv2 part-cooling ducts for 4010 blowers"
+kind = "duct"
+made = "printed"
+source = "a4tv2"
+about = "Left and right."
+mass = { g = 19.6, known = "derived", how = "20.5 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill, both sides" }
+
+[cad]
+file = "a4tv2/A4Tv2_assembly/A4Tv2_assembly.step"
+only = ["Duct-4010-left", "Duct-4010-right"]
+skip = ["builtin"]
+origin = [0, 14.15, -49]
+
+[[mounts_to]]
+mount = "a4tv2-ducts"
+known = "derived"
+how = "Placement in the A4Tv2 assembly."
+
+[[offers]]
+mount = "fan-4010-blower"
+max = 2
+required = true
+known = "published"
+link = "a4tv2:README.md#L73"
+
+[[hardware]]
+item = "M2x10 self-tapping screw"
+qty = 8
+known = "published"
+link = "a4tv2:README.md#L99"

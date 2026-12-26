@@ -1,0 +1,13 @@
+id = "filament-sensor-after-extruder"
+name = "Filament sensor after the extruder"
+kind = "sensor"
+made = "bought"
+source = "none"
+stand_in = "Photograph the sensor and where it sits."
+about = "Many toolheads have one before and one after the extruder. The type and place here are only an example."
+mass = { g = 3, known = "guess", check = "Too light to matter." }
+
+[[mounts_to]]
+mount = "filament-sensor-spot"
+known = "guess"
+check = "Photograph where the two filament sensors sit."

@@ -1,0 +1,15 @@
+id = "fan-4015-peopoly"
+name = "Peopoly Lancer 4015 blower"
+kind = "fan"
+made = "bought"
+source = "none"
+url = "https://peopoly.net/products/magneto-x-lancer-extruder-side-turbo-fan?variant=50568975810842"
+volts = "VIN"
+role = "fan"
+about = "A4Tv2's stronger part fan. Sold by one maker only."
+mass = { known = "guess", check = "Weigh one." }
+
+[[mounts_to]]
+mount = "fan-4015-blower"
+known = "published"
+link = "a4tv2:README.md#L69"

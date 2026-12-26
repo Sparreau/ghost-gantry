@@ -1,0 +1,46 @@
+# Secrets: never in git.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.json
+*-secrets.json
+
+# Local Claude Code overrides (the shared .claude/settings.json stays in git)
+.claude/settings.local.json
+
+# Logs and caches
+*.log
+__pycache__/
+.venv/
+
+# Printer secrets
+moonraker.secrets
+wpa_supplicant.conf
+
+# Sliced jobs, videos and OS images
+*.gcode
+*.bgcode
+*.mp4
+*.mkv
+*.img
+
+# Backups that Klipper's SAVE_CONFIG leaves beside printer.cfg
+printer-[0-9]*_[0-9]*.cfg
+*.bkp
+
+# Downloads, CAD, 3D models, results: never in git
+/local/
+*.glb
+!/web/public/room/room.glb
+*.step
+*.stl
+*.3mf
+target/
+node_modules/
+dist/
+*.so
+/firmware/out/

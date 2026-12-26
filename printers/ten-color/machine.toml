@@ -1,0 +1,110 @@
+# The physical side of SIM ten-color, for `simd`. emu/make_build.py adds the boards, the devices and
+# the lists of motors, heaters, sensors, fans and switches, all read off the printer's config.
+#
+# GUESS marks what nobody has measured. Everything not named here is
+# core/sim-machine's example: its heat, its flow and its belts.
+
+[printer]
+name = "SIM ten-color"
+config = "printers/ten-color/config, a design"
+structure = "voron24-330-emu"  # worked out for 330x330x470, not measured
+
+[machine]
+seed = 5
+
+[machine.frame]
+x = [-3.0, 333.0]  # GUESS: 3 mm past each end of the config's range
+y = [-3.0, 338.0]
+z_top = 470.0
+
+[machine.gantry]
+corners = [[-60.0, -10.0], [390.0, 400.0]]
+start_heights = [40.0, 41.1, 39.4, 40.5]  # GUESS: sag after the motors have been off
+start_xy = [165.0, 120.0]
+
+[machine.bed]
+min = [-12.5, -12.5]  # GUESS
+max = [342.5, 342.5]
+bowl_mm = 0.12  # GUESS
+
+# GUESS: no probe is chosen. This one is a switch at the nozzle's tip.
+[machine.tap]
+carriage = false  # not a Tap, so it can't jam like one
+trigger_mm = 0.01
+max_lift_mm = 1.0
+
+[machine.resonance]
+hz = [60.0, 40.0]  # GUESS: as in [input_shaper], so the shaper fits
+
+[machine.filament]
+material = "ABS"
+loaded = false
+gears_mm = 94.7  # the toolhead's CAD: docs/emu.md
+lag_s = 0.035  # as pressure_advance
+
+[machine.changer]
+# GUESS: how the tubes run. The lanes stand in a row beside the printer, and their tubes meet
+# behind the middle of the row.
+shared_tube_mm = 950.0
+# Each lane's own tube: this much, and one lane's width more for each lane it is from the middle.
+lane_tube_mm = 280.0  # GUESS
+lane_pitch_mm = 92.3  # the EMU's CAD
+entry_mm = 20.0  # the EMU's CAD: gears to the switch before them
+exit_mm = 15.0  # the EMU's CAD: gears to the switch after them
+buffer_mm = 16.0  # the proportional sensor's range, as Happy Hare has it
+blob_jams = 0.4  # GUESS: how often an uncut tip jams on the way in
+
+[machine.changer.cutter]
+blade_mm = 70.3  # the toolhead's CAD
+touch_x = 14.0  # GUESS, as in changer.config: PIN_LOC_XY
+pressed_x = 0.5  # and PIN_LOC_COMPRESSED_XY
+force_n = 30.0  # GUESS
+good_for = 3000  # cuts. The Crossbow's designer says 3,000 to 4,000
+
+# Fitted to OrcaSlicer's flush volumes, which are a formula too: docs/emu.md.
+[machine.changer.washout]
+melt_mm3 = 80.0
+flow_index = 0.4
+wall_slip = 0.15
+
+# What's in the lanes at the start. Colors are examples.
+[[spools]]
+name = "Black"
+material = "ABS"
+color = "#161618"
+[[spools]]
+name = "White"
+material = "ABS"
+color = "#f4f4f0"
+[[spools]]
+name = "Red"
+material = "ABS"
+color = "#c4161c"
+[[spools]]
+name = "Yellow"
+material = "ABS"
+color = "#f5c400"
+[[spools]]
+name = "Blue"
+material = "ABS"
+color = "#1f4fa8"
+[[spools]]
+name = "Green"
+material = "ABS"
+color = "#1e8a3c"
+[[spools]]
+name = "Orange"
+material = "ABS"
+color = "#f26a1b"
+[[spools]]
+name = "Gray"
+material = "ABS"
+color = "#8a8d91"
+[[spools]]
+name = "Purple"
+material = "ABS"
+color = "#6a3ba0"
+[[spools]]
+name = "Teal"
+material = "ABS"
+color = "#0f9aa0"

@@ -1,0 +1,13 @@
+# Voron's biggest standard size. SIM voron-24 is this size.
+# How sure we are, and what to measure: ../voron24/NOTES.md
+
+assembly = "../voron24/assembly.toml"
+machine = "../voron24/machine.toml"
+name = "voron24-350"
+size = "350"
+printers = ["voron-24"]
+# Millimeters more than the published 250, in x, y and z.
+grow = [100, 100, 100]
+# Height from docs.vorondesign.com/hardware.html.
+build = [350, 350, 330]
+skirts = "350"

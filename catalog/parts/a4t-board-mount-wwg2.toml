@@ -1,0 +1,49 @@
+id = "a4t-board-mount-wwg2"
+name = "A4T board mount for WristWatch G2"
+kind = "board-mount"
+made = "printed"
+source = "a4t"
+about = "Holds a round 36 mm toolhead board behind the extruder motor."
+mass = { g = 7.0, known = "derived", how = "7.21 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill" }
+
+[cad]
+file = "wwg2/Wristwatch_G2.step"
+only = ["EBB36/SHT36 Mount/SOLID"]
+origin = [-94.31, -8.04, -19]
+note = "The WristWatch project's own mount for the same board, already placed behind the motor. A4T's version is the same height and slightly heavier."
+
+[[mounts_to]]
+mount = "motor-back-wwg2"
+known = "published"
+link = "a4t:README.md#L148"
+
+[[offers]]
+mount = "board-36mm"
+at = [-8.14, 48.64, 21.4]
+known = "derived"
+how = "Two board holes 43.84 mm apart in A4T - THB Mount - WWG2.step. The place is the end of the two screw bosses on the WristWatch project's mount."
+
+[[hardware]]
+item = "M3 threaded standoff, 20 or 21 mm"
+qty = 2
+known = "published"
+link = "a4t:README.md#L82"
+
+[[hardware]]
+item = "M3 heat insert"
+qty = 2
+known = "published"
+link = "a4t:README.md#L83"
+
+[[notes]]
+text = "On a Xol carriage a third screw ties this mount to the carriage. A Tap has no hole for it, so the two standoffs hold it alone."
+known = "published"
+link = "a4t:README.md#L159"
+
+[[config]]
+section = "adxl345"
+option = "axes_map"
+action = "set-from-board"
+why = "The accelerometer is on the board, and the board now faces another way."
+known = "derived"
+how = "Chip axes in the board's pinout picture."

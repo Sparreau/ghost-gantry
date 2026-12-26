@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "part.schema.json",
+  "title": "One part: catalog/parts/<id>.toml",
+  "description": "Millimeters and grams. X right, Y back, Z up. A part's own frame is the frame of the mount it plugs into. Every claim says how it's known.",
+  "type": "object",
+  "required": ["id", "name", "kind", "made", "source", "mass"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "name": { "type": "string", "minLength": 3 },
+    "kind": {
+      "enum": ["frame", "gantry", "idler", "carriage", "toolhead-body", "hotend", "extruder", "extruder-adapter",
+        "duct", "cutter", "depressor", "board", "board-mount", "fan", "light", "sensor", "filament-changer"]
+    },
+    "made": { "enum": ["printed", "bought", "assembly"], "description": "assembly: printed and bought pieces together" },
+    "about": { "type": "string" },
+    "source": { "type": "string", "description": "A name in sources.toml, or none for a plain bought item" },
+    "url": { "type": "string", "pattern": "^https://" },
+    "license": { "type": "string" },
+    "tags": { "type": "array", "items": { "type": "string" }, "description": "What other parts' needs and conflicts look for" },
+    "stand_in": { "type": "string", "description": "Drawn in place of a real part nobody has identified yet. Says how to identify it" },
+    "volts": { "enum": ["5V", "12V", "VIN"], "description": "VIN is the printer's 24 V supply" },
+    "amps": { "type": "number", "exclusiveMinimum": 0 },
+    "role": { "enum": ["fan", "hotend_fan"], "description": "The Klipper section that drives this fan" },
+    "mass": {
+      "$ref": "#/$defs/claim",
+      "properties": { "g": { "type": "number", "exclusiveMinimum": 0, "description": "Left out when nobody knows" } }
+    },
+    "options": { "type": "object", "additionalProperties": { "type": "object" } },
+    "cad": {
+      "type": "object",
+      "required": ["file"],
+      "additionalProperties": false,
+      "properties": {
+        "file": { "type": "string", "description": "Under local/cad/" },
+        "only": { "$ref": "#/$defs/texts", "description": "Keep solids whose CAD path contains one of these" },
+        "skip": { "$ref": "#/$defs/texts", "description": "Then drop solids whose CAD path contains one of these" },
+        "box": { "type": "object", "description": "Then keep solids whose middle is inside, such as { x = [0, 40] }" },
+        "origin": { "$ref": "#/$defs/xyz", "description": "The CAD point at the frame's origin. Left out: not placed yet" },
+        "axes": { "type": "string", "pattern": "^-?[xyz] -?[xyz] -?[xyz]$", "description": "Which CAD axis is X, Y and Z" },
+        "mirror": { "type": "boolean" },
+        "hull": { "type": "boolean", "description": "Wrap each solid tightly for collision checks: for boards with hundreds of tiny parts" },
+        "size": { "type": "number", "description": "The bed size the file is drawn for. A converted printer of the right size, local/models/voron24-<bed>.glb, is used instead when there is one" },
+        "plugs": {
+          "type": "object",
+          "description": "Headers whose plugs go straight in, away from the circuit board: they need free space in front",
+          "required": ["board", "headers"],
+          "additionalProperties": false,
+          "properties": {
+            "board": { "type": "string" },
+            "headers": { "$ref": "#/$defs/texts", "description": "The CAD folder under each header's own name, such as /XH2.54 in P11/XH2.54-4P" },
+            "covers": { "$ref": "#/$defs/texts", "description": "Lids that go on once the plugs are in" }
+          }
+        },
+        "note": { "type": "string" }
+      }
+    },
+    "mounts_to": { "type": "array", "items": { "$ref": "#/$defs/mount" } },
+    "offers": { "type": "array", "items": { "$ref": "#/$defs/mount" } },
+    "points": { "type": "object", "additionalProperties": { "$ref": "#/$defs/claim", "required": ["at", "known"] } },
+    "needs": { "type": "array", "items": { "$ref": "#/$defs/need" } },
+    "prints": { "type": "array", "items": { "$ref": "#/$defs/claim", "required": ["file", "qty", "known"] } },
+    "buys": { "type": "array", "items": { "$ref": "#/$defs/item" } },
+    "hardware": { "type": "array", "items": { "$ref": "#/$defs/item" } },
+    "conflicts": { "type": "array", "items": { "$ref": "#/$defs/conflict" } },
+    "limits": { "type": "array", "items": { "$ref": "#/$defs/claim", "required": ["what", "max", "unit", "known"] } },
+    "physics": {
+      "type": "array",
+      "description": "Numbers the simulator uses when this part is swapped in. Leave out what isn't known: it then keeps what it had, and says so",
+      "items": {
+        "$ref": "#/$defs/claim",
+        "required": ["what", "value", "known"],
+        "properties": {
+          "what": {
+            "enum": ["heater_w", "block_j_k", "nozzle_mm", "airflow_cfm"],
+            "description": "heater_w: nozzle heater's watts at printing temperature. block_j_k: joules to warm the block and nozzle by 1 C. nozzle_mm: nozzle opening. airflow_cfm: a fan's free-air flow"
+          },
+          "value": { "type": "number", "exclusiveMinimum": 0 }
+        }
+      }
+    },
+    "power": { "type": "array", "items": { "$ref": "#/$defs/claim", "required": ["watts", "known"] } },
+    "config": { "type": "array", "items": { "$ref": "#/$defs/config" } },
+    "notes": { "type": "array", "items": { "$ref": "#/$defs/claim", "required": ["text", "known"] } },
+    "board": {
+      "$ref": "#/$defs/claim",
+      "required": ["known", "mcu", "fan_volts", "fans", "supplies", "pins"],
+      "properties": {
+        "pins": { "type": "object", "additionalProperties": { "type": "string", "pattern": "^P[A-F][0-9]{1,2}$" } }
+      }
+    }
+  },
+  "$defs": {
+    "xyz": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+    "texts": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "claim": {
+      "type": "object",
+      "required": ["known"],
+      "properties": {
+        "known": {
+          "enum": ["published", "measured", "derived", "guess"],
+          "description": "published needs link; measured needs by and when; derived needs how; guess needs check"
+        },
+        "link": { "type": "string", "pattern": "^(https://|[a-z0-9]+:)", "description": "a4t:README.md#L50 is that line at the commit in sources.toml" },
+        "by": { "type": "string" },
+        "when": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "how": { "type": "string" },
+        "check": { "type": "string", "description": "What a person has to do to be sure" },
+        "note": { "type": "string" }
+      }
+    },
+    "mount": {
+      "$ref": "#/$defs/claim",
+      "required": ["mount", "known"],
+      "properties": {
+        "mount": { "type": "string", "description": "A name in mounts.toml" },
+        "at": { "$ref": "#/$defs/xyz", "description": "Left out: the place isn't worked out yet" },
+        "max": { "type": "integer", "minimum": 1, "description": "How many parts fit here. 1 if left out" },
+        "required": { "type": "boolean", "description": "Must be filled for the part to work" },
+        "shares": { "type": "string", "description": "The same place as this other offer: filling one fills both" },
+        "grows": { "type": "array", "items": { "enum": ["x", "y"] }, "description": "Moves by the difference in bed size" }
+      }
+    },
+    "need": {
+      "$ref": "#/$defs/claim",
+      "required": ["what", "known"],
+      "properties": {
+        "tag": { "type": "string" },
+        "supply": { "enum": ["5V", "12V", "VIN", "CAN"] },
+        "reuse": { "type": "string", "description": "A part whose pieces can be used" },
+        "soft": { "type": "boolean", "description": "Advised, not needed" }
+      }
+    },
+    "item": { "$ref": "#/$defs/claim", "required": ["item", "qty", "known"] },
+    "conflict": {
+      "$ref": "#/$defs/claim",
+      "required": ["with", "level", "why", "known"],
+      "properties": { "with": { "$ref": "#/$defs/texts" }, "level": { "enum": ["blocks", "collides", "warns"] } }
+    },
+    "config": {
+      "$ref": "#/$defs/claim",
+      "required": ["section", "action", "why", "known"],
+      "properties": {
+        "section": { "type": "string" },
+        "option": { "type": "string" },
+        "value": { "type": ["string", "number"] },
+        "action": { "enum": ["set", "add", "remove", "recalibrate", "check", "keep", "set-from-board"] }
+      }
+    }
+  }
+}

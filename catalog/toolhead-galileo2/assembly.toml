@@ -1,0 +1,68 @@
+# A Galileo 2 extruder on Voron's Stealthburner and Tap, put together from published CAD. Everything but
+# the extruder and the board behind it is ../toolhead-stock's, and so are the axes and the origin.
+#
+# - Galileo 2 is drawn in the Stealthburner's own place, so it takes the same move.
+# - EBB SB2209: its two M3 holes are 17.54 mm apart, as are Galileo 2's two board screws (17.51).
+
+name = "toolhead-galileo2"
+
+[[include]]
+file = "../toolhead-stock/assembly.toml"
+groups = ["tap_fixed", "tap_moving/tap", "tap_moving/stealthburner", "tap_moving/printhead", "tap_moving/hotend"]
+
+[[use]]
+source = "galileo2-extruder"
+group = "tap_moving/extruder"
+move = [0, 0, -0.49]
+pick = ["Extruder:1"]
+drop = [
+    "Extruder:1/Front Half:1/front_body:1", # the other version, with the coupler, is kept
+    "Extruder:1/Rear Half:1/cable_chain_*",
+    "Extruder:1/Fasteners:1/M3x20 SHCS:5", # the Stealthburner's own two screws are longer
+    "Extruder:1/Fasteners:1/M3x20 SHCS:6",
+    "Extruder:1/Fasteners:1/M3x6 FHCS:1",
+    "Extruder:1/Fasteners:1/M3x6 FHCS:2",
+    "Extruder:1/Heatset Inserts:1/M3 5x4 Heatset Insert:14",
+    "Extruder:1/Heatset Inserts:1/M3 5x4 Heatset Insert:15",
+    "Extruder:1/Fasteners:1/M3x50 SHCS:1",
+]
+[use.finish]
+"front_bearing_holder|front_half_g2|rear_half_g2" = "printed_accent"
+"front_body_ECAS_coupler:1/SOLID|idler_bearing_cover|rear_body|cable_cover" = "printed_main"
+"Rubber Seal" = "rubber"
+"ECAS Bowden Collet" = "plastic"
+"Thumb Screw" = "plastic_black"
+"Ring Gear|Carrier|Gear|Shim" = "steel"
+"36mm Nema14" = "electronics"
+[use.rename]
+"front_body_ECAS_coupler:1/SOLID" = "front_body_ECAS_coupler"
+"36mm Nema14" = "Extruder motor, 36mm Nema14"
+
+[[use]]
+source = "galileo2-extruder"
+group = "tap_moving/extruder/cable_anchor"
+move = [0, 0, -0.49]
+pick = [
+    "Extruder:1/Rear Half:1/cable_chain_3_hole:1",
+    "Extruder:1/Fasteners:1/M3x6 FHCS:1",
+    "Extruder:1/Fasteners:1/M3x6 FHCS:2",
+    "Extruder:1/Heatset Inserts:1/M3 5x4 Heatset Insert:14",
+    "Extruder:1/Heatset Inserts:1/M3 5x4 Heatset Insert:15",
+    "Extruder:1/Fasteners:1/M3x50 SHCS:1",
+]
+note = "For a cable chain"
+finish = { "cable_chain" = "printed_main" }
+
+[[use]]
+source = "ebb-sb2209-can"
+group = "tap_moving/electronics"
+merge = "EBB SB2209 CAN V1.0"
+rotate = [[0, 0, 1], [0, 1, 0], [-1, 0, 0]]
+move = [18.97, -13.36, 146.03]
+
+[[use]]
+source = "ebb-sb0000-can"
+group = "tap_moving/electronics"
+merge = "EBB SB0000 CAN V1.0"
+rotate = [[0.848043, 0.529928, 0], [0, 0, 1], [0.529928, -0.848043, 0]]
+move = [-51.538, -12.65, 104.081]

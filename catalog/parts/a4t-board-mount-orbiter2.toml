@@ -1,0 +1,46 @@
+id = "a4t-board-mount-orbiter2"
+name = "A4T board mount for Orbiter 2"
+kind = "board-mount"
+made = "printed"
+source = "a4t"
+about = "Holds a round 36 mm toolhead board behind the extruder motor."
+mass = { g = 7.7, known = "derived", how = "8.03 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill" }
+
+[cad]
+file = "a4t/A4T - THB Mount - Orbiter - NH36.step"
+note = "Not placed yet."
+
+[[mounts_to]]
+mount = "motor-back-orbiter2"
+known = "published"
+link = "a4t:README.md#L148"
+
+[[offers]]
+mount = "board-36mm"
+known = "derived"
+how = "Two board holes 43.84 mm apart in A4T - THB Mount - Orbiter - NH36.step."
+
+[[hardware]]
+item = "M3 threaded standoff, 20 or 21 mm"
+qty = 2
+known = "published"
+link = "a4t:README.md#L82"
+
+[[hardware]]
+item = "M3 heat insert"
+qty = 2
+known = "published"
+link = "a4t:README.md#L83"
+
+[[notes]]
+text = "On a Xol carriage a third screw ties this mount to the carriage. A Tap has no hole for it, so the two standoffs hold it alone."
+known = "published"
+link = "a4t:README.md#L159"
+
+[[config]]
+section = "adxl345"
+option = "axes_map"
+action = "set-from-board"
+why = "The accelerometer is on the board, and the board now faces another way."
+known = "derived"
+how = "Chip axes in the board's pinout picture."

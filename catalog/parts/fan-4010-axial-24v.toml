@@ -1,0 +1,19 @@
+id = "fan-4010-axial-24v"
+name = "40 x 10 mm axial fan, 24 V"
+kind = "fan"
+made = "bought"
+source = "none"
+volts = "VIN"
+role = "hotend_fan"
+about = "The Stealthburner's hotend fan."
+mass = { g = 16, known = "guess", check = "Weigh it or read its label." }
+
+[cad]
+file = "stealthburner-cw2.5/Stealthburner_CW2.5_Assembly.step"
+only = ["4010 Axial Fan"]
+origin = [0, 14.6, 19.3]
+
+[[mounts_to]]
+mount = "fan-4010-axial"
+known = "derived"
+how = "Size and place in Voron's assembly."

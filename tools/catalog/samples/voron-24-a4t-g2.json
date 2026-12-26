@@ -1,0 +1,1264 @@
+{
+ "format": 1,
+ "build": {
+  "id": "a4t-g2",
+  "name": "SIM voron-24, A4T with WristWatch G2",
+  "printer": "voron-24",
+  "trial": true,
+  "file": "printers/voron-24/what-if/a4t-g2.toml",
+  "config": {
+   "file": "printers/voron-24/config/printer.cfg"
+  },
+  "size": {
+   "bed": 350,
+   "known": "derived",
+   "how": "A standard Voron size, picked for this example."
+  },
+  "travel": {
+   "x": [
+    0,
+    350
+   ],
+   "y": [
+    0,
+    350
+   ],
+   "z": [
+    -5,
+    310
+   ]
+  }
+ },
+ "verdict": {
+  "connects": true,
+  "buildable": true,
+  "text": "Goes together. 1 thing likely to cause trouble, 4 to check by hand.",
+  "known": "guess"
+ },
+ "parts": [
+  {
+   "id": "frame",
+   "part": "voron-24-frame",
+   "name": "Voron 2.4 frame, bed, panels and doors",
+   "kind": "frame",
+   "made": "bought",
+   "on": null,
+   "mount": null,
+   "mount_name": null,
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "derived",
+    "how": "A standard build."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "Voron 2.4",
+    "url": "https://github.com/VoronDesign/Voron-2/tree/7b32e405f0719881cca782500c822e01e3b16bf2",
+    "commit": "7b32e405f0719881cca782500c822e01e3b16bf2",
+    "license": "GPL-3.0"
+   }
+  },
+  {
+   "id": "gantry",
+   "part": "voron-24-gantry",
+   "name": "Voron 2.4 gantry",
+   "kind": "gantry",
+   "made": "assembly",
+   "on": "frame",
+   "mount": "gantry-24",
+   "mount_name": "Voron 2.4 gantry",
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "derived",
+    "how": "A standard build."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "Voron 2.4",
+    "url": "https://github.com/VoronDesign/Voron-2/tree/7b32e405f0719881cca782500c822e01e3b16bf2",
+    "commit": "7b32e405f0719881cca782500c822e01e3b16bf2",
+    "license": "GPL-3.0"
+   }
+  },
+  {
+   "id": "carriage",
+   "part": "voron-tap-r8",
+   "name": "Voron Tap R8",
+   "kind": "carriage",
+   "made": "assembly",
+   "on": "gantry",
+   "mount": "mgn12h",
+   "mount_name": "MGN12H rail block",
+   "at": [
+    127.0,
+    160.0,
+    77.91
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "derived",
+    "how": "probe in printer.cfg."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "Voron Tap",
+    "url": "https://github.com/VoronDesign/Voron-Tap/tree/29e900094a0f094aad88493c76ec5a6d39f94812",
+    "commit": "29e900094a0f094aad88493c76ec5a6d39f94812",
+    "license": "GPL-3.0"
+   }
+  },
+  {
+   "id": "mainboard",
+   "part": "octopus-v1",
+   "name": "BTT Octopus V1",
+   "kind": "board",
+   "made": "bought",
+   "on": "frame",
+   "mount": "bench",
+   "mount_name": "Beside or on top of the printer",
+   "at": null,
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "derived",
+    "how": "The pins in printer.cfg."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {}
+  },
+  {
+   "id": "idler-left",
+   "part": "bfi-24-front-idler-left",
+   "name": "Beefy Front Idler for the 2.4, left (B belt)",
+   "kind": "idler",
+   "made": "printed",
+   "on": "gantry",
+   "mount": "front-idler-24-left",
+   "mount_name": "Voron 2.4 front idler, left (B belt)",
+   "at": [
+    -68.0,
+    -8.0,
+    78.0
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": null,
+   "new": true,
+   "stand_in": false,
+   "source": {
+    "name": "Beefy Front Idlers",
+    "url": "https://github.com/clee/VoronBFI/tree/3ae9aceab5db11d579f20dc23cccdab06e089ec1",
+    "commit": "3ae9aceab5db11d579f20dc23cccdab06e089ec1",
+    "license": "GPL-3.0"
+   }
+  },
+  {
+   "id": "idler-right",
+   "part": "bfi-24-front-idler-right",
+   "name": "Beefy Front Idler for the 2.4, right (A belt)",
+   "kind": "idler",
+   "made": "printed",
+   "on": "gantry",
+   "mount": "front-idler-24-right",
+   "mount_name": "Voron 2.4 front idler, right (A belt)",
+   "at": [
+    422.0,
+    -8.0,
+    78.0
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": null,
+   "new": true,
+   "stand_in": false,
+   "source": {
+    "name": "Beefy Front Idlers",
+    "url": "https://github.com/clee/VoronBFI/tree/3ae9aceab5db11d579f20dc23cccdab06e089ec1",
+    "commit": "3ae9aceab5db11d579f20dc23cccdab06e089ec1",
+    "license": "GPL-3.0"
+   }
+  },
+  {
+   "id": "body",
+   "part": "a4t-cowling-bambu-o2-tap",
+   "name": "A4T cowling for Bambu-style hotends, Orbiter 2 spacing, CW2/Tap",
+   "kind": "toolhead-body",
+   "made": "printed",
+   "on": "carriage",
+   "mount": "cw2-tap-face",
+   "mount_name": "Clockwork 2 and Tap toolhead face",
+   "at": [
+    127.0,
+    142.6,
+    47.64
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": null,
+   "new": true,
+   "stand_in": false,
+   "source": {
+    "name": "A4T toolhead",
+    "url": "https://github.com/Armchair-Heavy-Industries/A4T/tree/d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "commit": "d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "license": "CC-BY-NC-SA-4.0"
+   }
+  },
+  {
+   "id": "hotend",
+   "part": "bambu-style-hotend",
+   "name": "Bambu-style hotend (unknown maker)",
+   "kind": "hotend",
+   "made": "bought",
+   "on": "body",
+   "mount": "a4t-hotend-bambu",
+   "mount_name": "A4T pocket for a Bambu Lab-style hotend",
+   "at": [
+    127.0,
+    128.45,
+    74.84
+   ],
+   "joined": {
+    "ok": true,
+    "known": "guess"
+   },
+   "there": null,
+   "new": true,
+   "stand_in": true,
+   "source": {}
+  },
+  {
+   "id": "hotend-duct",
+   "part": "a4t-hotend-duct-bambu",
+   "name": "A4T hotend-fan duct for Bambu-style hotends",
+   "kind": "duct",
+   "made": "printed",
+   "on": "body",
+   "mount": "a4t-hotend-duct",
+   "mount_name": "A4T hotend-fan duct slot",
+   "at": [
+    127.0,
+    142.6,
+    47.64
+   ],
+   "joined": {
+    "ok": true,
+    "known": "published"
+   },
+   "there": null,
+   "new": true,
+   "stand_in": false,
+   "source": {
+    "name": "A4T toolhead",
+    "url": "https://github.com/Armchair-Heavy-Industries/A4T/tree/d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "commit": "d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "license": "CC-BY-NC-SA-4.0"
+   }
+  },
+  {
+   "id": "hotend-fan",
+   "part": "fan-2510-24v",
+   "name": "25 x 10 mm axial fan, 24 V",
+   "kind": "fan",
+   "made": "bought",
+   "on": "body",
+   "mount": "fan-2510",
+   "mount_name": "25 x 10 mm axial fan pocket",
+   "at": null,
+   "joined": {
+    "ok": true,
+    "known": "guess"
+   },
+   "there": null,
+   "new": true,
+   "stand_in": false,
+   "source": {}
+  },
+  {
+   "id": "part-fan-left",
+   "part": "fan-4010-gdstime-12k-24v",
+   "name": "GDStime 4010 blower, 12,000 rpm, 24 V",
+   "kind": "fan",
+   "made": "bought",
+   "on": "body",
+   "mount": "fan-4010-blower",
+   "mount_name": "40 x 10 mm blower slot",
+   "at": null,
+   "joined": {
+    "ok": true,
+    "known": "published"
+   },
+   "there": null,
+   "new": true,
+   "stand_in": false,
+   "source": {
+    "url": "https://west3d.com/products/gdstime-dc-24v-40x40x10-centrifugal-blower-fan-gdb4010-dual-ball-bearing-9500rpm-08a-xh2-54"
+   }
+  },
+  {
+   "id": "part-fan-right",
+   "part": "fan-4010-gdstime-12k-24v",
+   "name": "GDStime 4010 blower, 12,000 rpm, 24 V",
+   "kind": "fan",
+   "made": "bought",
+   "on": "body",
+   "mount": "fan-4010-blower",
+   "mount_name": "40 x 10 mm blower slot",
+   "at": null,
+   "joined": {
+    "ok": true,
+    "known": "published"
+   },
+   "there": null,
+   "new": true,
+   "stand_in": false,
+   "source": {
+    "url": "https://west3d.com/products/gdstime-dc-24v-40x40x10-centrifugal-blower-fan-gdb4010-dual-ball-bearing-9500rpm-08a-xh2-54"
+   }
+  },
+  {
+   "id": "lights",
+   "part": "leds-neopixel-3",
+   "name": "Three small Neopixel boards",
+   "kind": "light",
+   "made": "bought",
+   "on": "body",
+   "mount": "leds-a4t",
+   "mount_name": "A4T light positions",
+   "at": null,
+   "joined": {
+    "ok": true,
+    "known": "published"
+   },
+   "there": null,
+   "new": true,
+   "stand_in": false,
+   "source": {}
+  },
+  {
+   "id": "adapter",
+   "part": "a4t-adapter-wwg2-tap",
+   "name": "A4T extruder adapter for WristWatch G2, CW2/Tap",
+   "kind": "extruder-adapter",
+   "made": "printed",
+   "on": "body",
+   "mount": "a4t1-seat-o2-tap",
+   "mount_name": "A4T top seat, Orbiter 2 spacing, CW2/Tap",
+   "at": [
+    127.0,
+    128.45,
+    96.64
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": null,
+   "new": true,
+   "stand_in": false,
+   "source": {
+    "name": "A4T toolhead",
+    "url": "https://github.com/Armchair-Heavy-Industries/A4T/tree/d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "commit": "d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "license": "CC-BY-NC-SA-4.0"
+   }
+  },
+  {
+   "id": "extruder",
+   "part": "wristwatch-g2",
+   "name": "WristWatch G2 extruder",
+   "kind": "extruder",
+   "made": "printed",
+   "on": "adapter",
+   "mount": "extruder-orbiter2",
+   "mount_name": "Orbiter 2 extruder spacing",
+   "at": [
+    127.0,
+    128.45,
+    105.04
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": null,
+   "new": true,
+   "stand_in": false,
+   "source": {
+    "name": "WristWatch G2 extruder",
+    "url": "https://github.com/tetsu97/WristWatch-G2-Extruder/tree/8b24c22c8f4301a6d1c691f4ccfa295f3dcf43f3",
+    "commit": "8b24c22c8f4301a6d1c691f4ccfa295f3dcf43f3",
+    "license": "GPL-3.0"
+   }
+  },
+  {
+   "id": "board-mount",
+   "part": "a4t-board-mount-wwg2",
+   "name": "A4T board mount for WristWatch G2",
+   "kind": "board-mount",
+   "made": "printed",
+   "on": "extruder",
+   "mount": "motor-back-wwg2",
+   "mount_name": "Back of the WristWatch G2's motor",
+   "at": [
+    127.0,
+    128.45,
+    105.04
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": null,
+   "new": true,
+   "stand_in": false,
+   "source": {
+    "name": "A4T toolhead",
+    "url": "https://github.com/Armchair-Heavy-Industries/A4T/tree/d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "commit": "d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "license": "CC-BY-NC-SA-4.0"
+   }
+  },
+  {
+   "id": "toolboard",
+   "part": "ebb36-v12",
+   "name": "BTT EBB36 CAN V1.2",
+   "kind": "board",
+   "made": "bought",
+   "on": "board-mount",
+   "mount": "board-36mm",
+   "mount_name": "Round 36 mm toolhead board position",
+   "at": [
+    118.86,
+    177.09,
+    126.44
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": null,
+   "new": true,
+   "stand_in": false,
+   "source": {
+    "name": "BIGTREETECH EBB toolhead boards",
+    "url": "https://github.com/bigtreetech/EBB/tree/2b839d629b174dc1da4f470cd703e5b5fcb43cbe",
+    "commit": "2b839d629b174dc1da4f470cd703e5b5fcb43cbe",
+    "license": "none stated"
+   }
+  }
+ ],
+ "removed": [
+  {
+   "id": "idler-left",
+   "part": "voron-24-front-idler-left",
+   "name": "Voron 2.4 stock front idler, left (B belt)"
+  },
+  {
+   "id": "idler-right",
+   "part": "voron-24-front-idler-right",
+   "name": "Voron 2.4 stock front idler, right (A belt)"
+  },
+  {
+   "id": "printhead",
+   "part": "sb-printhead-revo-voron",
+   "name": "Stealthburner printhead for E3D Revo Voron"
+  },
+  {
+   "id": "hotend",
+   "part": "revo-voron",
+   "name": "E3D Revo Voron hotend"
+  },
+  {
+   "id": "cover",
+   "part": "stealthburner-cover",
+   "name": "Stealthburner front cover"
+  },
+  {
+   "id": "hotend-fan",
+   "part": "fan-4010-axial-24v",
+   "name": "40 x 10 mm axial fan, 24 V"
+  },
+  {
+   "id": "part-fan",
+   "part": "fan-5015-blower-24v",
+   "name": "50 x 15 mm blower, 24 V"
+  },
+  {
+   "id": "lights",
+   "part": "leds-neopixel-3",
+   "name": "Three small Neopixel boards"
+  },
+  {
+   "id": "extruder",
+   "part": "clockwork2",
+   "name": "Clockwork 2 extruder"
+  },
+  {
+   "id": "toolboard",
+   "part": "ebb-sb2209-v10",
+   "name": "BTT EBB SB2209 CAN V1.0"
+  }
+ ],
+ "findings": [
+  {
+   "level": "warn",
+   "code": "missing-part",
+   "title": "WristWatch G2 extruder needs a donor kit",
+   "why": "The motor, gears and shafts of a Galileo 2 (G2E) kit.",
+   "known": "published",
+   "link": "https://github.com/tetsu97/WristWatch-G2-Extruder/blob/8b24c22c8f4301a6d1c691f4ccfa295f3dcf43f3/README.md?plain=1#L24",
+   "parts": [
+    "extruder"
+   ]
+  },
+  {
+   "level": "check",
+   "code": "unsure-fit",
+   "title": "Bambu-style hotend (unknown maker) on A4T cowling for Bambu-style hotends, Orbiter 2 spacing, CW2/Tap: not confirmed",
+   "why": "Both use “A4T pocket for a Bambu Lab-style hotend”, but that this pair fits is a guess.",
+   "known": "guess",
+   "check": "Compare the clone's screw spacing and heat-sink height with a real Bambu hotend before printing: four side screws, 6.85 mm apart vertically.",
+   "parts": [
+    "hotend",
+    "body"
+   ]
+  },
+  {
+   "level": "check",
+   "code": "unsure-fit",
+   "title": "25 x 10 mm axial fan, 24 V on A4T cowling for Bambu-style hotends, Orbiter 2 spacing, CW2/Tap: not confirmed",
+   "why": "Both use “25 x 10 mm axial fan pocket”, but that this pair fits is a guess.",
+   "known": "guess",
+   "check": "Measure the thickness first: A4T warns that GDStime 2510 fans measure about 10.4 mm.",
+   "parts": [
+    "hotend-fan",
+    "body"
+   ]
+  },
+  {
+   "level": "check",
+   "code": "lost-output",
+   "title": "[temperature_sensor toolhead_board] has nowhere to plug in",
+   "why": "It uses PA2 on the old board (board ntc). BTT EBB36 CAN V1.2 has no such output left.",
+   "known": "derived",
+   "how": "Pin maps of both boards against printer.cfg.",
+   "parts": [
+    "toolboard"
+   ]
+  },
+  {
+   "level": "check",
+   "code": "stand-in",
+   "title": "Bambu-style hotend (unknown maker) is a stand-in",
+   "why": "A copy of the Bambu Lab hotend, as several makers sell. Their sizes and rated temperatures differ.",
+   "known": "guess",
+   "check": "Find the order, or photograph the hotend beside a ruler: overall length, screw holes and heat-sink height.",
+   "parts": [
+    "hotend"
+   ]
+  },
+  {
+   "level": "info",
+   "code": "fan-shared",
+   "title": "Wire 2 × GDStime 4010 blower, 12,000 rpm, 24 V to one plug",
+   "why": "Together they draw about 0.2 A; the plug gives 1 A.",
+   "known": "derived",
+   "how": "Sum of the fans' rated currents.",
+   "parts": [
+    "part-fan-left",
+    "part-fan-right"
+   ]
+  }
+ ],
+ "mass": {
+  "g": 370.5,
+  "known": "guess",
+  "guessed_g": 39,
+  "without": [
+   "BTT EBB36 CAN V1.2"
+  ],
+  "note": "Screws, wires and umbilical aren't counted.",
+  "parts": [
+   {
+    "id": "carriage",
+    "name": "Voron Tap R8",
+    "g": 109,
+    "known": "derived",
+    "check": ""
+   },
+   {
+    "id": "body",
+    "name": "A4T cowling for Bambu-style hotends, Orbiter 2 spacing, CW2/Tap",
+    "g": 46.8,
+    "known": "derived",
+    "check": ""
+   },
+   {
+    "id": "hotend",
+    "name": "Bambu-style hotend (unknown maker)",
+    "g": 30,
+    "known": "guess",
+    "check": "Weigh it, or find the order."
+   },
+   {
+    "id": "hotend-duct",
+    "name": "A4T hotend-fan duct for Bambu-style hotends",
+    "g": 3.7,
+    "known": "derived",
+    "check": ""
+   },
+   {
+    "id": "hotend-fan",
+    "name": "25 x 10 mm axial fan, 24 V",
+    "g": 7,
+    "known": "guess",
+    "check": "Read the fan's datasheet."
+   },
+   {
+    "id": "part-fan-left",
+    "name": "GDStime 4010 blower, 12,000 rpm, 24 V",
+    "g": 15,
+    "known": "published",
+    "check": ""
+   },
+   {
+    "id": "part-fan-right",
+    "name": "GDStime 4010 blower, 12,000 rpm, 24 V",
+    "g": 15,
+    "known": "published",
+    "check": ""
+   },
+   {
+    "id": "lights",
+    "name": "Three small Neopixel boards",
+    "g": 2,
+    "known": "guess",
+    "check": "Too light to matter."
+   },
+   {
+    "id": "adapter",
+    "name": "A4T extruder adapter for WristWatch G2, CW2/Tap",
+    "g": 8.0,
+    "known": "derived",
+    "check": ""
+   },
+   {
+    "id": "extruder",
+    "name": "WristWatch G2 extruder",
+    "g": 127,
+    "known": "derived",
+    "check": ""
+   },
+   {
+    "id": "board-mount",
+    "name": "A4T board mount for WristWatch G2",
+    "g": 7.0,
+    "known": "derived",
+    "check": ""
+   },
+   {
+    "id": "toolboard",
+    "name": "BTT EBB36 CAN V1.2",
+    "g": null,
+    "known": "guess",
+    "check": "Weigh it with its plugs."
+   }
+  ]
+ },
+ "shopping": {
+  "print": [
+   {
+    "part": "bfi-24-front-idler-left",
+    "name": "Beefy Front Idler for the 2.4, left (B belt)",
+    "qty": 1,
+    "source": {
+     "name": "Beefy Front Idlers",
+     "url": "https://github.com/clee/VoronBFI/tree/3ae9aceab5db11d579f20dc23cccdab06e089ec1",
+     "commit": "3ae9aceab5db11d579f20dc23cccdab06e089ec1",
+     "license": "GPL-3.0"
+    },
+    "g": 23.2,
+    "also": [
+     {
+      "file": "V2_Housing, V2_Trident_Front_Cover, V2_Trident_Front_Carrier, V2_Belt_Clamp",
+      "qty": 1,
+      "known": "derived",
+      "how": "Part names in BFI.step."
+     }
+    ]
+   },
+   {
+    "part": "bfi-24-front-idler-right",
+    "name": "Beefy Front Idler for the 2.4, right (A belt)",
+    "qty": 1,
+    "source": {
+     "name": "Beefy Front Idlers",
+     "url": "https://github.com/clee/VoronBFI/tree/3ae9aceab5db11d579f20dc23cccdab06e089ec1",
+     "commit": "3ae9aceab5db11d579f20dc23cccdab06e089ec1",
+     "license": "GPL-3.0"
+    },
+    "g": 23.2,
+    "also": [
+     {
+      "file": "V2_Housing, V2_Trident_Front_Cover, V2_Trident_Front_Carrier, V2_Belt_Clamp",
+      "qty": 1,
+      "known": "derived",
+      "how": "Part names in BFI.step."
+     }
+    ]
+   },
+   {
+    "part": "a4t-cowling-bambu-o2-tap",
+    "name": "A4T cowling for Bambu-style hotends, Orbiter 2 spacing, CW2/Tap",
+    "qty": 1,
+    "source": {
+     "name": "A4T toolhead",
+     "url": "https://github.com/Armchair-Heavy-Industries/A4T/tree/d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+     "commit": "d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+     "license": "CC-BY-NC-SA-4.0"
+    },
+    "g": 46.8,
+    "also": [
+     {
+      "file": "A4T LED Carrier, LED diffusers and filter",
+      "qty": 1,
+      "known": "published",
+      "link": "https://github.com/Armchair-Heavy-Industries/A4T/blob/d675d3518c5a6213bb0d9dcc7380bbf9342066df/README.md?plain=1#L124"
+     },
+     {
+      "file": "A4T Backflow Inhibitor [x2]",
+      "qty": 1,
+      "known": "published",
+      "link": "https://github.com/Armchair-Heavy-Industries/A4T/blob/d675d3518c5a6213bb0d9dcc7380bbf9342066df/README.md?plain=1#L135"
+     }
+    ]
+   },
+   {
+    "part": "a4t-hotend-duct-bambu",
+    "name": "A4T hotend-fan duct for Bambu-style hotends",
+    "qty": 1,
+    "source": {
+     "name": "A4T toolhead",
+     "url": "https://github.com/Armchair-Heavy-Industries/A4T/tree/d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+     "commit": "d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+     "license": "CC-BY-NC-SA-4.0"
+    },
+    "g": 3.7,
+    "also": []
+   },
+   {
+    "part": "a4t-adapter-wwg2-tap",
+    "name": "A4T extruder adapter for WristWatch G2, CW2/Tap",
+    "qty": 1,
+    "source": {
+     "name": "A4T toolhead",
+     "url": "https://github.com/Armchair-Heavy-Industries/A4T/tree/d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+     "commit": "d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+     "license": "CC-BY-NC-SA-4.0"
+    },
+    "g": 8.0,
+    "also": []
+   },
+   {
+    "part": "wristwatch-g2",
+    "name": "WristWatch G2 extruder",
+    "qty": 1,
+    "source": {
+     "name": "WristWatch G2 extruder",
+     "url": "https://github.com/tetsu97/WristWatch-G2-Extruder/tree/8b24c22c8f4301a6d1c691f4ccfa295f3dcf43f3",
+     "commit": "8b24c22c8f4301a6d1c691f4ccfa295f3dcf43f3",
+     "license": "GPL-3.0"
+    },
+    "g": 127,
+    "also": [
+     {
+      "file": "Front_Body, Rear_Plate, Tension_Arm",
+      "qty": 1,
+      "known": "published",
+      "link": "https://github.com/tetsu97/WristWatch-G2-Extruder/blob/8b24c22c8f4301a6d1c691f4ccfa295f3dcf43f3/README.md?plain=1#L11"
+     }
+    ]
+   },
+   {
+    "part": "a4t-board-mount-wwg2",
+    "name": "A4T board mount for WristWatch G2",
+    "qty": 1,
+    "source": {
+     "name": "A4T toolhead",
+     "url": "https://github.com/Armchair-Heavy-Industries/A4T/tree/d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+     "commit": "d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+     "license": "CC-BY-NC-SA-4.0"
+    },
+    "g": 7.0,
+    "also": []
+   }
+  ],
+  "buy": [
+   {
+    "part": "bambu-style-hotend",
+    "name": "Bambu-style hotend (unknown maker)",
+    "qty": 1,
+    "source": {}
+   },
+   {
+    "part": "fan-2510-24v",
+    "name": "25 x 10 mm axial fan, 24 V",
+    "qty": 1,
+    "source": {}
+   },
+   {
+    "part": "fan-4010-gdstime-12k-24v",
+    "name": "GDStime 4010 blower, 12,000 rpm, 24 V",
+    "qty": 2,
+    "source": {
+     "url": "https://west3d.com/products/gdstime-dc-24v-40x40x10-centrifugal-blower-fan-gdb4010-dual-ball-bearing-9500rpm-08a-xh2-54"
+    }
+   },
+   {
+    "part": "ebb36-v12",
+    "name": "BTT EBB36 CAN V1.2",
+    "qty": 1,
+    "source": {
+     "name": "BIGTREETECH EBB toolhead boards",
+     "url": "https://github.com/bigtreetech/EBB/tree/2b839d629b174dc1da4f470cd703e5b5fcb43cbe",
+     "commit": "2b839d629b174dc1da4f470cd703e5b5fcb43cbe",
+     "license": "none stated"
+    }
+   }
+  ],
+  "reuse": [
+   {
+    "name": "Three small Neopixel boards",
+    "for": "moves over from the old toolhead",
+    "known": "derived",
+    "how": "In both builds."
+   }
+  ],
+  "screws": [
+   {
+    "item": "5 mm pin, 18 mm long",
+    "qty": 2,
+    "for": [
+     "Beefy Front Idler for the 2.4, left (B belt)",
+     "Beefy Front Idler for the 2.4, right (A belt)"
+    ],
+    "known": "published",
+    "link": "https://github.com/clee/VoronBFI/blob/3ae9aceab5db11d579f20dc23cccdab06e089ec1/README.md?plain=1#L33"
+   },
+   {
+    "item": "F695 bearing",
+    "qty": 4,
+    "for": [
+     "Beefy Front Idler for the 2.4, left (B belt)",
+     "Beefy Front Idler for the 2.4, right (A belt)"
+    ],
+    "known": "published",
+    "link": "https://github.com/clee/VoronBFI/blob/3ae9aceab5db11d579f20dc23cccdab06e089ec1/README.md?plain=1#L37",
+    "reuse": "From the stock front idler."
+   },
+   {
+    "item": "M3 T-nut",
+    "qty": 2,
+    "for": [
+     "Beefy Front Idler for the 2.4, left (B belt)",
+     "Beefy Front Idler for the 2.4, right (A belt)"
+    ],
+    "known": "published",
+    "link": "https://github.com/clee/VoronBFI/blob/3ae9aceab5db11d579f20dc23cccdab06e089ec1/README.md?plain=1#L34"
+   },
+   {
+    "item": "M3 heat insert",
+    "qty": 4,
+    "for": [
+     "WristWatch G2 extruder",
+     "A4T board mount for WristWatch G2"
+    ],
+    "known": "published",
+    "link": "https://github.com/tetsu97/WristWatch-G2-Extruder/blob/8b24c22c8f4301a6d1c691f4ccfa295f3dcf43f3/README.md?plain=1#L20"
+   },
+   {
+    "item": "M3 square nut (DIN 562)",
+    "qty": 4,
+    "for": [
+     "A4T cowling for Bambu-style hotends, Orbiter 2 spacing, CW2/Tap"
+    ],
+    "known": "published",
+    "link": "https://github.com/Armchair-Heavy-Industries/A4T/blob/d675d3518c5a6213bb0d9dcc7380bbf9342066df/README.md?plain=1#L69"
+   },
+   {
+    "item": "M3 threaded standoff, 20 or 21 mm",
+    "qty": 2,
+    "for": [
+     "A4T board mount for WristWatch G2"
+    ],
+    "known": "published",
+    "link": "https://github.com/Armchair-Heavy-Industries/A4T/blob/d675d3518c5a6213bb0d9dcc7380bbf9342066df/README.md?plain=1#L82"
+   },
+   {
+    "item": "M3x15 BHCS or SHCS",
+    "qty": 1,
+    "for": [
+     "WristWatch G2 extruder"
+    ],
+    "known": "published",
+    "link": "https://github.com/tetsu97/WristWatch-G2-Extruder/blob/8b24c22c8f4301a6d1c691f4ccfa295f3dcf43f3/README.md?plain=1#L21"
+   },
+   {
+    "item": "M3x16 BHCS",
+    "qty": 2,
+    "for": [
+     "Beefy Front Idler for the 2.4, left (B belt)",
+     "Beefy Front Idler for the 2.4, right (A belt)"
+    ],
+    "known": "published",
+    "link": "https://github.com/clee/VoronBFI/blob/3ae9aceab5db11d579f20dc23cccdab06e089ec1/README.md?plain=1#L35"
+   },
+   {
+    "item": "M3x16 SHCS or BHCS",
+    "qty": 1,
+    "for": [
+     "A4T extruder adapter for WristWatch G2, CW2/Tap"
+    ],
+    "known": "published",
+    "link": "https://github.com/Armchair-Heavy-Industries/A4T/blob/d675d3518c5a6213bb0d9dcc7380bbf9342066df/README.md?plain=1#L73"
+   },
+   {
+    "item": "M3x20 SHCS or BHCS",
+    "qty": 1,
+    "for": [
+     "A4T extruder adapter for WristWatch G2, CW2/Tap"
+    ],
+    "known": "published",
+    "link": "https://github.com/Armchair-Heavy-Industries/A4T/blob/d675d3518c5a6213bb0d9dcc7380bbf9342066df/README.md?plain=1#L73"
+   },
+   {
+    "item": "M3x25 BHCS or SHCS",
+    "qty": 1,
+    "for": [
+     "WristWatch G2 extruder"
+    ],
+    "known": "published",
+    "link": "https://github.com/tetsu97/WristWatch-G2-Extruder/blob/8b24c22c8f4301a6d1c691f4ccfa295f3dcf43f3/README.md?plain=1#L22"
+   },
+   {
+    "item": "M3x30 BHCS or SHCS",
+    "qty": 1,
+    "for": [
+     "WristWatch G2 extruder"
+    ],
+    "known": "published",
+    "link": "https://github.com/tetsu97/WristWatch-G2-Extruder/blob/8b24c22c8f4301a6d1c691f4ccfa295f3dcf43f3/README.md?plain=1#L23"
+   },
+   {
+    "item": "M3x50 BHCS (button heads clear the bed better on a Tap)",
+    "qty": 2,
+    "for": [
+     "A4T cowling for Bambu-style hotends, Orbiter 2 spacing, CW2/Tap"
+    ],
+    "known": "published",
+    "link": "https://github.com/Armchair-Heavy-Industries/A4T/blob/d675d3518c5a6213bb0d9dcc7380bbf9342066df/README.md?plain=1#L72"
+   },
+   {
+    "item": "M3x8 SHCS",
+    "qty": 2,
+    "for": [
+     "A4T cowling for Bambu-style hotends, Orbiter 2 spacing, CW2/Tap"
+    ],
+    "known": "published",
+    "link": "https://github.com/Armchair-Heavy-Industries/A4T/blob/d675d3518c5a6213bb0d9dcc7380bbf9342066df/README.md?plain=1#L70"
+   },
+   {
+    "item": "M5 hex nut",
+    "qty": 4,
+    "for": [
+     "Beefy Front Idler for the 2.4, left (B belt)",
+     "Beefy Front Idler for the 2.4, right (A belt)"
+    ],
+    "known": "published",
+    "link": "https://github.com/clee/VoronBFI/blob/3ae9aceab5db11d579f20dc23cccdab06e089ec1/README.md?plain=1#L32"
+   },
+   {
+    "item": "M5x30 BHCS",
+    "qty": 4,
+    "for": [
+     "Beefy Front Idler for the 2.4, left (B belt)",
+     "Beefy Front Idler for the 2.4, right (A belt)"
+    ],
+    "known": "published",
+    "link": "https://github.com/clee/VoronBFI/blob/3ae9aceab5db11d579f20dc23cccdab06e089ec1/README.md?plain=1#L31"
+   }
+  ]
+ },
+ "config": [
+  {
+   "section": "mcu EBBCan",
+   "option": "canbus_uuid",
+   "action": "set",
+   "from": "c0ffee240001",
+   "to": "?",
+   "why": "Every board has its own number. Until it's changed, Klipper can't find the new one.",
+   "file": "printer.cfg",
+   "line": 35,
+   "part": "BTT EBB36 CAN V1.2",
+   "known": "derived",
+   "how": "The board is another one.",
+   "check": "Flash the new board, then read its number with canbus_query.py."
+  },
+  {
+   "section": "adxl345",
+   "option": "axes_map",
+   "action": "set",
+   "from": "z,-y,x",
+   "to": "x,z,-y",
+   "why": "The accelerometer is on the board, and the new board faces another way.",
+   "file": "printer.cfg",
+   "line": 358,
+   "part": "BTT EBB36 CAN V1.2",
+   "known": "derived",
+   "how": "The pinout picture shows the chip's axes: with the headers facing you and the CAN plug up, X points left, Y down and Z at you. This holds if the headers face the back of the printer.",
+   "check": "Run ACCELEROMETER_QUERY with the printer still: the Z value must be near 9,800 and the other two near 0."
+  },
+  {
+   "section": "extruder",
+   "option": "rotation_distance",
+   "action": "set",
+   "from": "22.6789511",
+   "to": "47.088",
+   "why": "The gears are the same as Galileo 2's, so a calibrated value should stay close. Calibrate again.",
+   "file": "printer.cfg",
+   "line": 254,
+   "part": "WristWatch G2 extruder",
+   "known": "published",
+   "link": "https://github.com/JaredC01/Galileo2/blob/98f8a37944d7277cd37231776400553cc402219f/README.md?plain=1#L52",
+   "step": "Measure 100 mm of filament."
+  },
+  {
+   "section": "extruder",
+   "option": "gear_ratio",
+   "action": "set",
+   "from": "50:10",
+   "to": "9:1",
+   "why": "Galileo 2 gears.",
+   "file": "printer.cfg",
+   "line": 259,
+   "part": "WristWatch G2 extruder",
+   "known": "published",
+   "link": "https://github.com/JaredC01/Galileo2/blob/98f8a37944d7277cd37231776400553cc402219f/README.md?plain=1#L53",
+   "step": ""
+  },
+  {
+   "section": "tmc2209 extruder",
+   "option": "run_current",
+   "action": "set",
+   "from": "0.5",
+   "to": "0.6",
+   "why": "For the Galileo 2 kit's motor.",
+   "file": "printer.cfg",
+   "line": 291,
+   "part": "WristWatch G2 extruder",
+   "known": "published",
+   "link": "https://github.com/JaredC01/Galileo2/blob/98f8a37944d7277cd37231776400553cc402219f/README.md?plain=1#L57",
+   "step": ""
+  },
+  {
+   "section": "temperature_sensor toolhead_board",
+   "option": null,
+   "action": "remove",
+   "from": null,
+   "to": null,
+   "why": "PA2 is “board ntc” on the old board. The new one has no such output left. Its chip can report its own temperature: sensor_type temperature_mcu, sensor_mcu EBBCan.",
+   "file": "printer.cfg",
+   "line": 369,
+   "part": "BTT EBB36 CAN V1.2",
+   "known": "published",
+   "link": "https://github.com/bigtreetech/EBB/blob/2b839d629b174dc1da4f470cd703e5b5fcb43cbe/EBB%20CAN%20V1.1%20and%20V1.2%20%28STM32G0B1%29/EBB36%20CAN%20V1.1%20and%20V1.2/Hardware/EBB36%20CAN%20V1.1%26V1.2-PIN.png"
+  },
+  {
+   "section": "input_shaper",
+   "option": null,
+   "action": "recalibrate",
+   "from": null,
+   "to": null,
+   "why": "The belts are taken off and tensioned again. The toolhead's mass and stiffness change.",
+   "file": "printer.cfg",
+   "line": 364,
+   "part": "Beefy Front Idler for the 2.4, left (B belt)",
+   "known": "derived",
+   "how": "Changing the idlers means loosening both belts.",
+   "step": "Run SHAPER_CALIBRATE."
+  },
+  {
+   "section": "extruder",
+   "option": "control",
+   "action": "recalibrate",
+   "from": "pid",
+   "to": null,
+   "why": "Another fan duct cools the heater block differently: run PID again.",
+   "file": "printer.cfg",
+   "line": 277,
+   "part": "A4T cowling for Bambu-style hotends, Orbiter 2 spacing, CW2/Tap",
+   "known": "derived",
+   "how": "The heater's losses change with the airflow around it.",
+   "step": "Run PID_CALIBRATE."
+  },
+  {
+   "section": "probe",
+   "option": "z_offset",
+   "action": "recalibrate",
+   "from": "-1.000",
+   "to": null,
+   "why": "The hotend has been taken out and put back at another height.",
+   "file": "printer.cfg",
+   "line": 652,
+   "part": "A4T cowling for Bambu-style hotends, Orbiter 2 spacing, CW2/Tap",
+   "known": "derived",
+   "how": "Tap's offset is measured with the nozzle in place.",
+   "step": "Run PROBE_CALIBRATE."
+  },
+  {
+   "section": "extruder",
+   "option": "pressure_advance",
+   "action": "recalibrate",
+   "from": "0.05",
+   "to": null,
+   "why": "The path from the gears to the nozzle is another length.",
+   "file": "printer.cfg",
+   "line": 282,
+   "part": "WristWatch G2 extruder",
+   "known": "derived",
+   "how": "Pressure advance depends on the filament between gears and nozzle.",
+   "step": "Print a pressure advance test."
+  },
+  {
+   "section": "stepper_y",
+   "option": "position_max",
+   "action": "check",
+   "from": "350",
+   "to": null,
+   "why": "The nozzle sits 0.45 mm further back than on a Stealthburner, so Y 0 lands 0.45 mm further back too.",
+   "file": "printer.cfg",
+   "line": 121,
+   "part": "A4T cowling for Bambu-style hotends, Orbiter 2 spacing, CW2/Tap",
+   "known": "derived",
+   "how": "Distance from the nozzle to the carriage face: 14.15 mm here, 14.6 mm on a Stealthburner.",
+   "step": ""
+  },
+  {
+   "section": "neopixel sb_leds",
+   "option": "chain_count",
+   "action": "check",
+   "from": "3",
+   "to": null,
+   "why": "Still three lights, but in another order: the A4T guide starts with the status light nearest the connector, then the nozzle lights.",
+   "file": "printer.cfg",
+   "line": 439,
+   "part": "A4T cowling for Bambu-style hotends, Orbiter 2 spacing, CW2/Tap",
+   "known": "published",
+   "link": "https://github.com/Armchair-Heavy-Industries/A4T/blob/d675d3518c5a6213bb0d9dcc7380bbf9342066df/README.md?plain=1#L126",
+   "step": ""
+  },
+  {
+   "section": "extruder",
+   "option": "max_temp",
+   "action": "check",
+   "from": "270",
+   "to": null,
+   "why": "The rated temperature of the clone isn't known.",
+   "file": "printer.cfg",
+   "line": 274,
+   "part": "Bambu-style hotend (unknown maker)",
+   "known": "guess",
+   "check": "Find the hotend's rating.",
+   "step": ""
+  },
+  {
+   "section": "extruder",
+   "option": "dir_pin",
+   "action": "check",
+   "from": "!EBBCan:PD1",
+   "to": null,
+   "why": "The filament may run past the drive gear on the other side.",
+   "file": "printer.cfg",
+   "line": 248,
+   "part": "WristWatch G2 extruder",
+   "known": "guess",
+   "check": "Heat the nozzle, extrude 10 mm and see which way the filament goes. If it's backward, add or remove the ! in dir_pin.",
+   "step": ""
+  }
+ ],
+ "clearance": null,
+ "check_by_hand": [
+  "Compare the clone's screw spacing and heat-sink height with a real Bambu hotend before printing: four side screws, 6.85 mm apart vertically.",
+  "Measure the thickness first: A4T warns that GDStime 2510 fans measure about 10.4 mm.",
+  "Find the order, or photograph the hotend beside a ruler: overall length, screw holes and heat-sink height.",
+  "Flash the new board, then read its number with canbus_query.py.",
+  "Run ACCELEROMETER_QUERY with the printer still: the Z value must be near 9,800 and the other two near 0.",
+  "Find the hotend's rating.",
+  "Heat the nozzle, extrude 10 mm and see which way the filament goes. If it's backward, add or remove the ! in dir_pin."
+ ],
+ "changes": {
+  "lines": [
+   "Print 7 parts, about 239 g of filament.",
+   "Buy: 1 × Bambu-style hotend (unknown maker), 1 × 25 x 10 mm axial fan, 24 V, 2 × GDStime 4010 blower, 12,000 rpm, 24 V, 1 × BTT EBB36 CAN V1.2, plus screws.",
+   "Reuse: Three small Neopixel boards.",
+   "Toolhead about 87 g heavier (284 to 370 g), of the parts whose mass is known.",
+   "Not weighed: before: Clockwork 2 extruder, BTT EBB SB2209 CAN V1.0; after: BTT EBB36 CAN V1.2.",
+   "The nozzle sits 0.45 mm further back and 2.30 mm higher on the carriage.",
+   "printer.cfg: 6 lines or sections change, 4 values to calibrate again."
+  ],
+  "mass": {
+   "before_g": 283.5,
+   "after_g": 370.5,
+   "delta_g": 87.0,
+   "known": "guess",
+   "without_before": [
+    "Clockwork 2 extruder",
+    "BTT EBB SB2209 CAN V1.0"
+   ],
+   "without_after": [
+    "BTT EBB36 CAN V1.2"
+   ]
+  },
+  "nozzle": {
+   "move": [
+    0.0,
+    0.45,
+    2.3
+   ],
+   "known": "derived",
+   "check": "Assumes the hotend's printhead puts the nozzle where Voron's does. Measure both toolheads from the Tap's lower screws to the nozzle tip."
+  }
+ }
+}

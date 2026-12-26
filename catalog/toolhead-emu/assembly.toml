@@ -1,0 +1,160 @@
+# The planned toolhead of SIM ten-color. Written by emu/make_toolhead.py from the parts
+# catalog; change printers/ten-color/parts.toml or catalog/parts/, not this. The origin is
+# the nozzle's tip; X right, Y back, Z up, in mm.
+#
+# The hotend, fans and lights are those of catalog/toolhead-a4t/. The hotend and the two
+# part fans are stand-ins: don't measure from them.
+
+name = "toolhead-emu"
+
+[[use]]
+source = "emu-xol2"
+group = "carriage"
+move = [0.0, 21.61, 0.3]
+drop = ["*Belt*", "*MGN12H*", "*Klicky*", "*proble_cable*"]
+part_id = "xol-carriage-v2"
+[use.finish]
+"MGN|rail" = "steel"
+"." = "printed_main"
+
+[[use]]
+source = "emu-a4t-cowling-bambu-o2-xol"
+group = "printhead"
+move = [0.0, -31.85, 43.5]
+rotate = [[1, 0, 0], [0, 0, 1], [0, -1, 0]]
+pick = ["*A4T Cowling*"]
+part_id = "a4t-cowling-bambu-o2-xol"
+[use.finish]
+"." = "printed_main"
+
+[[use]]
+source = "emu-a4t-crossbow-holder-wwg2"
+group = "cutter"
+move = [0.0, 0.0, 75.0]
+rotate = [[-1, 0, 0], [0, 1, 0], [0, 0, -1]]
+part_id = "a4t-crossbow-holder-wwg2"
+[use.finish]
+"." = "printed_main"
+
+[[use]]
+source = "emu-crossbow"
+group = "cutter"
+move = [0.0, 0.0, 66.0]
+part_id = "crossbow"
+[use.finish]
+"blade|Blade" = "steel"
+"." = "aluminum"
+
+[[use]]
+source = "emu-wwg2"
+group = "extruder"
+move = [94.31, 8.04, 93.8]
+pick = ["*Front_Body*/Front_Body_HS*", "*Rear_Plate*", "*Tension_Arm*", "*G2 Motor and Shaft*", "*Spring Assembly*", "*Galileo Module*"]
+drop = ["*Tension_Arm_with_support*", "*XOL2*", "*ECAS*"]
+part_id = "wristwatch-g2"
+[use.finish]
+"Motor|Shaft|Gear|gear" = "steel"
+"Tension" = "printed_accent"
+"." = "printed_main"
+
+[[use]]
+source = "emu-wwg2"
+group = "extruder"
+move = [94.31, 8.04, 93.8]
+pick = ["*EBB36*/SHT36 Mount*/SOLID*"]
+part_id = "a4t-board-mount-wwg2"
+[use.finish]
+"." = "printed_main"
+
+[[use]]
+source = "emu-ebb"
+group = "extruder"
+move = [17.58, 49.74, 78.24]
+rotate = [[-1, 0, 0], [0, 0, 1], [0, 1, 0]]
+drop = ["*/CP1/*", "*/CP2/*"]
+part_id = "ebb36-v12"
+merge = "EBB36"
+
+[[use]]
+source = "a4t"
+file = "A4T HE Duct - Bambulab.step"
+group = "printhead/a4t"
+rotate = [[1, 0, 0], [0, 0, 1], [0, -1, 0]]
+move = [0.0, -31.85, 43.5]
+finish = { "." = "printed_main" }
+
+[[use]]
+source = "made"
+file = "bambu-hotend"
+group = "printhead/hotend"
+move = [0.0, 0.0, 0.0]
+finish = { "Heat sink" = "aluminum_black", "Heat break" = "steel", "Heater" = "silicone", "Nozzle" = "steel" }
+note = "Stand-in: a plain Bambu-style hotend"
+
+[[use]]
+source = "a4tv2"
+file = "A4Tv2_assembly/A4Tv2_assembly.step"
+group = "printhead/a4t"
+pick = ["fans <1>/Hotend_Fan <1>/HEF_high <1>/2510 Fan"]
+move = [0.0, 0.0, 55.0]
+finish = { "." = "plastic_black" }
+rename = { "impeller" = "2510 hotend fan impeller", "frame" = "2510 hotend fan frame" }
+carve = { "2510 Fan" = { "name" = "impeller", "axis" = "y", "center" = [0.0, 32.5], "radius" = 11.8, "between" = [-28.3, -20.2] } }
+
+[[use]]
+source = "made"
+file = "blower-4010"
+group = "printhead/a4t/right"
+tag = "right"
+rotate = [[0.17365, 0, 0.98481], [0.98481, 0, -0.17365], [0, 1, 0]]
+move = [20.09, -9.15, 38.7]
+finish = { "." = "plastic_black" }
+note = "Stand-in drawn from the size of a 4010 blower"
+
+[[use]]
+source = "made"
+file = "blower-4010"
+group = "printhead/a4t/left"
+tag = "left"
+rotate = [[0.17365, 0, -0.98481], [-0.98481, 0, -0.17365], [0, 1, 0]]
+move = [-20.09, -9.15, 38.7]
+finish = { "." = "plastic_black" }
+note = "Stand-in drawn from the size of a 4010 blower"
+
+[[use]]
+source = "a4tv2"
+file = "A4Tv2_assembly/A4Tv2_assembly.step"
+group = "printhead/a4t/logo_light"
+pick = ["LED_high <1>/LED_Carrier", "LED_high <1>/rgbw_led_pcb"]
+move = [0.0, 0.4, 66.49]
+finish = { "LED_Carrier" = "printed_main", "rgbw_led_pcb" = "pcb" }
+
+[[use]]
+source = "made"
+file = "plate 10x11.4x2.9"
+group = "printhead/a4t/logo_light"
+rotate = [[1, 0, 0], [0, 0, -1], [0, 1, 0]]
+move = [0.0, -27.9, 53.29]
+finish = { "." = "printed_clear" }
+rename = { "." = "LED diffuser" }
+note = "Stand-in: A4T's diffuser isn't among the files here"
+
+[[use]]
+source = "a4tv2"
+file = "A4Tv2_assembly/A4Tv2_assembly.step"
+group = "printhead/a4t/nozzle_light_right"
+tag = "right"
+pick = ["LED_high <1>/rgbw_led_pcb"]
+rotate = [[-0.26742, 0.25, -0.93058], [-0.32345, -0.93301, -0.1577], [-0.90767, 0.25882, 0.33037]]
+move = [7.831, -50.628, 20.602]
+finish = { "." = "pcb" }
+
+[[use]]
+source = "a4tv2"
+file = "A4Tv2_assembly/A4Tv2_assembly.step"
+group = "printhead/a4t/nozzle_light_left"
+tag = "left"
+pick = ["LED_high <1>/rgbw_led_pcb"]
+rotate = [[0.26742, -0.25, -0.93058], [-0.32345, -0.93301, 0.1577], [-0.90767, 0.25882, -0.33037]]
+move = [-32.65, -46.422, 11.791]
+finish = { "." = "pcb" }

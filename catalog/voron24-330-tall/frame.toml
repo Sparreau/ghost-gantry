@@ -1,0 +1,13 @@
+# A made-up tall machine, 330 x 330 x 470, for SIM ten-color.
+# How sure we are, and what to measure: ../voron24/NOTES.md
+
+assembly = "../voron24/assembly.toml"
+machine = "../voron24/machine.toml"
+name = "voron24-330-tall"
+size = "330-tall"
+printers = ["ten-color"]
+# Millimeters more than the published 250, in x, y and z.
+grow = [80, 80, 250]
+# Build space. The uprights are worked out: 30 mm more nominal height than usable, as on the 330 and the 200.
+build = [330, 330, 470]
+skirts = "350"

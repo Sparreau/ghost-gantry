@@ -1,0 +1,126 @@
+# What the parts of Voron's own toolhead are, for tools/cad/structure.py. Same rules as
+# ../voron24/machine.toml; patterns look in this folder's assembly.
+
+# The belts are clamped in this part of Tap, which slides along X. Its sides are where they enter.
+belt_clamp = "Tap_Center_6mm_rods"
+# The nozzle's tip from the model's origin: see assembly.toml.
+nozzle = [0, 0, -0.49]
+
+# One CAN cable to the board instead of the X and Y chains, as Clockwork 2's cable anchor in this file has it.
+without = ["chains/x_chain", "chains/y_chain", "x_beam/x_chain_end", "x_beam/y_chain_end", "gantry/y_chain_end", "tap_moving_x_chain_end"]
+without_chains = ["x_chain", "y_chain"]
+
+[[chain]]
+id = "umbilical"
+kind = "cable"
+width = 7
+# Out of the top of the Z chain, over to the top of the cable anchor. `slack` is its length compared
+# with the farthest corner's distance. All three are guesses.
+from = { body = "gantry", beside = "z_chain", offset = [1, 6, 14], dir = [0, 0, 1] }
+to = { body = "toolhead", at = [-1.1, 47.9, 158], dir = [0, 0, 1] }
+slack = 1.25
+
+[[rail]]
+id = "tap_rail"
+body = "x_carriage"
+size = "MGN9"
+part = 'MGN9:1/SOLID$'
+carriage = "tap_block"
+rides = "toolhead"
+block = 'MGN9:1/MGN9H'
+
+# ---- Fans. `stream` is the name in the printer's Klipper config ----
+
+[[fan]]
+id = "part_fan"
+stream = "fan"
+kind = "blower"
+body = "toolhead"
+parts = '5015 Fan:1/turbine'
+axis = [0, -1, 0]
+max_rpm = 6500
+[[fan]]
+id = "hotend_fan"
+body = "toolhead"
+parts = '4010 Axial Fan:1/impeller'
+axis = [0, -1, 0]
+max_rpm = 7000
+
+# ---- Lights: sb_leds is a chain of three: the logo, then the two at the nozzle ----
+
+[[light]]
+stream = "sb_leds"
+index = 0
+body = "toolhead"
+part = 'Logo_Led:1/rgbw_led_pcb:1'
+area = [24, 26] # the white LED's own back, mm2
+thick = 1.6
+size = [5, 5]
+lit = ['Logo_Led:1/LED_Diffuser:1']
+[[light]]
+stream = "sb_leds"
+index = 1
+body = "toolhead"
+part = 'LEDs:1/rgbw_led_pcb:3'
+area = [24, 26]
+thick = 1.6
+size = [5, 5]
+[[light]]
+stream = "sb_leds"
+index = 2
+body = "toolhead"
+part = 'LEDs:1/rgbw_led_pcb:2'
+area = [24, 26]
+thick = 1.6
+size = [5, 5]
+
+[[hot]]
+stream = "extruder"
+part = "nozzle"
+body = "toolhead"
+parts = 'Hotend:1/.*/Nozzle$'
+[[hot]]
+stream = "extruder"
+part = "heater"
+body = "toolhead"
+parts = 'Hotend:1/.*/Heater$'
+
+# ---- Clockwork 2: 10 teeth on the motor, 50 on the shaft. The shaft turns the drive gear, which turns the
+# idler gear across the filament. Seen from the front the motor turns clockwise to push filament down, so the
+# drive gear, on the filament's right, turns the other way.
+
+[[motor]]
+id = "extruder"
+body = "toolhead"
+parts = 'NEMA14 Pancake Stepper Body:1/Extruder motor'
+axis = [0, -1, 0]
+turns = -1
+
+[[wheel]]
+id = "motor_gear"
+kind = "gear"
+body = "toolhead"
+shaft = "extruder"
+module = 0.5
+teeth = 10
+parts = 'NEMA14 Pancake Stepper Body:1/10T motor gear'
+axis = [0, -1, 0]
+[[wheel]]
+id = "shaft_gear"
+kind = "gear"
+body = "toolhead"
+shaft = "drive"
+meshes_with = "motor_gear"
+module = 0.5
+teeth = 50
+parts = 'Driveshaft Assembly.*/Shaft-assembly'
+axis = [0, -1, 0]
+with = ['Driveshaft Assembly.*/Direct_Drivegear', 'Driveshaft Assembly.*/DIN 913']
+[[wheel]]
+id = "idler_gear"
+kind = "gear"
+body = "toolhead"
+meshes_with = "shaft_gear"
+module = 0.5
+parts = 'Direct_Drivegear_without_setscrew.*/Part36'
+axis = [0, -1, 0]

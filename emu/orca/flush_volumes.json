@@ -1,0 +1,17 @@
+{
+  "note": "OrcaSlicer 2.5.4's own flush volumes in mm3, from the color in the row to the color in the column, for SIM ten-color's sample colors. A formula, not measurements. Its FlushVolCalc.cpp (74449c731f) was compiled and run; the printer's own minimum is 0.",
+  "colors": ["161618", "f4f4f0", "c4161c", "f5c400", "1f4fa8", "1e8a3c", "f26a1b", "8a8d91", "6a3ba0", "0f9aa0"],
+  "names": ["Black", "White", "Red", "Yellow", "Blue", "Green", "Orange", "Gray", "Purple", "Teal"],
+  "mm3": [
+    [0, 509, 297, 561, 267, 298, 452, 329, 264, 354],
+    [72, 0, 187, 226, 160, 126, 209, 60, 126, 157],
+    [82, 514, 0, 430, 159, 302, 261, 329, 214, 372],
+    [122, 353, 190, 0, 194, 172, 105, 168, 188, 182],
+    [74, 495, 266, 516, 0, 217, 423, 294, 132, 201],
+    [70, 436, 163, 445, 146, 0, 355, 226, 139, 151],
+    [109, 430, 93, 244, 184, 162, 0, 211, 177, 172],
+    [60, 301, 172, 349, 128, 103, 189, 0, 97, 130],
+    [73, 457, 167, 499, 95, 214, 377, 250, 0, 238],
+    [80, 432, 172, 447, 86, 96, 344, 210, 149, 0]
+  ]
+}

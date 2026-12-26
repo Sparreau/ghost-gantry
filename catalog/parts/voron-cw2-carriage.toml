@@ -1,0 +1,29 @@
+id = "voron-cw2-carriage"
+name = "Voron Clockwork 2 carriage"
+kind = "carriage"
+made = "printed"
+source = "stealthburner"
+about = "The standard carriage for an inductive or Klicky-style probe."
+mass = { g = 45, known = "derived", how = "The two printed halves are 51.2 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill" }
+
+[cad]
+file = "stealthburner-cw2.5/Stealthburner_CW2.5_Assembly.step"
+only = ["SW_Carriage", "X_Carriage_Hardware"]
+origin = [0, 28.9, 50.9]
+
+[[mounts_to]]
+mount = "mgn12h"
+known = "derived"
+how = "Placement in the Voron 2.4 r2 model."
+
+[[offers]]
+mount = "cw2-tap-face"
+at = [0, -14.3, -31.6]
+known = "derived"
+how = "Lower inserts and rail block in the Voron 2.4 r2 model."
+
+[[needs]]
+what = "A probe: this carriage has none"
+tag = "probe"
+known = "derived"
+how = "The nozzle doesn't move on this carriage, unlike Tap."

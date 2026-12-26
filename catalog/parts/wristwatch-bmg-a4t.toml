@@ -1,0 +1,133 @@
+id = "wristwatch-bmg-a4t"
+name = "WristWatch BMG for A4T, two filament sensors"
+kind = "extruder"
+made = "printed"
+source = "a4t"
+tags = ["front-extruder"]
+about = "A4T's own version: Sherpa Mini spacing, tuned for RIDGA v2 gears. This body has a filament sensor before and after the gears."
+mass = { g = 120, known = "derived", how = "20 g of printed parts from CAD, a 92 g motor like the Galileo 2's and 8 g of gears", check = "Weigh the motor you buy: pancake motors run from 70 to 95 g." }
+
+[cad]
+file = "a4t/A4T - WWBMG - Main_Body [Sherpa-Mini spacing].step"
+note = "Loose parts: not placed yet."
+
+[[mounts_to]]
+mount = "extruder-sherpa-mini"
+known = "published"
+link = "a4t:STL/WW-BMG for A4T/README.md#L4"
+
+[[offers]]
+mount = "motor-back-wwbmg"
+at = [0, 0, 0]
+known = "published"
+link = "a4t:README.md#L147"
+
+[[offers]]
+mount = "filament-sensor-spot"
+max = 2
+known = "published"
+link = "a4t:STL/WW-BMG for A4T/README.md#L45"
+
+[[buys]]
+item = "Round 36 mm NEMA 14 motor with a 10-tooth gear"
+qty = 1
+known = "published"
+link = "wwbmg:Wristwatch_Extruder_BMG/README.md#L23"
+
+[[buys]]
+item = "Bondtech RIDGA v2 or BMG gear set"
+qty = 1
+known = "published"
+link = "a4t:STL/WW-BMG for A4T/README.md#L26"
+
+[[hardware]]
+item = "M3x25 BHCS"
+qty = 1
+known = "published"
+link = "a4t:STL/WW-BMG for A4T/README.md#L24"
+
+[[hardware]]
+item = "M3 square nut (DIN 562)"
+qty = 2
+known = "published"
+link = "a4t:STL/WW-BMG for A4T/README.md#L25"
+
+[[hardware]]
+item = "M3x16 SHCS"
+qty = 1
+known = "published"
+link = "a4t:STL/WW-BMG for A4T/README.md#L27"
+
+[[hardware]]
+item = "M3x12 SHCS"
+qty = 1
+known = "published"
+link = "a4t:STL/WW-BMG for A4T/README.md#L28"
+
+[[hardware]]
+item = "ECAS 4 mm coupler"
+qty = 1
+known = "published"
+link = "a4t:STL/WW-BMG for A4T/README.md#L29"
+
+[[hardware]]
+item = "D2F microswitch"
+qty = 2
+known = "published"
+link = "a4t:STL/WW-BMG for A4T/README.md#L46"
+
+[[hardware]]
+item = "Magnet 6 x 3 mm or MR63ZZ bearing"
+qty = 2
+known = "published"
+link = "a4t:STL/WW-BMG for A4T/README.md#L47"
+
+[[hardware]]
+item = "M2x10 self-tapping screw"
+qty = 4
+known = "published"
+link = "a4t:STL/WW-BMG for A4T/README.md#L49"
+
+[[config]]
+section = "extruder"
+option = "gear_ratio"
+value = "50:10"
+action = "set"
+why = "A 10-tooth motor gear drives BMG's 50-tooth gear."
+known = "derived"
+how = "Tooth counts in the parts list and in the CAD's part names."
+
+[[config]]
+section = "extruder"
+option = "rotation_distance"
+value = 22.6789511
+action = "set"
+why = "Other gears than Galileo 2: with the old value and the new gear ratio, only about half the filament would come out. This is a starting value, so calibrate."
+known = "derived"
+how = "Voron's published starting value for 5 mm Bondtech drive gears at 50:10, the BMG set."
+link = "voron2:firmware/klipper_configurations/Octopus/Voron2_Octopus_Config.cfg#L241"
+check = "Measure 100 mm of filament before printing."
+
+[[config]]
+section = "tmc2209 extruder"
+option = "run_current"
+action = "check"
+why = "Another motor."
+known = "guess"
+check = "Set it from the motor's datasheet."
+
+[[config]]
+section = "extruder"
+option = "pressure_advance"
+action = "recalibrate"
+why = "Other gears and another path to the nozzle."
+known = "derived"
+how = "Pressure advance depends on the filament between gears and nozzle."
+
+[[config]]
+section = "extruder"
+option = "dir_pin"
+action = "check"
+why = "The motor may have to turn the other way."
+known = "guess"
+check = "Heat the nozzle, extrude 10 mm and see which way the filament goes."

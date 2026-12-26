@@ -1,0 +1,13 @@
+# 330 x 330 x 300, a size between Voron's 300 and 350 that some kits have.
+# How sure we are, and what to measure: ../voron24/NOTES.md
+
+assembly = "../voron24/assembly.toml"
+machine = "../voron24/machine.toml"
+name = "voron24-330"
+size = "330"
+printers = []
+# Millimeters more than the published 250, in x, y and z.
+grow = [80, 80, 80]
+# Build space.
+build = [330, 330, 300]
+skirts = "350"

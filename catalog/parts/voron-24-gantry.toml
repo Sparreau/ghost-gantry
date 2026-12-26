@@ -1,0 +1,46 @@
+id = "voron-24-gantry"
+name = "Voron 2.4 gantry"
+kind = "gantry"
+made = "assembly"
+source = "voron2"
+about = "The X and Y extrusions and rails, the XY joints, the AB drives and the Z joints. The front idlers are separate parts."
+mass = { known = "guess", check = "Weigh the gantry, or skip: only the toolhead's mass changes here." }
+
+[options]
+size = { choices = [250, 300, 330, 350], about = "Bed size in millimeters." }
+
+[cad]
+file = "voron-2.4r2/unpacked/Voron_2.4r2_Assembly.step"
+only = ["/Gantry/"]
+skip = ["/X Carriage/", "/Front Idlers/", "/MGN12H", "Cable Chain", "Cable_Chain", "Chain Anchor"]
+origin = [0, 0, 0]
+size = 250
+
+[[mounts_to]]
+mount = "gantry-24"
+known = "derived"
+how = "Same coordinates in the Voron 2.4 r2 model."
+
+[[offers]]
+mount = "mgn12h"
+at = [127, 160, 77.91]
+known = "derived"
+how = "The block's front face in the Voron 2.4 r2 model, drawn mid-travel."
+
+[[offers]]
+mount = "front-idler-24-left"
+at = [-68, -8, 78]
+known = "derived"
+how = "Front end of the left Y extrusion in the Voron 2.4 r2 model."
+
+[[offers]]
+mount = "front-idler-24-right"
+at = [322, -8, 78]
+grows = ["x"]
+known = "derived"
+how = "Front end of the right Y extrusion in the Voron 2.4 r2 model, 250 size. It moves right by the difference in size."
+
+[[offers]]
+mount = "depressor-24"
+known = "published"
+link = "crossbow:STL/README.md"

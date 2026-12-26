@@ -1,0 +1,81 @@
+# A simulated printer: the real Klipper host, Moonraker and Mainsail. Every DW_ variable comes from
+# `printers/<name>/host.toml` by way of `host/printer.py`, so several printers can run at once.
+#
+# Started by `host/sim.py up`, which prepares the config first and adds the file for the board:
+#   compose.simd.yml  `simd`, the simulated boards and machine
+#   compose.tiny.yml  a bare stand-in board, to test everything here without `simd`
+#
+# What a board container needs (see compose.simd.yml):
+#   network_mode "service:net"  reaches Moonraker, and pages reach it, on the shared network
+#   volume run at /run/dw       where it links its serial ports: mcu, mcu-<name>, and makes its CAN
+#                               buses, as sockets: can0
+#   volume pts at /dev/pts      so a serial port it opens also exists in Klipper's container
+name: gg-${DW_ID:?start this with host/sim.py up}
+
+services:
+  # Holds the shared network, so Klipper or the board can restart without losing it.
+  net:
+    container_name: gg-${DW_ID}-net
+    image: alpine:3.22
+    hostname: SIM-${DW_PRINTER}
+    init: true
+    cap_drop: [ALL]
+    command: ["sleep", "infinity"]
+    ports:
+      - "127.0.0.1:${DW_MOONRAKER_PORT}:7125"
+    networks:
+      default:
+        ipv4_address: ${DW_NET_IP}
+
+  host:
+    container_name: gg-${DW_ID}-host
+    image: gg-${DW_ID}-host
+    build:
+      context: .
+      target: host
+      args:
+        KLIPPER_COMMIT: ${KLIPPER_COMMIT}
+        MOONRAKER_COMMIT: ${MOONRAKER_COMMIT}
+    labels:
+      gg.prepared: ${DW_PREPARED}
+    init: true
+    network_mode: "service:net"
+    depends_on: [net]
+    volumes:
+      - type: bind
+        source: ${DW_PREPARED:?start this with host/sim.py up}
+        target: /prepared
+        read_only: true
+      - run:/run/dw
+      - pts:/dev/pts
+
+  mainsail:
+    container_name: gg-${DW_ID}-mainsail
+    image: gg-${DW_ID}-mainsail
+    build: mainsail
+    environment:
+      DW_MOONRAKER: ${DW_NET_IP}:7125
+    init: true
+    depends_on: [net]
+    ports:
+      - "127.0.0.1:${DW_MAINSAIL_PORT}:80"
+    networks:
+      default:
+        ipv4_address: ${DW_MAINSAIL_IP}
+
+networks:
+  default:
+    name: gg-${DW_ID}
+    ipam:
+      config:
+        - subnet: ${DW_SUBNET}
+          gateway: ${DW_GATEWAY}
+
+volumes:
+  run:
+    name: gg-${DW_ID}-run
+    driver_opts: {type: tmpfs, device: tmpfs}
+  # One set of pseudo-terminals for both containers. Mode and group match a real serial port.
+  pts:
+    name: gg-${DW_ID}-pts
+    driver_opts: {type: devpts, device: devpts, o: "newinstance,ptmxmode=0666,mode=0660,gid=5"}

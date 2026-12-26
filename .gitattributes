@@ -1,0 +1,14 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+
+# Pictures, models and room files are plain git files. This repo doesn't use Git LFS.
+*.png binary
+*.jpg binary
+*.webp binary
+*.glb binary
+*.ktx2 binary
+*.hdr binary
+*.exr binary
+
+# Printer config is kept byte for byte.
+printers/*/config/** -text

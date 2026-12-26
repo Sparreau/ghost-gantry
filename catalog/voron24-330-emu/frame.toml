@@ -1,0 +1,10 @@
+# SIM ten-color, the ten-color design: the tall frame with the planned toolhead (A4T, WristWatch G2,
+# EBB36 and Crossbow on a Xol carriage). The same frame .glb as ../voron24-330-tall.
+
+like = "../voron24-330-tall/frame.toml"
+name = "voron24-330-emu"
+printers = ["ten-color"]
+toolhead = "../toolhead-emu/assembly.toml"
+swap = ["../front-idlers-bfi/assembly.toml"]
+# What this printer's own config calls them.
+streams = { controller_fan = "electronics_fan", controller_fan2 = "electronics_fan", part_fan = "fan", sb_leds = "a4t_leds" }

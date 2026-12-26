@@ -1,0 +1,128 @@
+# Lengths to check every frame against, read by tools/cad/check_size.py. `part` is a pattern on the CAD
+# path. `mm` lists the part's sides, longest first; the ones that don't matter are left out.
+#
+# Voron's drawings and a kit shop's parts lists give the 250, 300 and 350. They step by exactly 50 mm
+# in every part, so 200 and 330 take the same steps; nobody publishes those two. The tall frame is the
+# 330 with 170 mm more height, worked out for 470 mm.
+
+published = ["250", "350"]
+
+[sources]
+drawings = "https://github.com/VoronDesign/Voron-2/tree/Voron2.4/Drawing_DXFs/Panels"
+parts_list_250 = "https://www.onetwo3d.co.uk/voron-bill-of-material/voron-2-4-250mm-bill-of-material/"
+parts_list_300 = "https://www.onetwo3d.co.uk/voron-bill-of-material/voron-2-4-300mm-bill-of-material/"
+parts_list_350 = "https://www.onetwo3d.co.uk/voron-bill-of-material/voron-2-4-350mm-bill-of-material/"
+
+[[size]]
+what = "Side panels"
+part = "Side Panel[^/]*/SOLID$"
+count = 2
+mm = { "200" = [353, 333], "250" = [403, 383], "330" = [483, 463], "330-tall" = [653, 463], "350" = [503, 483] }
+from = "drawings Side; parts lists"
+cad_bigger = 1 # Voron's CAD draws these 1 mm bigger than its own drawings, on the 250 too
+
+[[size]]
+what = "Top panel"
+part = "Top Panel[^/]*/SOLID$"
+count = 1
+mm = { "200" = [333, 333], "250" = [383, 383], "330" = [463, 463], "330-tall" = [463, 463], "350" = [483, 483] }
+from = "drawings Top; parts lists"
+cad_bigger = 1
+
+[[size]]
+what = "Back panel"
+part = "Rear Panel:1/SOLID$"
+count = 1
+mm = { "200" = [353, 333], "250" = [403, 383], "330" = [483, 463], "330-tall" = [653, 463], "350" = [503, 483] }
+from = "drawings Back; parts lists"
+
+[[size]]
+what = "Bottom panel"
+part = "Bottom Panel:1/Panel:1$"
+count = 1
+mm = { "200" = [319.2, 319.2], "250" = [369.2, 369.2], "330" = [449.2, 449.2], "330-tall" = [449.2, 449.2], "350" = [469.2, 469.2] }
+from = "drawings Bottom; parts lists"
+
+[[size]]
+what = "Deck panel"
+part = "Deck Panel"
+count = 1
+mm = { "200" = [319, 319], "250" = [369, 369], "330" = [449, 449], "330-tall" = [449, 449], "350" = [469, 469] }
+from = "drawings Deck; parts lists"
+
+[[size]]
+what = "Doors"
+part = "Front Door (Left|Right):1/SOLID$"
+count = 2
+mm = { "200" = [353, 166.5], "250" = [403, 191.5], "330" = [483, 231.5], "330-tall" = [653, 231.5], "350" = [503, 241.5] }
+from = "drawings Door; parts lists"
+
+[[size]]
+what = "Bed plate"
+part = "MIC6"
+count = 1
+mm = { "200" = [204, 204], "250" = [254, 254], "330" = [334, 334], "330-tall" = [334, 334], "350" = [355, 355] }
+from = "Voron's CAD of both plates; parts lists say 10 x 10 and 14 x 14 inches"
+
+[[size]]
+what = "Z rails, MGN9"
+part = "Verticals.*MGN9 - 300mm[^/]*/SOLID$"
+count = 4
+mm = { "200" = [250], "250" = [300], "330" = [380], "330-tall" = [550], "350" = [400] }
+from = "parts lists"
+
+[[size]]
+what = "Y rails, MGN9"
+part = "Gantry.*MGN9 - 300mm[^/]*/SOLID$"
+count = 2
+mm = { "200" = [250], "250" = [300], "330" = [380], "330-tall" = [380], "350" = [400] }
+from = "parts lists"
+
+[[size]]
+what = "X rail, MGN12"
+part = "MGN12 rail[^/]*/SOLID$"
+count = 1
+mm = { "200" = [250], "250" = [300], "330" = [380], "330-tall" = [380], "350" = [400] }
+from = "parts lists"
+
+[[size]]
+what = "Frame extrusions between the corners"
+part = "Frame:1/.*HFSB5-2020-370[^/]*/SOLID$"
+count = 10
+mm = { "200" = [320], "250" = [370], "330" = [450], "330-tall" = [450], "350" = [470] }
+from = "parts lists"
+
+[[size]]
+what = "Uprights"
+part = "Verticals Extrusions:1/HFSB5-2020-430[^/]*/SOLID$"
+count = 4
+mm = { "200" = [380], "250" = [430], "330" = [510], "330-tall" = [680], "350" = [530] }
+from = "parts lists"
+
+[[size]]
+what = "Gantry Y extrusions"
+part = "Gantry Extrusions:1/HFSB5-2020-350[^/]*/SOLID$"
+count = 2
+mm = { "200" = [300], "250" = [350], "330" = [430], "330-tall" = [430], "350" = [450] }
+from = "parts lists"
+
+[[size]]
+what = "X extrusion"
+part = "X Axis:1/HFSB5-20-330:1/SOLID$"
+count = 1
+mm = { "200" = [280], "250" = [330], "330" = [410], "330-tall" = [410], "350" = [430] }
+from = "parts lists"
+
+[[size]]
+what = "Gantry rear extrusion"
+part = "Gantry Extrusions:1/HFSB5-2020-240:1/SOLID$"
+count = 1
+mm = { "200" = [190], "250" = [240], "330" = [320], "330-tall" = [320], "350" = [340] }
+from = "parts lists"
+
+[[size]]
+what = "DIN rails"
+part = "DIN3 Rail"
+count = 2
+mm = { "200" = [320], "250" = [370], "330" = [450], "330-tall" = [450], "350" = [470] }
+from = "the CAD; the parts lists say 5 mm less"

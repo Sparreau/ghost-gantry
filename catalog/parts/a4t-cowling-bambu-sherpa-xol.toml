@@ -1,0 +1,157 @@
+id = "a4t-cowling-bambu-sherpa-xol"
+name = "A4T cowling for Bambu-style hotends, Sherpa Mini spacing, Xol"
+kind = "toolhead-body"
+made = "printed"
+source = "a4t"
+tags = ["a4t", "a4t1"]
+about = "Compact toolhead with two 4010 blowers in the body."
+mass = { g = 46.6, known = "derived", how = "51.89 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill" }
+
+[cad]
+file = "a4t/A4T Cowling - Bambulab [xol-carriage].step"
+only = ["A4T Cowling"]
+axes = "x z -y"
+origin = [0, 26.5, 46]
+
+[[mounts_to]]
+mount = "xol-face"
+known = "published"
+link = "a4t:README.md#L32"
+
+[[offers]]
+mount = "a4t1-seat-sherpa-xol"
+at = [0, -14.15, 49]
+known = "derived"
+how = "Extruder screw holes and flat top in the cowling's CAD."
+
+[[offers]]
+mount = "extruder-sherpa-mini"
+at = [0, -14.15, 49]
+shares = "a4t1-seat-sherpa-xol"
+known = "published"
+link = "a4t:README.md#L149"
+
+[[offers]]
+mount = "a4t-hotend-bambu"
+at = [0, -14.15, 27.2]
+required = true
+known = "published"
+link = "a4t:README.md#L79"
+
+[[offers]]
+mount = "fan-4010-blower"
+max = 2
+required = true
+known = "published"
+link = "a4t:README.md#L74"
+
+[[offers]]
+mount = "fan-2510"
+required = true
+known = "published"
+link = "a4t:README.md#L75"
+
+[[offers]]
+mount = "a4t-hotend-duct"
+at = [0, 0, 0]
+required = true
+known = "published"
+link = "a4t:README.md#L133"
+
+[[offers]]
+mount = "leds-a4t"
+known = "published"
+link = "a4t:README.md#L76"
+
+[points]
+nozzle = { at = [0, -14.15, -17], known = "derived", how = "Nozzle tip in the A4Tv2 assembly (Dragon Ace and Chube hotends). A4T and A4Tv2 hold a Bambu hotend at the same height", check = "Measure the clone hotend from its screw holes to the nozzle tip." }
+
+[[prints]]
+file = "A4T LED Carrier, LED diffusers and filter"
+qty = 1
+known = "published"
+link = "a4t:README.md#L124"
+
+[[prints]]
+file = "A4T Backflow Inhibitor [x2]"
+qty = 1
+known = "published"
+link = "a4t:README.md#L135"
+
+[[hardware]]
+item = "M3 square nut (DIN 562)"
+qty = 4
+known = "published"
+link = "a4t:README.md#L69"
+
+[[hardware]]
+item = "M3x8 SHCS"
+qty = 3
+known = "published"
+link = "a4t:README.md#L70"
+
+[[hardware]]
+item = "M3x6 BHCS"
+qty = 2
+known = "published"
+link = "a4t:README.md#L71"
+
+[[hardware]]
+item = "M3x50 BHCS (button heads clear the bed better on a Tap)"
+qty = 2
+known = "published"
+link = "a4t:README.md#L72"
+
+[[conflicts]]
+with = ["stock-front-idler"]
+level = "collides"
+why = "The toolhead can hit the stock front idlers in the two front corners. Homing X with the toolhead at the front of Y is the usual way it happens."
+known = "published"
+link = "a4t:README.md#L51"
+check = "Move the toolhead to both front corners by hand, power off, before the first homing."
+
+[[conflicts]]
+with = ["honeybadger-9k"]
+level = "blocks"
+why = "HoneyBadger 9K 4010 blowers don't fit."
+known = "published"
+link = "a4t:README.md#L74"
+
+[[config]]
+section = "input_shaper"
+action = "recalibrate"
+why = "The toolhead's mass and stiffness change."
+known = "derived"
+how = "Resonance depends on the moving mass."
+
+[[config]]
+section = "extruder"
+option = "control"
+action = "recalibrate"
+why = "Another fan duct cools the heater block differently: run PID again."
+known = "derived"
+how = "The heater's losses change with the airflow around it."
+
+[[config]]
+section = "probe"
+option = "z_offset"
+action = "recalibrate"
+why = "The hotend has been taken out and put back at another height."
+known = "derived"
+how = "Tap's offset is measured with the nozzle in place."
+
+[[config]]
+section = "stepper_y"
+option = "position_max"
+action = "check"
+why = "The nozzle sits 0.45 mm further back than on a Stealthburner, so Y 0 lands 0.45 mm further back too."
+known = "derived"
+how = "Distance from the nozzle to the carriage face: 14.15 mm here, 14.6 mm on a Stealthburner."
+
+[[config]]
+section = "neopixel"
+option = "chain_count"
+action = "check"
+why = "Still three lights, but in another order: the A4T guide starts with the status light nearest the connector, then the nozzle lights."
+known = "published"
+link = "a4t:README.md#L126"

@@ -1,0 +1,35 @@
+/* The compare panel. Colors and buttons come from the page's own style (src/ui/style.css). */
+.compare { width: 292px; box-sizing: border-box; padding: 13px 15px 12px; background: var(--panel); border: 1px solid var(--edge); border-radius: 10px; backdrop-filter: blur(14px); display: grid; gap: 11px; }
+.compare header { display: flex; align-items: center; justify-content: space-between; }
+.compare h2 { margin: 0; font-size: 15px; font-weight: 600; }
+.compare header button { margin: -4px -8px -4px 0; padding: 4px 9px; }
+.compare .file { display: flex; align-items: center; gap: 10px; }
+.compare .file span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.compare .file span.none { color: var(--dim); white-space: normal; }
+.compare .file button { flex: none; }
+.compare .show { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 2px; border-radius: 8px; background: rgb(0 0 0 / .25); }
+.compare .show button { background: none; color: #cfccc6; padding: 5px 8px; }
+.compare .show button:hover { background: rgb(255 255 255 / .09); }
+.compare .show button[aria-pressed=true] { background: rgb(255 255 255 / .15); color: #fff; }
+.compare .legend { display: grid; gap: 3px; font-size: 11.5px; color: #cfccc6; font-variant-numeric: tabular-nums; }
+.compare .legend .ends { display: flex; justify-content: space-between; }
+.compare .legend .bar { height: 12px; border-radius: 3px; }
+.compare .legend .ticks { position: relative; height: 16px; }
+.compare .legend .ticks span { position: absolute; translate: -50% 0; }
+.compare .legend .ticks span::before { content: ''; position: absolute; left: 50%; top: -5px; height: 4px; border-left: 1px solid #cfccc6; }
+.compare .legend .rest { display: flex; align-items: center; gap: 7px; color: var(--dim); }
+.compare .legend .rest i { width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--edge); box-sizing: border-box; }
+.compare .result { margin: 0; overflow-wrap: anywhere; }
+.compare .result.bad { color: #f0a59c; }
+.compare .result.busy { color: var(--dim); }
+.compare .notes { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; color: #e9c98f; }
+.compare .pick { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 6px 10px; }
+.compare .pick label { color: var(--dim); }
+.compare .pick select { min-width: 0; padding: 4px 8px; }
+.compare details > summary { cursor: pointer; color: #cfccc6; }
+.compare .move { margin-top: 9px; display: grid; grid-template-columns: 1fr 1fr; gap: 7px 12px; }
+.compare .move label { display: grid; grid-template-columns: 1fr 72px; align-items: center; gap: 6px; color: var(--dim); }
+.compare .move input { font: inherit; color: inherit; width: 100%; box-sizing: border-box; background: rgb(0 0 0 / .28); border: 1px solid var(--edge); border-radius: 5px; padding: 4px 6px; color: var(--text); font-variant-numeric: tabular-nums; }
+.compare .move .actions { grid-column: 1 / -1; display: flex; gap: 6px; }
+.compare .move .actions button { padding: 5px 9px; }
+.compare .where { color: var(--dim); font-size: 12px; margin: 8px 0 0; }

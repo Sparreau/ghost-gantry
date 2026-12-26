@@ -1,0 +1,204 @@
+# Voron's own toolhead on a Tap, put together from published CAD: Stealthburner, Clockwork 2, a Revo Voron
+# hotend and a BTT EBB SB2209 CAN board. Read by tools/cad/step2glb.py.
+#
+# Axes: X right, Y back, Z up, in mm. The origin is a fixed point on the X carriage, the same as the
+# frames'. The nozzle tip is 0.49 mm under it: the Stealthburner files are drawn with the tip at 0, and
+# everything on Tap's moving half comes down 0.49 to meet Tap.
+#
+# How the moves were found (tools/cad/geometry.py lists holes and their axes):
+# - Tap: its two inserts at Z 18.81, two holes at 62.11 and two inserts at 70.43 match the
+#   Stealthburner's and its extruder's holes at 19.30, 62.60 and 70.92, all six 0.49 lower. Its
+#   back plate face (Y 19.69) meets the extruder's back face (Y 22.60), so it moves 2.91 back.
+#   That leaves 0.15 mm between Tap and the printhead's lower half, as on a CW2 carriage (0.2).
+#   Both halves of Tap keep the height they're drawn at, which is Tap at rest: the faces of its two
+#   pairs of magnets lie on each other (0.000 mm), and the sensor's flag is 0.45 mm past the middle of
+#   the sensor. The upper part is drawn 1.0 mm into the end of the rail and 1.9 mm into the belt
+#   covers. No real one can be, so Tap's file is off there, and those parts say nothing about rest.
+# - EBB SB2209: its two M3 holes at Y 6.08, Z 94.14 and Y 18.10, Z 106.92 match Clockwork 2's two board
+#   screws at Y 5.92, Z 94.13 and Y 17.90, Z 106.90 once it's 0.18 further forward. The CAD's board is 0.62 mm
+#   thick, a real one 1.6, so its outer face is what's lined up: 1.6 outside the spacer's face at X 16.79.
+# - EBB SB0000, the small board the fans plug into: its holes are 54.05 mm apart, as are the two
+#   screws that hold the 5015 fan (54.05), which puts it on the back of that fan, turned 32
+#   degrees. Its socket then lands 0.01 mm in height from the SB2209's plug, but 1.7 mm to the
+#   side and short of full depth: the CAD of one of the two is off. It's hidden inside the shroud.
+# - Tap sensor board: its holes are 19.06 mm apart, as in the board Tap's own CAD shows.
+
+name = "toolhead-stock"
+
+# ---- Fixed to the X carriage: doesn't lift when the nozzle taps ----
+
+[[use]]
+source = "tap-r8"
+group = "tap_fixed"
+move = [0, 2.91, 0]
+pick = ["X_Carriage:1/X Carriage Center v1:1", "MGN9:1"]
+drop = [
+    "MGN9:1/MGN9H v1 v1:1",
+    "X_Carriage:1/X Carriage Center v1:1/M3x6 BHCS v1 (1) (1):*", # empty in the file
+    "X_Carriage:1/X Carriage Center v1:1/SOLID",                  # placed below, four times
+]
+[use.finish]
+"Tap_Center_6mm_rods|Center-(left|right)|belt cover" = "printed_accent"
+"KW10 Microswitch v1:1/COMPOUND" = "electronics"
+"MGN9:1/SOLID" = "steel"
+[use.rename]
+"KW10 Microswitch v1:1/COMPOUND" = "KW10 Microswitch"
+"MGN9:1/SOLID" = "MGN9 rail 50mm"
+
+# The four screws into the X rail's block. The file has only one of them with a shape.
+[[use]]
+source = "tap-r8"
+group = "tap_fixed"
+move = [0, 2.91, 0]
+pick = ["X_Carriage:1/X Carriage Center v1:1/SOLID"]
+finish = { "." = "steel_black" }
+rename = { "." = "M3x6 BHCS to X rail block" }
+[[use]]
+source = "tap-r8"
+group = "tap_fixed"
+move = [-20, 2.91, 0]
+pick = ["X_Carriage:1/X Carriage Center v1:1/SOLID"]
+finish = { "." = "steel_black" }
+rename = { "." = "M3x6 BHCS to X rail block" }
+[[use]]
+source = "tap-r8"
+group = "tap_fixed"
+move = [0, 2.91, -20]
+pick = ["X_Carriage:1/X Carriage Center v1:1/SOLID"]
+finish = { "." = "steel_black" }
+rename = { "." = "M3x6 BHCS to X rail block" }
+[[use]]
+source = "tap-r8"
+group = "tap_fixed"
+move = [-20, 2.91, -20]
+pick = ["X_Carriage:1/X Carriage Center v1:1/SOLID"]
+finish = { "." = "steel_black" }
+rename = { "." = "M3x6 BHCS to X rail block" }
+
+# ---- Lifts when the nozzle taps ----
+
+[[use]]
+source = "tap-r8"
+group = "tap_moving/tap"
+move = [0, 2.91, 0]
+# The file holds three versions of the upper part; this is the one for the sensor board.
+pick = [
+    "X_Carriage:1/X Carriage Front:1",
+    "X_Carriage:1/X Carriage Upper:1/Upper_PCB:1",
+    "X_Carriage:1/X Carriage Upper:1/M3 Threaded Insert (1) v1:*",
+    "X_Carriage:1/X Carriage Upper:1/M3x12 SHCS v1 (1):2",
+    "MGN9:1/MGN9H v1 v1:1",
+]
+[use.finish]
+"Tap_Front|Upper_PCB" = "printed_main"
+[use.rename]
+"MGN9H" = "MGN9H carriage"
+
+[[use]] # the sensor board's second screw; the file has it 1.5 mm off, for another version
+source = "tap-r8"
+group = "tap_moving/tap"
+move = [19.06, 2.91, 0]
+pick = ["X_Carriage:1/X Carriage Upper:1/M3x12 SHCS v1 (1):2"]
+
+[[use]]
+source = "optotap-pcb-v2.4"
+group = "tap_moving/tap"
+merge = "OptoTap PCB v2.4"
+drop = ["U1/SOLID"] # a second sensor in the same place
+rotate = [[-1, 0, 0], [0, 0, 1], [0, 1, 0]]
+move = [112.37, 39.20, 133.98]
+note = "One of the sensor boards sold for Tap"
+
+[[use]]
+source = "stealthburner-cw2.5"
+group = "tap_moving/stealthburner"
+move = [0, 0, -0.49]
+pick = ["SB_r2_Assembly:1/SB_r2_Shroud:1"]
+drop = ["*/M3x6 FHCS:*"] # replaced below: the EBB's small board goes under these heads
+[use.finish]
+"stealthburner_body" = "printed_accent"
+"LED_Diffuser_Mask|LED_Carrier" = "printed_main"
+"LED_Diffuser" = "printed_clear"
+"rgbw_led_pcb" = "pcb"
+"5015 Fan|4010 Axial Fan" = "plastic_black"
+[use.rename]
+"turbine" = "5015 fan impeller"
+"5015 Fan:1/bottom" = "5015 fan housing"
+"4010 Axial.*/impeller" = "4010 hotend fan impeller"
+"4010 Axial.*/frame" = "4010 hotend fan frame"
+[use.carve] # one solid in the CAD; the struts behind the blades start at Y -28.4
+"4010 Axial" = { name = "impeller", axis = "y", center = [-0.02, 42.65], radius = 18.75, between = [-39, -28.65] }
+
+[[use]]
+source = "stealthburner-cw2.5"
+group = "tap_moving/stealthburner"
+pick = ["*/Shroud_Hardware:1/Screws:1/M3x6 FHCS:*"]
+move = [0, 0.35, -0.49]
+
+[[use]]
+source = "stealthburner-cw2.5"
+group = "tap_moving/printhead"
+move = [0, 0, -0.49]
+pick = ["SB_r2_Assembly:1/SB_r2_RevoVoron:1"]
+drop = ["*/Hotend:1"]
+[use.finish]
+"RevoVoron_(Front|Rear)" = "printed_main"
+
+[[use]]
+source = "stealthburner-cw2.5"
+group = "tap_moving/hotend"
+move = [0, 0, -0.49]
+pick = ["*/Hotend:1"]
+[use.finish]
+"Heatsink" = "aluminum"
+"/Nozzle$" = "brass"
+"/Heatbreak$" = "steel"
+"/Heater( connector)?$" = "metal"
+"/Heater wires$" = "ptfe"
+[use.split] # one part of ten solids, in the file's order; the browser makes the first two glow
+"V7_wo_fan" = [
+    "Nozzle", "Heatbreak", "Heatbreak", "Nozzle", "Heater", "Heater connector",
+    "Heater wires", "Heater wires", "Heater wires", "Heater wires",
+]
+
+[[use]]
+source = "stealthburner-cw2.5"
+group = "tap_moving/extruder"
+move = [0, 0, -0.49]
+pick = ["CW2.5_Assembly:1"]
+drop = [
+    "CW2.5_Assembly:1/NH-SB-v2.0_Toolboard:1",  # another maker's board: the EBB is below
+    "*/CW2.5_Main_Body_Collet:1",                # the other version, with the ECAS coupler, is kept
+    "*/Collet ID4.2_OD6 v0:1",
+    "*/Bowden_Clip v9:1",
+    "*/ECAS Cutter:1",                           # empty in the file
+    "*/CW2.5_?a?_hall_effect_bracket:1",         # the other version of the filament sensor's holder
+]
+[use.finish]
+"guidler|latch|shuttle|Cover:1|hall_effect" = "printed_accent"
+"Main_Body|motor_plate|pcb_spacer|cable_anchor|Thermistor_Mount" = "printed_main"
+"10T motor gear" = "steel"
+"NEMA14" = "electronics"
+"Drivegear|Part36|Shaft-assembly|Needlebearing|Ballbearing|stift|DIN 913|Spring:1" = "steel"
+"Nylon Washer|ECAS Bowden Collet" = "plastic"
+"Thumb Screw" = "plastic_black"
+[use.rename]
+"CW2.5_Main_Body_ECAS04:1/COMPOUND" = "CW2 main body"
+"Shaft-assembly" = "Drive shaft with 50T gear"
+"Part36" = "Idler drive gear"
+[use.split] # one part of two solids, in the file's order
+"NEMA14 Pancake" = ["10T motor gear", "Extruder motor, NEMA14 pancake"]
+
+[[use]]
+source = "ebb-sb2209-can"
+group = "tap_moving/electronics"
+merge = "EBB SB2209 CAN V1.0"
+rotate = [[0, 0, 1], [0, 1, 0], [-1, 0, 0]]
+move = [18.39, -13.54, 146.03]
+
+[[use]]
+source = "ebb-sb0000-can"
+group = "tap_moving/electronics"
+merge = "EBB SB0000 CAN V1.0"
+rotate = [[0.848043, 0.529928, 0], [0, 0, 1], [0.529928, -0.848043, 0]]
+move = [-51.538, -12.65, 104.081]

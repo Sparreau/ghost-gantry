@@ -1,0 +1,1042 @@
+{
+ "format": 1,
+ "build": {
+  "id": "real",
+  "name": "SIM ten-color",
+  "printer": "ten-color",
+  "trial": false,
+  "file": "printers/ten-color/parts.toml",
+  "config": {
+   "file": "printers/ten-color/config/printer.cfg"
+  },
+  "size": {
+   "bed": 330,
+   "known": "guess",
+   "check": "Part of the design: 330 x 330 x 470."
+  },
+  "travel": {
+   "x": [
+    0,
+    330
+   ],
+   "y": [
+    0,
+    335
+   ],
+   "z": [
+    -5,
+    460
+   ]
+  }
+ },
+ "verdict": {
+  "connects": true,
+  "buildable": true,
+  "text": "Goes together. 2 things likely to cause trouble, 1 to check by hand.",
+  "known": "guess"
+ },
+ "parts": [
+  {
+   "id": "frame",
+   "part": "voron-24-frame",
+   "name": "Voron 2.4 frame, bed, panels and doors",
+   "kind": "frame",
+   "made": "bought",
+   "on": null,
+   "mount": null,
+   "mount_name": null,
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "guess",
+    "check": "The catalog's frame is a 300 mm tall one. This printer's is 470."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "Voron 2.4",
+    "url": "https://github.com/VoronDesign/Voron-2/tree/7b32e405f0719881cca782500c822e01e3b16bf2",
+    "commit": "7b32e405f0719881cca782500c822e01e3b16bf2",
+    "license": "GPL-3.0"
+   }
+  },
+  {
+   "id": "gantry",
+   "part": "voron-24-gantry",
+   "name": "Voron 2.4 gantry",
+   "kind": "gantry",
+   "made": "assembly",
+   "on": "frame",
+   "mount": "gantry-24",
+   "mount_name": "Voron 2.4 gantry",
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "guess",
+    "check": "Part of the design."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "Voron 2.4",
+    "url": "https://github.com/VoronDesign/Voron-2/tree/7b32e405f0719881cca782500c822e01e3b16bf2",
+    "commit": "7b32e405f0719881cca782500c822e01e3b16bf2",
+    "license": "GPL-3.0"
+   }
+  },
+  {
+   "id": "idler-left",
+   "part": "bfi-24-front-idler-left",
+   "name": "Beefy Front Idler for the 2.4, left (B belt)",
+   "kind": "idler",
+   "made": "printed",
+   "on": "gantry",
+   "mount": "front-idler-24-left",
+   "mount_name": "Voron 2.4 front idler, left (B belt)",
+   "at": [
+    -68.0,
+    -8.0,
+    78.0
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "guess",
+    "check": "Slimmer front idlers are needed: the Crossbow's depressor needs the room."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "Beefy Front Idlers",
+    "url": "https://github.com/clee/VoronBFI/tree/3ae9aceab5db11d579f20dc23cccdab06e089ec1",
+    "commit": "3ae9aceab5db11d579f20dc23cccdab06e089ec1",
+    "license": "GPL-3.0"
+   }
+  },
+  {
+   "id": "idler-right",
+   "part": "bfi-24-front-idler-right",
+   "name": "Beefy Front Idler for the 2.4, right (A belt)",
+   "kind": "idler",
+   "made": "printed",
+   "on": "gantry",
+   "mount": "front-idler-24-right",
+   "mount_name": "Voron 2.4 front idler, right (A belt)",
+   "at": [
+    402.0,
+    -8.0,
+    78.0
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "guess",
+    "check": "As on the left."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "Beefy Front Idlers",
+    "url": "https://github.com/clee/VoronBFI/tree/3ae9aceab5db11d579f20dc23cccdab06e089ec1",
+    "commit": "3ae9aceab5db11d579f20dc23cccdab06e089ec1",
+    "license": "GPL-3.0"
+   }
+  },
+  {
+   "id": "carriage",
+   "part": "xol-carriage-v2",
+   "name": "Printed Xol carriage v2",
+   "kind": "carriage",
+   "made": "printed",
+   "on": "gantry",
+   "mount": "mgn12h",
+   "mount_name": "MGN12H rail block",
+   "at": [
+    127.0,
+    160.0,
+    77.91
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "guess",
+    "check": "Part of the design."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "Printed Xol carriage v2",
+    "url": "https://github.com/DW-Tas/Printed-Xol-Carriage-v2/tree/cdf3241e8e9569ac478ad20761419c70701ae746",
+    "commit": "cdf3241e8e9569ac478ad20761419c70701ae746",
+    "license": "CC-BY-NC-SA-4.0"
+   }
+  },
+  {
+   "id": "body",
+   "part": "a4t-cowling-bambu-o2-xol",
+   "name": "A4T cowling for Bambu-style hotends, Orbiter 2 spacing, Xol",
+   "kind": "toolhead-body",
+   "made": "printed",
+   "on": "carriage",
+   "mount": "xol-face",
+   "mount_name": "Xol carriage toolhead face",
+   "at": [
+    127.0,
+    150.2,
+    45.04
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "guess",
+    "check": "Part of the design."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "A4T toolhead",
+    "url": "https://github.com/Armchair-Heavy-Industries/A4T/tree/d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "commit": "d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "license": "CC-BY-NC-SA-4.0"
+   }
+  },
+  {
+   "id": "hotend",
+   "part": "bambu-style-hotend",
+   "name": "Bambu-style hotend (unknown maker)",
+   "kind": "hotend",
+   "made": "bought",
+   "on": "body",
+   "mount": "a4t-hotend-bambu",
+   "mount_name": "A4T pocket for a Bambu Lab-style hotend",
+   "at": [
+    127.0,
+    136.05,
+    72.24
+   ],
+   "joined": {
+    "ok": true,
+    "known": "guess"
+   },
+   "there": {
+    "known": "guess",
+    "check": "One of several hotends the A4T takes."
+   },
+   "new": false,
+   "stand_in": true,
+   "source": {}
+  },
+  {
+   "id": "hotend-duct",
+   "part": "a4t-hotend-duct-bambu",
+   "name": "A4T hotend-fan duct for Bambu-style hotends",
+   "kind": "duct",
+   "made": "printed",
+   "on": "body",
+   "mount": "a4t-hotend-duct",
+   "mount_name": "A4T hotend-fan duct slot",
+   "at": [
+    127.0,
+    150.2,
+    45.04
+   ],
+   "joined": {
+    "ok": true,
+    "known": "published"
+   },
+   "there": {
+    "known": "guess",
+    "check": "Part of the design."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "A4T toolhead",
+    "url": "https://github.com/Armchair-Heavy-Industries/A4T/tree/d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "commit": "d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "license": "CC-BY-NC-SA-4.0"
+   }
+  },
+  {
+   "id": "hotend-fan",
+   "part": "fan-2510-24v",
+   "name": "25 x 10 mm axial fan, 24 V",
+   "kind": "fan",
+   "made": "bought",
+   "on": "body",
+   "mount": "fan-2510",
+   "mount_name": "25 x 10 mm axial fan pocket",
+   "at": null,
+   "joined": {
+    "ok": true,
+    "known": "guess"
+   },
+   "there": {
+    "known": "guess",
+    "check": "Part of the design."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {}
+  },
+  {
+   "id": "part-fan-left",
+   "part": "fan-4010-gdstime-12k-24v",
+   "name": "GDStime 4010 blower, 12,000 rpm, 24 V",
+   "kind": "fan",
+   "made": "bought",
+   "on": "body",
+   "mount": "fan-4010-blower",
+   "mount_name": "40 x 10 mm blower slot",
+   "at": null,
+   "joined": {
+    "ok": true,
+    "known": "published"
+   },
+   "there": {
+    "known": "guess",
+    "check": "Part of the design."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "url": "https://west3d.com/products/gdstime-dc-24v-40x40x10-centrifugal-blower-fan-gdb4010-dual-ball-bearing-9500rpm-08a-xh2-54"
+   }
+  },
+  {
+   "id": "part-fan-right",
+   "part": "fan-4010-gdstime-12k-24v",
+   "name": "GDStime 4010 blower, 12,000 rpm, 24 V",
+   "kind": "fan",
+   "made": "bought",
+   "on": "body",
+   "mount": "fan-4010-blower",
+   "mount_name": "40 x 10 mm blower slot",
+   "at": null,
+   "joined": {
+    "ok": true,
+    "known": "published"
+   },
+   "there": {
+    "known": "guess",
+    "check": "Part of the design."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "url": "https://west3d.com/products/gdstime-dc-24v-40x40x10-centrifugal-blower-fan-gdb4010-dual-ball-bearing-9500rpm-08a-xh2-54"
+   }
+  },
+  {
+   "id": "lights",
+   "part": "leds-neopixel-3",
+   "name": "Three small Neopixel boards",
+   "kind": "light",
+   "made": "bought",
+   "on": "body",
+   "mount": "leds-a4t",
+   "mount_name": "A4T light positions",
+   "at": null,
+   "joined": {
+    "ok": true,
+    "known": "published"
+   },
+   "there": {
+    "known": "guess",
+    "check": "Part of the design."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {}
+  },
+  {
+   "id": "holder",
+   "part": "a4t-crossbow-holder-wwg2",
+   "name": "A4T Crossbow holder for WristWatch G2",
+   "kind": "extruder-adapter",
+   "made": "printed",
+   "on": "body",
+   "mount": "a4t1-seat-o2-xol",
+   "mount_name": "A4T top seat, Orbiter 2 spacing, Xol",
+   "at": [
+    127.0,
+    136.05,
+    94.04
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "guess",
+    "check": "Part of the design."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "A4T toolhead",
+    "url": "https://github.com/Armchair-Heavy-Industries/A4T/tree/d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "commit": "d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "license": "CC-BY-NC-SA-4.0"
+   }
+  },
+  {
+   "id": "cutter",
+   "part": "crossbow",
+   "name": "Crossbow filament cutter",
+   "kind": "cutter",
+   "made": "bought",
+   "on": "holder",
+   "mount": "cutter-crossbow",
+   "mount_name": "Crossbow cutter pocket",
+   "at": [
+    127.0,
+    136.05,
+    94.04
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "guess",
+    "check": "Part of the design."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "Crossbow filament cutter",
+    "url": "https://github.com/DW-Tas/Crossbow-Filament-Cutter/tree/5395af65bed8c26566069b7009b9a7f8b7a05bb5",
+    "commit": "5395af65bed8c26566069b7009b9a7f8b7a05bb5",
+    "license": "CC-BY-NC-SA-4.0"
+   }
+  },
+  {
+   "id": "depressor",
+   "part": "crossbow-depressor-24",
+   "name": "Crossbow depressor arm for a standard Voron gantry",
+   "kind": "depressor",
+   "made": "printed",
+   "on": "gantry",
+   "mount": "depressor-24",
+   "mount_name": "Voron 2.4 XY joint, cutter depressor position",
+   "at": null,
+   "joined": {
+    "ok": true,
+    "known": "published"
+   },
+   "there": {
+    "known": "guess",
+    "check": "Part of the design."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "Crossbow filament cutter",
+    "url": "https://github.com/DW-Tas/Crossbow-Filament-Cutter/tree/5395af65bed8c26566069b7009b9a7f8b7a05bb5",
+    "commit": "5395af65bed8c26566069b7009b9a7f8b7a05bb5",
+    "license": "CC-BY-NC-SA-4.0"
+   }
+  },
+  {
+   "id": "extruder",
+   "part": "wristwatch-g2",
+   "name": "WristWatch G2 extruder",
+   "kind": "extruder",
+   "made": "printed",
+   "on": "cutter",
+   "mount": "extruder-orbiter2",
+   "mount_name": "Orbiter 2 extruder spacing",
+   "at": [
+    127.0,
+    136.05,
+    102.84
+   ],
+   "joined": {
+    "ok": true,
+    "known": "published"
+   },
+   "there": {
+    "known": "guess",
+    "check": "Part of the design."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "WristWatch G2 extruder",
+    "url": "https://github.com/tetsu97/WristWatch-G2-Extruder/tree/8b24c22c8f4301a6d1c691f4ccfa295f3dcf43f3",
+    "commit": "8b24c22c8f4301a6d1c691f4ccfa295f3dcf43f3",
+    "license": "GPL-3.0"
+   }
+  },
+  {
+   "id": "board-mount",
+   "part": "a4t-board-mount-wwg2",
+   "name": "A4T board mount for WristWatch G2",
+   "kind": "board-mount",
+   "made": "printed",
+   "on": "extruder",
+   "mount": "motor-back-wwg2",
+   "mount_name": "Back of the WristWatch G2's motor",
+   "at": [
+    127.0,
+    136.05,
+    102.84
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "guess",
+    "check": "Part of the design."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "A4T toolhead",
+    "url": "https://github.com/Armchair-Heavy-Industries/A4T/tree/d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "commit": "d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "license": "CC-BY-NC-SA-4.0"
+   }
+  },
+  {
+   "id": "toolboard",
+   "part": "ebb36-v12",
+   "name": "BTT EBB36 CAN V1.2",
+   "kind": "board",
+   "made": "bought",
+   "on": "board-mount",
+   "mount": "board-36mm",
+   "mount_name": "Round 36 mm toolhead board position",
+   "at": [
+    118.86,
+    184.69,
+    124.24
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "guess",
+    "check": "Part of the design."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "BIGTREETECH EBB toolhead boards",
+    "url": "https://github.com/bigtreetech/EBB/tree/2b839d629b174dc1da4f470cd703e5b5fcb43cbe",
+    "commit": "2b839d629b174dc1da4f470cd703e5b5fcb43cbe",
+    "license": "none stated"
+   }
+  },
+  {
+   "id": "mainboard",
+   "part": "octopus-v1",
+   "name": "BTT Octopus V1",
+   "kind": "board",
+   "made": "bought",
+   "on": "frame",
+   "mount": "bench",
+   "mount_name": "Beside or on top of the printer",
+   "at": null,
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "guess",
+    "check": "One of several boards that would do."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {}
+  },
+  {
+   "id": "changer",
+   "part": "emu-changer",
+   "name": "EMU filament changer",
+   "kind": "filament-changer",
+   "made": "printed",
+   "on": null,
+   "mount": null,
+   "mount_name": null,
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "guess",
+    "check": "Part of the design."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "EMU filament changer",
+    "url": "https://github.com/DW-Tas/EMU/tree/d50fe0c298b512d9c21fe5e70f17bc96709e18ae",
+    "commit": "d50fe0c298b512d9c21fe5e70f17bc96709e18ae",
+    "license": "CC-BY-NC-SA-4.0"
+   }
+  },
+  {
+   "id": "lane0-board",
+   "part": "emu-slb",
+   "name": "EMU Solo Lane Board",
+   "kind": "board",
+   "made": "bought",
+   "on": "changer",
+   "mount": "emu-lane",
+   "mount_name": "A lane of an EMU filament changer",
+   "at": null,
+   "joined": {
+    "ok": true,
+    "known": "published"
+   },
+   "there": {
+    "known": "guess",
+    "check": "Part of the design."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "EMU filament changer",
+    "url": "https://github.com/DW-Tas/EMU/tree/d50fe0c298b512d9c21fe5e70f17bc96709e18ae",
+    "commit": "d50fe0c298b512d9c21fe5e70f17bc96709e18ae",
+    "license": "CC-BY-NC-SA-4.0"
+   }
+  },
+  {
+   "id": "lane1-board",
+   "part": "emu-slb",
+   "name": "EMU Solo Lane Board",
+   "kind": "board",
+   "made": "bought",
+   "on": "changer",
+   "mount": "emu-lane",
+   "mount_name": "A lane of an EMU filament changer",
+   "at": null,
+   "joined": {
+    "ok": true,
+    "known": "published"
+   },
+   "there": {
+    "known": "guess",
+    "check": "Part of the design."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "EMU filament changer",
+    "url": "https://github.com/DW-Tas/EMU/tree/d50fe0c298b512d9c21fe5e70f17bc96709e18ae",
+    "commit": "d50fe0c298b512d9c21fe5e70f17bc96709e18ae",
+    "license": "CC-BY-NC-SA-4.0"
+   }
+  },
+  {
+   "id": "lane2-board",
+   "part": "emu-slb",
+   "name": "EMU Solo Lane Board",
+   "kind": "board",
+   "made": "bought",
+   "on": "changer",
+   "mount": "emu-lane",
+   "mount_name": "A lane of an EMU filament changer",
+   "at": null,
+   "joined": {
+    "ok": true,
+    "known": "published"
+   },
+   "there": {
+    "known": "guess",
+    "check": "Part of the design."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "EMU filament changer",
+    "url": "https://github.com/DW-Tas/EMU/tree/d50fe0c298b512d9c21fe5e70f17bc96709e18ae",
+    "commit": "d50fe0c298b512d9c21fe5e70f17bc96709e18ae",
+    "license": "CC-BY-NC-SA-4.0"
+   }
+  },
+  {
+   "id": "lane3-board",
+   "part": "emu-slb",
+   "name": "EMU Solo Lane Board",
+   "kind": "board",
+   "made": "bought",
+   "on": "changer",
+   "mount": "emu-lane",
+   "mount_name": "A lane of an EMU filament changer",
+   "at": null,
+   "joined": {
+    "ok": true,
+    "known": "published"
+   },
+   "there": {
+    "known": "guess",
+    "check": "Part of the design."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "EMU filament changer",
+    "url": "https://github.com/DW-Tas/EMU/tree/d50fe0c298b512d9c21fe5e70f17bc96709e18ae",
+    "commit": "d50fe0c298b512d9c21fe5e70f17bc96709e18ae",
+    "license": "CC-BY-NC-SA-4.0"
+   }
+  },
+  {
+   "id": "lane4-board",
+   "part": "emu-slb",
+   "name": "EMU Solo Lane Board",
+   "kind": "board",
+   "made": "bought",
+   "on": "changer",
+   "mount": "emu-lane",
+   "mount_name": "A lane of an EMU filament changer",
+   "at": null,
+   "joined": {
+    "ok": true,
+    "known": "published"
+   },
+   "there": {
+    "known": "guess",
+    "check": "Part of the design."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "EMU filament changer",
+    "url": "https://github.com/DW-Tas/EMU/tree/d50fe0c298b512d9c21fe5e70f17bc96709e18ae",
+    "commit": "d50fe0c298b512d9c21fe5e70f17bc96709e18ae",
+    "license": "CC-BY-NC-SA-4.0"
+   }
+  },
+  {
+   "id": "lane5-board",
+   "part": "emu-slb",
+   "name": "EMU Solo Lane Board",
+   "kind": "board",
+   "made": "bought",
+   "on": "changer",
+   "mount": "emu-lane",
+   "mount_name": "A lane of an EMU filament changer",
+   "at": null,
+   "joined": {
+    "ok": true,
+    "known": "published"
+   },
+   "there": {
+    "known": "guess",
+    "check": "Part of the design."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "EMU filament changer",
+    "url": "https://github.com/DW-Tas/EMU/tree/d50fe0c298b512d9c21fe5e70f17bc96709e18ae",
+    "commit": "d50fe0c298b512d9c21fe5e70f17bc96709e18ae",
+    "license": "CC-BY-NC-SA-4.0"
+   }
+  },
+  {
+   "id": "lane6-board",
+   "part": "emu-slb",
+   "name": "EMU Solo Lane Board",
+   "kind": "board",
+   "made": "bought",
+   "on": "changer",
+   "mount": "emu-lane",
+   "mount_name": "A lane of an EMU filament changer",
+   "at": null,
+   "joined": {
+    "ok": true,
+    "known": "published"
+   },
+   "there": {
+    "known": "guess",
+    "check": "Part of the design."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "EMU filament changer",
+    "url": "https://github.com/DW-Tas/EMU/tree/d50fe0c298b512d9c21fe5e70f17bc96709e18ae",
+    "commit": "d50fe0c298b512d9c21fe5e70f17bc96709e18ae",
+    "license": "CC-BY-NC-SA-4.0"
+   }
+  },
+  {
+   "id": "lane7-board",
+   "part": "emu-slb",
+   "name": "EMU Solo Lane Board",
+   "kind": "board",
+   "made": "bought",
+   "on": "changer",
+   "mount": "emu-lane",
+   "mount_name": "A lane of an EMU filament changer",
+   "at": null,
+   "joined": {
+    "ok": true,
+    "known": "published"
+   },
+   "there": {
+    "known": "guess",
+    "check": "Part of the design."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "EMU filament changer",
+    "url": "https://github.com/DW-Tas/EMU/tree/d50fe0c298b512d9c21fe5e70f17bc96709e18ae",
+    "commit": "d50fe0c298b512d9c21fe5e70f17bc96709e18ae",
+    "license": "CC-BY-NC-SA-4.0"
+   }
+  },
+  {
+   "id": "lane8-board",
+   "part": "emu-slb",
+   "name": "EMU Solo Lane Board",
+   "kind": "board",
+   "made": "bought",
+   "on": "changer",
+   "mount": "emu-lane",
+   "mount_name": "A lane of an EMU filament changer",
+   "at": null,
+   "joined": {
+    "ok": true,
+    "known": "published"
+   },
+   "there": {
+    "known": "guess",
+    "check": "Part of the design."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "EMU filament changer",
+    "url": "https://github.com/DW-Tas/EMU/tree/d50fe0c298b512d9c21fe5e70f17bc96709e18ae",
+    "commit": "d50fe0c298b512d9c21fe5e70f17bc96709e18ae",
+    "license": "CC-BY-NC-SA-4.0"
+   }
+  },
+  {
+   "id": "lane9-board",
+   "part": "emu-slb",
+   "name": "EMU Solo Lane Board",
+   "kind": "board",
+   "made": "bought",
+   "on": "changer",
+   "mount": "emu-lane",
+   "mount_name": "A lane of an EMU filament changer",
+   "at": null,
+   "joined": {
+    "ok": true,
+    "known": "published"
+   },
+   "there": {
+    "known": "guess",
+    "check": "Part of the design."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "EMU filament changer",
+    "url": "https://github.com/DW-Tas/EMU/tree/d50fe0c298b512d9c21fe5e70f17bc96709e18ae",
+    "commit": "d50fe0c298b512d9c21fe5e70f17bc96709e18ae",
+    "license": "CC-BY-NC-SA-4.0"
+   }
+  }
+ ],
+ "removed": [],
+ "findings": [
+  {
+   "level": "warn",
+   "code": "missing-part",
+   "title": "Printed Xol carriage v2 needs something else",
+   "why": "A Beacon, Cartographer or Klicky probe.",
+   "known": "published",
+   "link": "https://github.com/DW-Tas/Printed-Xol-Carriage-v2/blob/cdf3241e8e9569ac478ad20761419c70701ae746/README.md?plain=1#L24",
+   "parts": [
+    "carriage"
+   ]
+  },
+  {
+   "level": "warn",
+   "code": "missing-part",
+   "title": "WristWatch G2 extruder needs a donor kit",
+   "why": "The motor, gears and shafts of a Galileo 2 (G2E) kit.",
+   "known": "published",
+   "link": "https://github.com/tetsu97/WristWatch-G2-Extruder/blob/8b24c22c8f4301a6d1c691f4ccfa295f3dcf43f3/README.md?plain=1#L24",
+   "parts": [
+    "extruder"
+   ]
+  },
+  {
+   "level": "check",
+   "code": "stand-in",
+   "title": "Bambu-style hotend (unknown maker) is a stand-in",
+   "why": "A copy of the Bambu Lab hotend, as several makers sell. Their sizes and rated temperatures differ.",
+   "known": "guess",
+   "check": "Find the order, or photograph the hotend beside a ruler: overall length, screw holes and heat-sink height.",
+   "parts": [
+    "hotend"
+   ]
+  },
+  {
+   "level": "info",
+   "code": "fan-shared",
+   "title": "Wire 2 × GDStime 4010 blower, 12,000 rpm, 24 V to one plug",
+   "why": "Together they draw about 0.2 A; the plug gives 1 A.",
+   "known": "derived",
+   "how": "Sum of the fans' rated currents.",
+   "parts": [
+    "part-fan-left",
+    "part-fan-right"
+   ]
+  }
+ ],
+ "mass": {
+  "g": 289.7,
+  "known": "guess",
+  "guessed_g": 39,
+  "without": [
+   "BTT EBB36 CAN V1.2"
+  ],
+  "note": "Screws, wires and umbilical aren't counted.",
+  "parts": [
+   {
+    "id": "carriage",
+    "name": "Printed Xol carriage v2",
+    "g": 16.1,
+    "known": "derived",
+    "check": ""
+   },
+   {
+    "id": "body",
+    "name": "A4T cowling for Bambu-style hotends, Orbiter 2 spacing, Xol",
+    "g": 46.8,
+    "known": "derived",
+    "check": ""
+   },
+   {
+    "id": "hotend",
+    "name": "Bambu-style hotend (unknown maker)",
+    "g": 30,
+    "known": "guess",
+    "check": "Weigh it, or find the order."
+   },
+   {
+    "id": "hotend-duct",
+    "name": "A4T hotend-fan duct for Bambu-style hotends",
+    "g": 3.7,
+    "known": "derived",
+    "check": ""
+   },
+   {
+    "id": "hotend-fan",
+    "name": "25 x 10 mm axial fan, 24 V",
+    "g": 7,
+    "known": "guess",
+    "check": "Read the fan's datasheet."
+   },
+   {
+    "id": "part-fan-left",
+    "name": "GDStime 4010 blower, 12,000 rpm, 24 V",
+    "g": 15,
+    "known": "published",
+    "check": ""
+   },
+   {
+    "id": "part-fan-right",
+    "name": "GDStime 4010 blower, 12,000 rpm, 24 V",
+    "g": 15,
+    "known": "published",
+    "check": ""
+   },
+   {
+    "id": "lights",
+    "name": "Three small Neopixel boards",
+    "g": 2,
+    "known": "guess",
+    "check": "Too light to matter."
+   },
+   {
+    "id": "holder",
+    "name": "A4T Crossbow holder for WristWatch G2",
+    "g": 5.1,
+    "known": "derived",
+    "check": ""
+   },
+   {
+    "id": "cutter",
+    "name": "Crossbow filament cutter",
+    "g": 15,
+    "known": "derived",
+    "check": ""
+   },
+   {
+    "id": "extruder",
+    "name": "WristWatch G2 extruder",
+    "g": 127,
+    "known": "derived",
+    "check": ""
+   },
+   {
+    "id": "board-mount",
+    "name": "A4T board mount for WristWatch G2",
+    "g": 7.0,
+    "known": "derived",
+    "check": ""
+   },
+   {
+    "id": "toolboard",
+    "name": "BTT EBB36 CAN V1.2",
+    "g": null,
+    "known": "guess",
+    "check": "Weigh it with its plugs."
+   }
+  ]
+ },
+ "shopping": {
+  "print": [],
+  "buy": [],
+  "reuse": [],
+  "screws": []
+ },
+ "config": [],
+ "clearance": null,
+ "check_by_hand": [
+  "Find the order, or photograph the hotend beside a ruler: overall length, screw holes and heat-sink height."
+ ],
+ "changes": null
+}

@@ -1,0 +1,105 @@
+id = "wristwatch-g2"
+name = "WristWatch G2 extruder"
+kind = "extruder"
+made = "printed"
+source = "wwg2"
+tags = ["front-extruder", "galileo2-gears"]
+about = "A small printed body for the insides of a Galileo 2 kit."
+mass = { g = 127, known = "derived", how = "23 g of printed parts, a 92 g motor and 12 g of gears and screws. Printed parts from CAD in ASA with 1.6 mm walls and 40% infill" }
+
+[cad]
+file = "wwg2/Wristwatch_G2.step"
+only = ["Front_Body/Front_Body_HS", "Rear_Plate", "Tension_Arm", "G2 Motor and Shaft", "Spring Assembly"]
+skip = ["Tension_Arm_with_support", "XOL2", "ECAS"]
+origin = [-94.31, -8.04, -19]
+
+[[mounts_to]]
+mount = "extruder-orbiter2"
+known = "published"
+link = "wwg2:README.md#L9"
+
+[[offers]]
+mount = "motor-back-wwg2"
+at = [0, 0, 0]
+known = "derived"
+how = "The project's own EBB36 mount sits on standoffs behind the motor."
+
+[[needs]]
+what = "The motor, gears and shafts of a Galileo 2 (G2E) kit"
+tag = "galileo2-gears"
+reuse = "galileo2-g2e"
+known = "published"
+link = "wwg2:README.md#L24"
+
+[[prints]]
+file = "Front_Body, Rear_Plate, Tension_Arm"
+qty = 1
+known = "published"
+link = "wwg2:README.md#L11"
+
+[[hardware]]
+item = "M3 heat insert"
+qty = 2
+known = "published"
+link = "wwg2:README.md#L20"
+
+[[hardware]]
+item = "M3x15 BHCS or SHCS"
+qty = 1
+known = "published"
+link = "wwg2:README.md#L21"
+
+[[hardware]]
+item = "M3x25 BHCS or SHCS"
+qty = 1
+known = "published"
+link = "wwg2:README.md#L22"
+
+[[hardware]]
+item = "M3x30 BHCS or SHCS"
+qty = 1
+known = "published"
+link = "wwg2:README.md#L23"
+
+[[config]]
+section = "extruder"
+option = "rotation_distance"
+value = 47.088
+action = "set"
+why = "The gears are the same as Galileo 2's, so a calibrated value should stay close. Calibrate again."
+known = "published"
+link = "galileo2:README.md#L52"
+
+[[config]]
+section = "extruder"
+option = "gear_ratio"
+value = "9:1"
+action = "set"
+why = "Galileo 2 gears."
+known = "published"
+link = "galileo2:README.md#L53"
+
+[[config]]
+section = "tmc2209 extruder"
+option = "run_current"
+value = 0.6
+action = "set"
+why = "For the Galileo 2 kit's motor."
+known = "published"
+link = "galileo2:README.md#L57"
+
+[[config]]
+section = "extruder"
+option = "dir_pin"
+action = "check"
+why = "The filament may run past the drive gear on the other side."
+known = "guess"
+check = "Heat the nozzle, extrude 10 mm and see which way the filament goes. If it's backward, add or remove the ! in dir_pin."
+
+[[config]]
+section = "extruder"
+option = "pressure_advance"
+action = "recalibrate"
+why = "The path from the gears to the nozzle is another length."
+known = "derived"
+how = "Pressure advance depends on the filament between gears and nozzle."

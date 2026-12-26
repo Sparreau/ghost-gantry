@@ -1,0 +1,42 @@
+id = "clockwork2"
+name = "Clockwork 2 extruder"
+kind = "extruder"
+made = "printed"
+source = "stealthburner"
+tags = ["front-extruder"]
+about = "Voron's standard extruder, with BMG gears and a round 36 mm motor."
+mass = { known = "guess", check = "Weigh it with its motor." }
+
+[cad]
+file = "stealthburner-cw2.5/Stealthburner_CW2.5_Assembly.step"
+only = ["CW2.5_Assembly/CW2.5"]
+skip = ["Toolboard"]
+origin = [0, 14.6, 19.3]
+
+[[mounts_to]]
+mount = "sb-extruder"
+known = "published"
+link = "tap:README.md#L22"
+
+[[offers]]
+mount = "board-stealthburner"
+known = "derived"
+how = "A Stealthburner-shaped board sits in this place in Voron's assembly."
+
+[[config]]
+section = "extruder"
+option = "rotation_distance"
+value = 22.6789511
+action = "set"
+why = "Voron's starting value for its 5 mm drive gears. Then calibrate."
+known = "published"
+link = "voron2:firmware/klipper_configurations/Octopus/Voron2_Octopus_Config.cfg#L241"
+
+[[config]]
+section = "extruder"
+option = "gear_ratio"
+value = "50:10"
+action = "set"
+why = "Clockwork 2's gears."
+known = "published"
+link = "voron2:firmware/klipper_configurations/Octopus/Voron2_Octopus_Config.cfg#L243"

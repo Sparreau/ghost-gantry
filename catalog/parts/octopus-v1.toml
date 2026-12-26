@@ -1,0 +1,15 @@
+id = "octopus-v1"
+name = "BTT Octopus V1"
+kind = "board"
+made = "bought"
+source = "none"
+about = "BTT's main board for printers with many motors. None of the toolhead swaps here change it."
+mass = { known = "guess", check = "Not needed: it doesn't move." }
+
+[cad]
+file = "octopus-v1.0"
+
+[[mounts_to]]
+mount = "bench"
+known = "derived"
+how = "It lies in the electronics bay, under the bed."

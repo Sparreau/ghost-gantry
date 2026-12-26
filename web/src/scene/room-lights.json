@@ -1,0 +1,8 @@
+{
+  "about": "Where the room's lights are, in meters: X right, Y up, front +Z, bench top at 0. Read by the page and by tools/room/build.py. After changing a position or size, bake again.",
+  "lights": [
+    { "name": "window", "position": [-1.69, 0.80, 0.55], "target": [0.0, 0.62, 0.55], "width": 1.40, "height": 1.10 },
+    { "name": "lamp", "position": [0.759, 0.831, 0.332], "target": [0.02, 0.15, 0.05], "width": 0.11, "height": 0.11 },
+    { "name": "bar", "position": [0.0, 0.782, -0.225], "target": [0.0, 0.0, -0.02], "width": 1.50, "height": 0.014 }
+  ]
+}

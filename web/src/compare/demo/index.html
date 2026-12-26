@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Compare with the model: demo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/src/ui/style.css">
+<style>
+  .compare { position: absolute; right: 18px; top: 16px; }
+  #print { position: absolute; left: 18px; top: 16px; display: flex; gap: 8px; align-items: center; }
+  .bare #ui { display: block; } .alone #ui { display: none; }
+</style>
+</head>
+<body>
+<div id="view"></div>
+<div id="ui"><div id="print"><span class="badge">MADE-UP PRINT</span><select id="which" aria-label="Print"></select></div></div>
+<script type="module" src="./demo.ts"></script>
+</body>
+</html>

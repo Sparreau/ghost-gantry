@@ -1,0 +1,55 @@
+id = "crossbow"
+name = "Crossbow filament cutter"
+kind = "cutter"
+made = "bought"
+source = "crossbow"
+tags = ["cutter"]
+about = "An aluminum cutter 7.7 mm thick that sits under the extruder. A lever cuts the filament when the toolhead pushes it against a fixed arm."
+mass = { g = 15, known = "derived", how = "3.7 cm3 of aluminum parts plus blade, magnets and screws in CAD" }
+
+[cad]
+file = "crossbow/Crossbow CNC filament cutter assembly.step"
+origin = [0, 0, 0]
+
+[[mounts_to]]
+mount = "cutter-crossbow"
+known = "published"
+link = "crossbow:README.md#L15"
+
+[[offers]]
+mount = "extruder-orbiter2"
+at = [0, 0, 8.8]
+note = "8.8 mm is A4Tv2's height. The first A4T's holder is 8.2 mm thick, so there the extruder sits 0.6 mm lower than drawn."
+known = "published"
+link = "crossbow:README.md#L20"
+
+[[offers]]
+mount = "extruder-sherpa-mini"
+at = [0, 0, 6.6]
+shares = "extruder-orbiter2"
+known = "published"
+link = "crossbow:README.md#L20"
+
+[[needs]]
+what = "The depressor arm on the gantry, for the lever to push against"
+tag = "depressor"
+known = "published"
+link = "crossbow:STL/README.md"
+
+[[buys]]
+item = "Hobby knife blade #17A or #4"
+qty = 1
+known = "published"
+link = "crossbow:README.md#L23"
+
+[[notes]]
+text = "Replace the blade every 3,000 to 4,000 cuts."
+known = "published"
+link = "crossbow:README.md#L23"
+
+[[config]]
+section = "gcode_macro _MMU_CUT_TIP_VARS"
+action = "add"
+why = "The cutter needs its position, travel and blade distance set, if Happy Hare runs the changer."
+known = "published"
+link = "happyhare:config/base/mmu_macro_vars.cfg"

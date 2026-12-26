@@ -1,0 +1,24 @@
+{
+  "name": "beads-bench",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "convert": "node tools/convert.mts",
+    "bench": "node tools/bench.mts",
+    "test": "node --test tools/*.test.mts"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "@types/three": "0.188.0",
+    "@webgpu/types": "0.1.74",
+    "puppeteer-core": "26.3.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
+}

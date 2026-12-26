@@ -1,0 +1,85 @@
+id = "voron-tap-r8"
+name = "Voron Tap R8"
+kind = "carriage"
+made = "assembly"
+source = "tap"
+tags = ["tap", "nozzle-probe"]
+about = "Carriage and probe in one: when the nozzle touches the bed, the whole toolhead slides up a short rail and trips a sensor."
+mass = { g = 109, known = "derived", how = "34 g of printed parts, 46 g of MGN9 rail and block, and 29 g of screws, inserts, magnets and sensor, from CAD volumes. Tap itself says about 50 g more than a stock carriage" }
+
+[cad]
+file = "tap-r8/VORON_Tap_R8.step"
+skip = ["Upper_D2HW", "Upper_optical_wired", "OPB990P51Z", "KW10", "MGN9 cutting tool"]
+origin = [0, 29.24, 49.08]
+
+[[mounts_to]]
+mount = "mgn12h"
+known = "published"
+link = "tap:README.md#L21"
+
+[[offers]]
+mount = "cw2-tap-face"
+at = [0, -17.4, -30.27]
+known = "derived"
+how = "Lower inserts and rail screw holes in VORON_Tap_R8.step."
+
+[[needs]]
+what = "Front-mounted extruder"
+tag = "front-extruder"
+known = "published"
+link = "tap:README.md#L22"
+
+[[needs]]
+what = "5 V at the toolhead, or the special 24 V sensor board"
+supply = "5V"
+known = "published"
+link = "tap:README.md#L24"
+
+[[hardware]]
+item = "M3x50 BHCS"
+qty = 2
+known = "published"
+link = "tap:BOM.md#L19"
+
+[[limits]]
+what = "acceleration"
+max = 5000
+unit = "mm/s2"
+known = "published"
+link = "tap:Manual/R8_errata.md#L18"
+why = "With two N35 magnets and two flat-head screws. Four N52 magnets allow 10,000."
+check = "Look at which magnets are in the Tap."
+
+[[config]]
+section = "probe"
+option = "x_offset"
+value = 0
+action = "set"
+why = "The nozzle is the probe."
+known = "published"
+link = "tap:config/tap_klipper_instructions.md#L19"
+
+[[config]]
+section = "probe"
+option = "y_offset"
+value = 0
+action = "set"
+why = "The nozzle is the probe."
+known = "published"
+link = "tap:config/tap_klipper_instructions.md#L19"
+
+[[config]]
+section = "probe"
+option = "z_offset"
+action = "recalibrate"
+why = "Tap needs its own offset, found with PROBE_CALIBRATE. Removing and refitting the toolhead can change it."
+known = "published"
+link = "tap:config/tap_klipper_instructions.md#L19"
+
+[[config]]
+section = "probe"
+option = "activate_gcode"
+action = "keep"
+why = "Keeps the nozzle at 150 C or less while it touches the bed."
+known = "published"
+link = "tap:config/tap_klipper_instructions.md#L21"

@@ -1,0 +1,28 @@
+id = "voron-24-frame"
+name = "Voron 2.4 frame, bed, panels and doors"
+kind = "frame"
+made = "bought"
+source = "voron2"
+about = "Everything that doesn't move. Extrusion lengths depend on the build size."
+mass = { known = "guess", check = "Not needed: it doesn't move." }
+
+[options]
+size = { choices = [250, 300, 330, 350], about = "Bed size in millimeters. 330 isn't a Voron size: lengths are worked out from the other three." }
+
+[cad]
+file = "voron-2.4r2/unpacked/Voron_2.4r2_Assembly.step"
+only = ["/Frame/", "/Bed Components/", "/Panels/", "/Z Idlers/", "/Exhaust Filter Assembly/"]
+origin = [0, 0, 0]
+size = 250
+
+[[offers]]
+mount = "gantry-24"
+at = [0, 0, 0]
+known = "derived"
+how = "Both are drawn in the same coordinates in the Voron 2.4 r2 model."
+
+[[offers]]
+mount = "bench"
+max = 4
+known = "published"
+link = "emu:README.md#L108"

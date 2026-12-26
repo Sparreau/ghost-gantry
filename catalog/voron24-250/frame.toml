@@ -1,0 +1,11 @@
+# The published machine, as Voron drew it. No printer here is this size; it's the check for the others.
+# How sure we are, and what to measure: ../voron24/NOTES.md
+
+assembly = "../voron24/assembly.toml"
+machine = "../voron24/machine.toml"
+name = "voron24-250"
+size = "250"
+printers = []
+# Height from docs.vorondesign.com/hardware.html.
+build = [250, 250, 220]
+skirts = "250"

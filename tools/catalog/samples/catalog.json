@@ -1,0 +1,2748 @@
+{
+ "format": 1,
+ "parts": {
+  "a4t-adapter-orbiter2-tap": {
+   "name": "A4T extruder adapter for Orbiter 2, CW2/Tap",
+   "kind": "extruder-adapter",
+   "made": "printed",
+   "about": "Fills the gap between the cowling and the extruder.",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": 7.8,
+    "known": "derived",
+    "how": "9.57 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "A4T toolhead",
+    "url": "https://github.com/Armchair-Heavy-Industries/A4T/tree/d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "commit": "d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "a4t1-seat-o2-tap",
+     "known": "published"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "extruder-orbiter2",
+     "known": "derived"
+    }
+   ]
+  },
+  "a4t-adapter-orbiter2-xol": {
+   "name": "A4T extruder adapter for Orbiter 2, Xol",
+   "kind": "extruder-adapter",
+   "made": "printed",
+   "about": "Fills the gap between the cowling and the extruder.",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": 7.9,
+    "known": "derived",
+    "how": "10.06 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "A4T toolhead",
+    "url": "https://github.com/Armchair-Heavy-Industries/A4T/tree/d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "commit": "d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "a4t1-seat-o2-xol",
+     "known": "published"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "extruder-orbiter2",
+     "known": "derived"
+    }
+   ]
+  },
+  "a4t-adapter-wwbmg-tap": {
+   "name": "A4T extruder adapter for WristWatch BMG, CW2/Tap",
+   "kind": "extruder-adapter",
+   "made": "printed",
+   "about": "Fills the gap between the cowling and the extruder.",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": 6.2,
+    "known": "derived",
+    "how": "6.78 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "A4T toolhead",
+    "url": "https://github.com/Armchair-Heavy-Industries/A4T/tree/d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "commit": "d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "a4t1-seat-sherpa-tap",
+     "known": "published"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "extruder-sherpa-mini",
+     "known": "derived"
+    }
+   ]
+  },
+  "a4t-adapter-wwbmg-xol": {
+   "name": "A4T extruder adapter for WristWatch BMG, Xol",
+   "kind": "extruder-adapter",
+   "made": "printed",
+   "about": "Fills the gap between the cowling and the extruder.",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": 6.5,
+    "known": "derived",
+    "how": "7.4 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "A4T toolhead",
+    "url": "https://github.com/Armchair-Heavy-Industries/A4T/tree/d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "commit": "d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "a4t1-seat-sherpa-xol",
+     "known": "published"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "extruder-sherpa-mini",
+     "known": "derived"
+    }
+   ]
+  },
+  "a4t-adapter-wwg2-tap": {
+   "name": "A4T extruder adapter for WristWatch G2, CW2/Tap",
+   "kind": "extruder-adapter",
+   "made": "printed",
+   "about": "Fills the gap between the cowling and the extruder.",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": 8.0,
+    "known": "derived",
+    "how": "9.73 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "A4T toolhead",
+    "url": "https://github.com/Armchair-Heavy-Industries/A4T/tree/d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "commit": "d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "a4t1-seat-o2-tap",
+     "known": "published"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "extruder-orbiter2",
+     "known": "derived"
+    }
+   ]
+  },
+  "a4t-adapter-wwg2-xol": {
+   "name": "A4T extruder adapter for WristWatch G2, Xol",
+   "kind": "extruder-adapter",
+   "made": "printed",
+   "about": "Fills the gap between the cowling and the extruder.",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": 8.0,
+    "known": "derived",
+    "how": "10.23 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "A4T toolhead",
+    "url": "https://github.com/Armchair-Heavy-Industries/A4T/tree/d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "commit": "d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "a4t1-seat-o2-xol",
+     "known": "published"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "extruder-orbiter2",
+     "known": "derived"
+    }
+   ]
+  },
+  "a4t-board-mount-orbiter2": {
+   "name": "A4T board mount for Orbiter 2",
+   "kind": "board-mount",
+   "made": "printed",
+   "about": "Holds a round 36 mm toolhead board behind the extruder motor.",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": 7.7,
+    "known": "derived",
+    "how": "8.03 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "A4T toolhead",
+    "url": "https://github.com/Armchair-Heavy-Industries/A4T/tree/d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "commit": "d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "motor-back-orbiter2",
+     "known": "published"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "board-36mm",
+     "known": "derived"
+    }
+   ]
+  },
+  "a4t-board-mount-sherpa-mini": {
+   "name": "A4T board mount for Sherpa Mini",
+   "kind": "board-mount",
+   "made": "printed",
+   "about": "Holds a round 36 mm toolhead board behind the extruder motor.",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": 5.4,
+    "known": "derived",
+    "how": "5.45 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "A4T toolhead",
+    "url": "https://github.com/Armchair-Heavy-Industries/A4T/tree/d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "commit": "d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "motor-back-sherpa-mini",
+     "known": "published"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "board-36mm",
+     "known": "derived"
+    }
+   ]
+  },
+  "a4t-board-mount-wwbmg": {
+   "name": "A4T board mount for WristWatch BMG",
+   "kind": "board-mount",
+   "made": "printed",
+   "about": "Holds a round 36 mm toolhead board behind the extruder motor.",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": 5.9,
+    "known": "derived",
+    "how": "5.91 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "A4T toolhead",
+    "url": "https://github.com/Armchair-Heavy-Industries/A4T/tree/d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "commit": "d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "motor-back-wwbmg",
+     "known": "published"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "board-36mm",
+     "known": "derived"
+    }
+   ]
+  },
+  "a4t-board-mount-wwg2": {
+   "name": "A4T board mount for WristWatch G2",
+   "kind": "board-mount",
+   "made": "printed",
+   "about": "Holds a round 36 mm toolhead board behind the extruder motor.",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": 7.0,
+    "known": "derived",
+    "how": "7.21 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "A4T toolhead",
+    "url": "https://github.com/Armchair-Heavy-Industries/A4T/tree/d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "commit": "d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "motor-back-wwg2",
+     "known": "published"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "board-36mm",
+     "known": "derived"
+    }
+   ]
+  },
+  "a4t-cowling-bambu-o2-tap": {
+   "name": "A4T cowling for Bambu-style hotends, Orbiter 2 spacing, CW2/Tap",
+   "kind": "toolhead-body",
+   "made": "printed",
+   "about": "Compact toolhead with two 4010 blowers in the body.",
+   "tags": [
+    "a4t",
+    "a4t1"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 46.8,
+    "known": "derived",
+    "how": "52.86 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "A4T toolhead",
+    "url": "https://github.com/Armchair-Heavy-Industries/A4T/tree/d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "commit": "d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "cw2-tap-face",
+     "known": "published"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "a4t1-seat-o2-tap",
+     "known": "derived"
+    },
+    {
+     "mount": "a4t-hotend-bambu",
+     "required": true,
+     "known": "published"
+    },
+    {
+     "mount": "fan-4010-blower",
+     "max": 2,
+     "required": true,
+     "known": "published"
+    },
+    {
+     "mount": "fan-2510",
+     "required": true,
+     "known": "published"
+    },
+    {
+     "mount": "a4t-hotend-duct",
+     "required": true,
+     "known": "published"
+    },
+    {
+     "mount": "leds-a4t",
+     "known": "published"
+    }
+   ]
+  },
+  "a4t-cowling-bambu-o2-xol": {
+   "name": "A4T cowling for Bambu-style hotends, Orbiter 2 spacing, Xol",
+   "kind": "toolhead-body",
+   "made": "printed",
+   "about": "Compact toolhead with two 4010 blowers in the body.",
+   "tags": [
+    "a4t",
+    "a4t1"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 46.8,
+    "known": "derived",
+    "how": "53.11 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "A4T toolhead",
+    "url": "https://github.com/Armchair-Heavy-Industries/A4T/tree/d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "commit": "d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "xol-face",
+     "known": "published"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "a4t1-seat-o2-xol",
+     "known": "derived"
+    },
+    {
+     "mount": "a4t-hotend-bambu",
+     "required": true,
+     "known": "published"
+    },
+    {
+     "mount": "fan-4010-blower",
+     "max": 2,
+     "required": true,
+     "known": "published"
+    },
+    {
+     "mount": "fan-2510",
+     "required": true,
+     "known": "published"
+    },
+    {
+     "mount": "a4t-hotend-duct",
+     "required": true,
+     "known": "published"
+    },
+    {
+     "mount": "leds-a4t",
+     "known": "published"
+    }
+   ]
+  },
+  "a4t-cowling-bambu-sherpa-tap": {
+   "name": "A4T cowling for Bambu-style hotends, Sherpa Mini spacing, CW2/Tap",
+   "kind": "toolhead-body",
+   "made": "printed",
+   "about": "Compact toolhead with two 4010 blowers in the body.",
+   "tags": [
+    "a4t",
+    "a4t1"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 46.6,
+    "known": "derived",
+    "how": "51.9 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "A4T toolhead",
+    "url": "https://github.com/Armchair-Heavy-Industries/A4T/tree/d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "commit": "d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "cw2-tap-face",
+     "known": "published"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "a4t1-seat-sherpa-tap",
+     "known": "derived"
+    },
+    {
+     "mount": "extruder-sherpa-mini",
+     "shares": "a4t1-seat-sherpa-tap",
+     "known": "published"
+    },
+    {
+     "mount": "a4t-hotend-bambu",
+     "required": true,
+     "known": "published"
+    },
+    {
+     "mount": "fan-4010-blower",
+     "max": 2,
+     "required": true,
+     "known": "published"
+    },
+    {
+     "mount": "fan-2510",
+     "required": true,
+     "known": "published"
+    },
+    {
+     "mount": "a4t-hotend-duct",
+     "required": true,
+     "known": "published"
+    },
+    {
+     "mount": "leds-a4t",
+     "known": "published"
+    }
+   ]
+  },
+  "a4t-cowling-bambu-sherpa-xol": {
+   "name": "A4T cowling for Bambu-style hotends, Sherpa Mini spacing, Xol",
+   "kind": "toolhead-body",
+   "made": "printed",
+   "about": "Compact toolhead with two 4010 blowers in the body.",
+   "tags": [
+    "a4t",
+    "a4t1"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 46.6,
+    "known": "derived",
+    "how": "51.89 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "A4T toolhead",
+    "url": "https://github.com/Armchair-Heavy-Industries/A4T/tree/d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "commit": "d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "xol-face",
+     "known": "published"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "a4t1-seat-sherpa-xol",
+     "known": "derived"
+    },
+    {
+     "mount": "extruder-sherpa-mini",
+     "shares": "a4t1-seat-sherpa-xol",
+     "known": "published"
+    },
+    {
+     "mount": "a4t-hotend-bambu",
+     "required": true,
+     "known": "published"
+    },
+    {
+     "mount": "fan-4010-blower",
+     "max": 2,
+     "required": true,
+     "known": "published"
+    },
+    {
+     "mount": "fan-2510",
+     "required": true,
+     "known": "published"
+    },
+    {
+     "mount": "a4t-hotend-duct",
+     "required": true,
+     "known": "published"
+    },
+    {
+     "mount": "leds-a4t",
+     "known": "published"
+    }
+   ]
+  },
+  "a4t-crossbow-holder-orbiter2": {
+   "name": "A4T Crossbow holder for Orbiter 2",
+   "kind": "extruder-adapter",
+   "made": "printed",
+   "about": "Replaces the extruder adapter and holds the Crossbow cutter under the extruder.",
+   "tags": [
+    "crossbow-adapter"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 5.5,
+    "known": "derived",
+    "how": "5.78 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "A4T toolhead",
+    "url": "https://github.com/Armchair-Heavy-Industries/A4T/tree/d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "commit": "d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "a4t1-seat-o2-xol",
+     "known": "published"
+    },
+    {
+     "mount": "a4t1-seat-o2-tap",
+     "known": "guess"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "cutter-crossbow",
+     "required": true,
+     "known": "derived"
+    }
+   ]
+  },
+  "a4t-crossbow-holder-wwbmg": {
+   "name": "A4T Crossbow holder for WristWatch BMG",
+   "kind": "extruder-adapter",
+   "made": "printed",
+   "about": "Replaces the extruder adapter and holds the Crossbow cutter under the extruder.",
+   "tags": [
+    "crossbow-adapter"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 4.7,
+    "known": "derived",
+    "how": "5.02 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "A4T toolhead",
+    "url": "https://github.com/Armchair-Heavy-Industries/A4T/tree/d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "commit": "d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "a4t1-seat-sherpa-xol",
+     "known": "published"
+    },
+    {
+     "mount": "a4t1-seat-sherpa-tap",
+     "known": "guess"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "cutter-crossbow",
+     "required": true,
+     "known": "derived"
+    }
+   ]
+  },
+  "a4t-crossbow-holder-wwg2": {
+   "name": "A4T Crossbow holder for WristWatch G2",
+   "kind": "extruder-adapter",
+   "made": "printed",
+   "about": "Replaces the extruder adapter and holds the Crossbow cutter under the extruder.",
+   "tags": [
+    "crossbow-adapter"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 5.1,
+    "known": "derived",
+    "how": "5.21 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "A4T toolhead",
+    "url": "https://github.com/Armchair-Heavy-Industries/A4T/tree/d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "commit": "d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "a4t1-seat-o2-xol",
+     "known": "published"
+    },
+    {
+     "mount": "a4t1-seat-o2-tap",
+     "known": "guess"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "cutter-crossbow",
+     "required": true,
+     "known": "derived"
+    }
+   ]
+  },
+  "a4t-hotend-duct-bambu": {
+   "name": "A4T hotend-fan duct for Bambu-style hotends",
+   "kind": "duct",
+   "made": "printed",
+   "about": "",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": 3.7,
+    "known": "derived",
+    "how": "3.85 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "A4T toolhead",
+    "url": "https://github.com/Armchair-Heavy-Industries/A4T/tree/d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "commit": "d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "a4t-hotend-duct",
+     "known": "published"
+    }
+   ],
+   "offers": []
+  },
+  "a4tv2-adapter-orbiter2-tap": {
+   "name": "A4Tv2 extruder adapter for Orbiter 2, CW2/Tap",
+   "kind": "extruder-adapter",
+   "made": "printed",
+   "about": "",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": 9.3,
+    "known": "derived",
+    "how": "11.57 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "A4Tv2 toolhead (prerelease)",
+    "url": "https://github.com/DW-Tas/A4Tv2/tree/25490aea9f4ddbf130e670d6b0df4e47233b884d",
+    "commit": "25490aea9f4ddbf130e670d6b0df4e47233b884d",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "a4t2-seat-o2-tap",
+     "known": "derived"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "extruder-orbiter2",
+     "known": "derived"
+    }
+   ]
+  },
+  "a4tv2-adapter-orbiter2-xol": {
+   "name": "A4Tv2 extruder adapter for Orbiter 2, Xol",
+   "kind": "extruder-adapter",
+   "made": "printed",
+   "about": "",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": 9.3,
+    "known": "derived",
+    "how": "12.28 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "A4Tv2 toolhead (prerelease)",
+    "url": "https://github.com/DW-Tas/A4Tv2/tree/25490aea9f4ddbf130e670d6b0df4e47233b884d",
+    "commit": "25490aea9f4ddbf130e670d6b0df4e47233b884d",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "a4t2-seat-o2-xol",
+     "known": "derived"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "extruder-orbiter2",
+     "known": "derived"
+    }
+   ]
+  },
+  "a4tv2-adapter-wwbmg-tap": {
+   "name": "A4Tv2 extruder adapter for WristWatch BMG, CW2/Tap",
+   "kind": "extruder-adapter",
+   "made": "printed",
+   "about": "",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": 8.0,
+    "known": "derived",
+    "how": "9.37 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "A4Tv2 toolhead (prerelease)",
+    "url": "https://github.com/DW-Tas/A4Tv2/tree/25490aea9f4ddbf130e670d6b0df4e47233b884d",
+    "commit": "25490aea9f4ddbf130e670d6b0df4e47233b884d",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "a4t2-seat-sherpa-tap",
+     "known": "derived"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "extruder-sherpa-mini",
+     "known": "derived"
+    }
+   ]
+  },
+  "a4tv2-adapter-wwbmg-xol": {
+   "name": "A4Tv2 extruder adapter for WristWatch BMG, Xol",
+   "kind": "extruder-adapter",
+   "made": "printed",
+   "about": "",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": 8.1,
+    "known": "derived",
+    "how": "10.1 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "A4Tv2 toolhead (prerelease)",
+    "url": "https://github.com/DW-Tas/A4Tv2/tree/25490aea9f4ddbf130e670d6b0df4e47233b884d",
+    "commit": "25490aea9f4ddbf130e670d6b0df4e47233b884d",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "a4t2-seat-sherpa-xol",
+     "known": "derived"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "extruder-sherpa-mini",
+     "known": "derived"
+    }
+   ]
+  },
+  "a4tv2-adapter-wwg2-tap": {
+   "name": "A4Tv2 extruder adapter for WristWatch G2, CW2/Tap",
+   "kind": "extruder-adapter",
+   "made": "printed",
+   "about": "",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": 9.2,
+    "known": "derived",
+    "how": "11.52 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "A4Tv2 toolhead (prerelease)",
+    "url": "https://github.com/DW-Tas/A4Tv2/tree/25490aea9f4ddbf130e670d6b0df4e47233b884d",
+    "commit": "25490aea9f4ddbf130e670d6b0df4e47233b884d",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "a4t2-seat-o2-tap",
+     "known": "derived"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "extruder-orbiter2",
+     "known": "derived"
+    }
+   ]
+  },
+  "a4tv2-adapter-wwg2-xol": {
+   "name": "A4Tv2 extruder adapter for WristWatch G2, Xol",
+   "kind": "extruder-adapter",
+   "made": "printed",
+   "about": "",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": 9.3,
+    "known": "derived",
+    "how": "12.21 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "A4Tv2 toolhead (prerelease)",
+    "url": "https://github.com/DW-Tas/A4Tv2/tree/25490aea9f4ddbf130e670d6b0df4e47233b884d",
+    "commit": "25490aea9f4ddbf130e670d6b0df4e47233b884d",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "a4t2-seat-o2-xol",
+     "known": "derived"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "extruder-orbiter2",
+     "known": "derived"
+    }
+   ]
+  },
+  "a4tv2-body-bambu-o2-tap": {
+   "name": "A4Tv2 main body for Bambu-style hotends, Orbiter 2 spacing, CW2/Tap",
+   "kind": "toolhead-body",
+   "made": "printed",
+   "about": "The next A4T: a slimmer body with separate ducts. A prerelease.",
+   "tags": [
+    "a4t",
+    "a4t2"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 25.3,
+    "known": "derived",
+    "how": "29.1 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "A4Tv2 toolhead (prerelease)",
+    "url": "https://github.com/DW-Tas/A4Tv2/tree/25490aea9f4ddbf130e670d6b0df4e47233b884d",
+    "commit": "25490aea9f4ddbf130e670d6b0df4e47233b884d",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "cw2-tap-face",
+     "known": "published"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "a4t2-seat-o2-tap",
+     "known": "derived"
+    },
+    {
+     "mount": "a4t-hotend-bambu",
+     "required": true,
+     "known": "derived"
+    },
+    {
+     "mount": "a4tv2-ducts",
+     "required": true,
+     "known": "derived"
+    },
+    {
+     "mount": "fan-2510",
+     "required": true,
+     "known": "published"
+    },
+    {
+     "mount": "a4t-hotend-duct",
+     "required": true,
+     "known": "derived"
+    },
+    {
+     "mount": "leds-a4t",
+     "known": "published"
+    }
+   ]
+  },
+  "a4tv2-body-bambu-o2-xol": {
+   "name": "A4Tv2 main body for Bambu-style hotends, Orbiter 2 spacing, Xol",
+   "kind": "toolhead-body",
+   "made": "printed",
+   "about": "The next A4T: a slimmer body with separate ducts. A prerelease.",
+   "tags": [
+    "a4t",
+    "a4t2"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 25.3,
+    "known": "derived",
+    "how": "29.1 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "A4Tv2 toolhead (prerelease)",
+    "url": "https://github.com/DW-Tas/A4Tv2/tree/25490aea9f4ddbf130e670d6b0df4e47233b884d",
+    "commit": "25490aea9f4ddbf130e670d6b0df4e47233b884d",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "xol-face",
+     "known": "published"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "a4t2-seat-o2-xol",
+     "known": "derived"
+    },
+    {
+     "mount": "a4t-hotend-bambu",
+     "required": true,
+     "known": "derived"
+    },
+    {
+     "mount": "a4tv2-ducts",
+     "required": true,
+     "known": "derived"
+    },
+    {
+     "mount": "fan-2510",
+     "required": true,
+     "known": "published"
+    },
+    {
+     "mount": "a4t-hotend-duct",
+     "required": true,
+     "known": "derived"
+    },
+    {
+     "mount": "leds-a4t",
+     "known": "published"
+    }
+   ]
+  },
+  "a4tv2-body-bambu-sherpa-tap": {
+   "name": "A4Tv2 main body for Bambu-style hotends, Sherpa Mini spacing, CW2/Tap",
+   "kind": "toolhead-body",
+   "made": "printed",
+   "about": "The next A4T: a slimmer body with separate ducts. A prerelease.",
+   "tags": [
+    "a4t",
+    "a4t2"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 25.3,
+    "known": "derived",
+    "how": "29.1 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "A4Tv2 toolhead (prerelease)",
+    "url": "https://github.com/DW-Tas/A4Tv2/tree/25490aea9f4ddbf130e670d6b0df4e47233b884d",
+    "commit": "25490aea9f4ddbf130e670d6b0df4e47233b884d",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "cw2-tap-face",
+     "known": "published"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "a4t2-seat-sherpa-tap",
+     "known": "derived"
+    },
+    {
+     "mount": "a4t-hotend-bambu",
+     "required": true,
+     "known": "derived"
+    },
+    {
+     "mount": "a4tv2-ducts",
+     "required": true,
+     "known": "derived"
+    },
+    {
+     "mount": "fan-2510",
+     "required": true,
+     "known": "published"
+    },
+    {
+     "mount": "a4t-hotend-duct",
+     "required": true,
+     "known": "derived"
+    },
+    {
+     "mount": "leds-a4t",
+     "known": "published"
+    }
+   ]
+  },
+  "a4tv2-body-bambu-sherpa-xol": {
+   "name": "A4Tv2 main body for Bambu-style hotends, Sherpa Mini spacing, Xol",
+   "kind": "toolhead-body",
+   "made": "printed",
+   "about": "The next A4T: a slimmer body with separate ducts. A prerelease.",
+   "tags": [
+    "a4t",
+    "a4t2"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 25.3,
+    "known": "derived",
+    "how": "29.1 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "A4Tv2 toolhead (prerelease)",
+    "url": "https://github.com/DW-Tas/A4Tv2/tree/25490aea9f4ddbf130e670d6b0df4e47233b884d",
+    "commit": "25490aea9f4ddbf130e670d6b0df4e47233b884d",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "xol-face",
+     "known": "published"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "a4t2-seat-sherpa-xol",
+     "known": "derived"
+    },
+    {
+     "mount": "a4t-hotend-bambu",
+     "required": true,
+     "known": "derived"
+    },
+    {
+     "mount": "a4tv2-ducts",
+     "required": true,
+     "known": "derived"
+    },
+    {
+     "mount": "fan-2510",
+     "required": true,
+     "known": "published"
+    },
+    {
+     "mount": "a4t-hotend-duct",
+     "required": true,
+     "known": "derived"
+    },
+    {
+     "mount": "leds-a4t",
+     "known": "published"
+    }
+   ]
+  },
+  "a4tv2-crossbow-adapter-orbiter2-xol": {
+   "name": "A4Tv2 Crossbow adapter for Orbiter 2, Xol",
+   "kind": "extruder-adapter",
+   "made": "printed",
+   "about": "Holds the Crossbow cutter under the extruder. The project publishes this for the Xol carriage only.",
+   "tags": [
+    "crossbow-adapter"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 6.7,
+    "known": "derived",
+    "how": "7.63 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "A4Tv2 toolhead (prerelease)",
+    "url": "https://github.com/DW-Tas/A4Tv2/tree/25490aea9f4ddbf130e670d6b0df4e47233b884d",
+    "commit": "25490aea9f4ddbf130e670d6b0df4e47233b884d",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "a4t2-seat-o2-xol",
+     "known": "derived"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "cutter-crossbow",
+     "required": true,
+     "known": "derived"
+    }
+   ]
+  },
+  "a4tv2-crossbow-adapter-wwbmg-xol": {
+   "name": "A4Tv2 Crossbow adapter for WristWatch BMG, Xol",
+   "kind": "extruder-adapter",
+   "made": "printed",
+   "about": "Holds the Crossbow cutter under the extruder. The project publishes this for the Xol carriage only.",
+   "tags": [
+    "crossbow-adapter"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 5.1,
+    "known": "derived",
+    "how": "5.52 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "A4Tv2 toolhead (prerelease)",
+    "url": "https://github.com/DW-Tas/A4Tv2/tree/25490aea9f4ddbf130e670d6b0df4e47233b884d",
+    "commit": "25490aea9f4ddbf130e670d6b0df4e47233b884d",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "a4t2-seat-sherpa-xol",
+     "known": "derived"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "cutter-crossbow",
+     "required": true,
+     "known": "derived"
+    }
+   ]
+  },
+  "a4tv2-crossbow-adapter-wwg2-xol": {
+   "name": "A4Tv2 Crossbow adapter for WristWatch G2, Xol",
+   "kind": "extruder-adapter",
+   "made": "printed",
+   "about": "Holds the Crossbow cutter under the extruder. The project publishes this for the Xol carriage only.",
+   "tags": [
+    "crossbow-adapter"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 6.8,
+    "known": "derived",
+    "how": "7.72 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "A4Tv2 toolhead (prerelease)",
+    "url": "https://github.com/DW-Tas/A4Tv2/tree/25490aea9f4ddbf130e670d6b0df4e47233b884d",
+    "commit": "25490aea9f4ddbf130e670d6b0df4e47233b884d",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "a4t2-seat-o2-xol",
+     "known": "derived"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "cutter-crossbow",
+     "required": true,
+     "known": "derived"
+    }
+   ]
+  },
+  "a4tv2-ducts-4010": {
+   "name": "A4Tv2 part-cooling ducts for 4010 blowers",
+   "kind": "duct",
+   "made": "printed",
+   "about": "Left and right.",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": 19.6,
+    "known": "derived",
+    "how": "20.5 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill, both sides"
+   },
+   "source": {
+    "name": "A4Tv2 toolhead (prerelease)",
+    "url": "https://github.com/DW-Tas/A4Tv2/tree/25490aea9f4ddbf130e670d6b0df4e47233b884d",
+    "commit": "25490aea9f4ddbf130e670d6b0df4e47233b884d",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "a4tv2-ducts",
+     "known": "derived"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "fan-4010-blower",
+     "max": 2,
+     "required": true,
+     "known": "published"
+    }
+   ]
+  },
+  "a4tv2-ducts-4015": {
+   "name": "A4Tv2 part-cooling ducts for 4015 blowers",
+   "kind": "duct",
+   "made": "printed",
+   "about": "Left and right.",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": 19.4,
+    "known": "derived",
+    "how": "20.1 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill, both sides"
+   },
+   "source": {
+    "name": "A4Tv2 toolhead (prerelease)",
+    "url": "https://github.com/DW-Tas/A4Tv2/tree/25490aea9f4ddbf130e670d6b0df4e47233b884d",
+    "commit": "25490aea9f4ddbf130e670d6b0df4e47233b884d",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "a4tv2-ducts",
+     "known": "derived"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "fan-4015-blower",
+     "max": 2,
+     "required": true,
+     "known": "published"
+    }
+   ]
+  },
+  "a4tv2-hotend-duct": {
+   "name": "A4Tv2 hotend-fan duct (default)",
+   "kind": "duct",
+   "made": "printed",
+   "about": "",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": 1.8,
+    "known": "derived",
+    "how": "1.75 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "A4Tv2 toolhead (prerelease)",
+    "url": "https://github.com/DW-Tas/A4Tv2/tree/25490aea9f4ddbf130e670d6b0df4e47233b884d",
+    "commit": "25490aea9f4ddbf130e670d6b0df4e47233b884d",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "a4t-hotend-duct",
+     "known": "derived"
+    }
+   ],
+   "offers": []
+  },
+  "bambu-style-hotend": {
+   "name": "Bambu-style hotend (unknown maker)",
+   "kind": "hotend",
+   "made": "bought",
+   "about": "A copy of the Bambu Lab hotend, as several makers sell. Their sizes and rated temperatures differ.",
+   "tags": [
+    "bambu-hotend"
+   ],
+   "stand_in": true,
+   "mass": {
+    "g": 30,
+    "known": "guess",
+    "check": "Weigh it, or find the order."
+   },
+   "source": {},
+   "mounts_to": [
+    {
+     "mount": "sb-hotend",
+     "known": "guess"
+    },
+    {
+     "mount": "a4t-hotend-bambu",
+     "known": "guess"
+    }
+   ],
+   "offers": []
+  },
+  "bfi-24-front-idler-left": {
+   "name": "Beefy Front Idler for the 2.4, left (B belt)",
+   "kind": "idler",
+   "made": "printed",
+   "about": "Reaches 17 mm inward past the Y extrusion, 9 mm less than stock, and 24 mm in front of it.",
+   "tags": [
+    "slim-front-idler"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 23.2,
+    "known": "derived",
+    "how": "25.5 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill (housing, cover, carrier and belt clamp)"
+   },
+   "source": {
+    "name": "Beefy Front Idlers",
+    "url": "https://github.com/clee/VoronBFI/tree/3ae9aceab5db11d579f20dc23cccdab06e089ec1",
+    "commit": "3ae9aceab5db11d579f20dc23cccdab06e089ec1",
+    "license": "GPL-3.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "front-idler-24-left",
+     "known": "derived"
+    }
+   ],
+   "offers": []
+  },
+  "bfi-24-front-idler-right": {
+   "name": "Beefy Front Idler for the 2.4, right (A belt)",
+   "kind": "idler",
+   "made": "printed",
+   "about": "Reaches 17 mm inward past the Y extrusion, 9 mm less than stock, and 24 mm in front of it.",
+   "tags": [
+    "slim-front-idler"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 23.2,
+    "known": "derived",
+    "how": "25.5 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill (housing, cover, carrier and belt clamp)"
+   },
+   "source": {
+    "name": "Beefy Front Idlers",
+    "url": "https://github.com/clee/VoronBFI/tree/3ae9aceab5db11d579f20dc23cccdab06e089ec1",
+    "commit": "3ae9aceab5db11d579f20dc23cccdab06e089ec1",
+    "license": "GPL-3.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "front-idler-24-right",
+     "known": "derived"
+    }
+   ],
+   "offers": []
+  },
+  "boxturtle": {
+   "name": "BoxTurtle V1.1 filament changer",
+   "kind": "filament-changer",
+   "made": "printed",
+   "about": "Four lanes in one box, in the style of Bambu's AMS.",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": null,
+    "known": "guess",
+    "check": "Not needed: it doesn't ride on the toolhead."
+   },
+   "source": {
+    "name": "BoxTurtle filament changer",
+    "url": "https://github.com/ArmoredTurtle/BoxTurtle/tree/1fc4b19c7b252addc492e818803caa12c3cd38c0",
+    "commit": "1fc4b19c7b252addc492e818803caa12c3cd38c0",
+    "license": "GPL-3.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "bench",
+     "known": "published"
+    }
+   ],
+   "offers": []
+  },
+  "clockwork2": {
+   "name": "Clockwork 2 extruder",
+   "kind": "extruder",
+   "made": "printed",
+   "about": "Voron's standard extruder, with BMG gears and a round 36 mm motor.",
+   "tags": [
+    "front-extruder"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": null,
+    "known": "guess",
+    "check": "Weigh it with its motor."
+   },
+   "source": {
+    "name": "Voron Stealthburner",
+    "url": "https://github.com/VoronDesign/Voron-Stealthburner/tree/1572a42e6df5d2f0ddf04a2145be4dc9c3693723",
+    "commit": "1572a42e6df5d2f0ddf04a2145be4dc9c3693723",
+    "license": "GPL-3.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "sb-extruder",
+     "known": "published"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "board-stealthburner",
+     "known": "derived"
+    }
+   ]
+  },
+  "crossbow-depressor-24": {
+   "name": "Crossbow depressor arm for a standard Voron gantry",
+   "kind": "depressor",
+   "made": "printed",
+   "about": "Screws to the gantry on the left. Extrusion backers need longer screws.",
+   "tags": [
+    "depressor"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 7.7,
+    "known": "derived",
+    "how": "8.58 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "Crossbow filament cutter",
+    "url": "https://github.com/DW-Tas/Crossbow-Filament-Cutter/tree/5395af65bed8c26566069b7009b9a7f8b7a05bb5",
+    "commit": "5395af65bed8c26566069b7009b9a7f8b7a05bb5",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "depressor-24",
+     "known": "published"
+    }
+   ],
+   "offers": []
+  },
+  "crossbow": {
+   "name": "Crossbow filament cutter",
+   "kind": "cutter",
+   "made": "bought",
+   "about": "An aluminum cutter 7.7 mm thick that sits under the extruder. A lever cuts the filament when the toolhead pushes it against a fixed arm.",
+   "tags": [
+    "cutter"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 15,
+    "known": "derived",
+    "how": "3.7 cm3 of aluminum parts plus blade, magnets and screws in CAD"
+   },
+   "source": {
+    "name": "Crossbow filament cutter",
+    "url": "https://github.com/DW-Tas/Crossbow-Filament-Cutter/tree/5395af65bed8c26566069b7009b9a7f8b7a05bb5",
+    "commit": "5395af65bed8c26566069b7009b9a7f8b7a05bb5",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "cutter-crossbow",
+     "known": "published"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "extruder-orbiter2",
+     "known": "published"
+    },
+    {
+     "mount": "extruder-sherpa-mini",
+     "shares": "extruder-orbiter2",
+     "known": "published"
+    }
+   ]
+  },
+  "ebb-sb2209-v10": {
+   "name": "BTT EBB SB2209 CAN V1.0",
+   "kind": "board",
+   "made": "bought",
+   "about": "Toolhead board in the shape of a Stealthburner's cable cover, with a TMC2209 and three fan outputs.",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": null,
+    "known": "guess",
+    "check": "Weigh it with its small connection board."
+   },
+   "source": {
+    "name": "BIGTREETECH EBB toolhead boards",
+    "url": "https://github.com/bigtreetech/EBB/tree/2b839d629b174dc1da4f470cd703e5b5fcb43cbe",
+    "commit": "2b839d629b174dc1da4f470cd703e5b5fcb43cbe",
+    "license": "none stated"
+   },
+   "mounts_to": [
+    {
+     "mount": "board-stealthburner",
+     "known": "derived"
+    }
+   ],
+   "offers": []
+  },
+  "ebb36-v12": {
+   "name": "BTT EBB36 CAN V1.2",
+   "kind": "board",
+   "made": "bought",
+   "about": "Round board that sits behind a 36 mm extruder motor. Two fan outputs, both at the supply voltage.",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": null,
+    "known": "guess",
+    "check": "Weigh it with its plugs."
+   },
+   "source": {
+    "name": "BIGTREETECH EBB toolhead boards",
+    "url": "https://github.com/bigtreetech/EBB/tree/2b839d629b174dc1da4f470cd703e5b5fcb43cbe",
+    "commit": "2b839d629b174dc1da4f470cd703e5b5fcb43cbe",
+    "license": "none stated"
+   },
+   "mounts_to": [
+    {
+     "mount": "board-36mm",
+     "known": "derived"
+    }
+   ],
+   "offers": []
+  },
+  "emu-changer": {
+   "name": "EMU filament changer",
+   "kind": "filament-changer",
+   "made": "printed",
+   "about": "One sealed, dry lane for each spool, each with its own motor. Any number of lanes.",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": null,
+    "known": "guess",
+    "check": "Not needed: it doesn't ride on the toolhead."
+   },
+   "source": {
+    "name": "EMU filament changer",
+    "url": "https://github.com/DW-Tas/EMU/tree/d50fe0c298b512d9c21fe5e70f17bc96709e18ae",
+    "commit": "d50fe0c298b512d9c21fe5e70f17bc96709e18ae",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "bench",
+     "known": "published"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "emu-lane",
+     "max": 12,
+     "known": "published"
+    }
+   ]
+  },
+  "emu-slb": {
+   "name": "EMU Solo Lane Board",
+   "kind": "board",
+   "made": "bought",
+   "about": "One lane of an EMU: motor, switches, lights, fan, humidity sensor and an output for a box heater. On the printer's CAN bus.",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": null,
+    "known": "guess",
+    "check": "Not needed: it doesn't ride on the toolhead."
+   },
+   "source": {
+    "name": "EMU filament changer",
+    "url": "https://github.com/DW-Tas/EMU/tree/d50fe0c298b512d9c21fe5e70f17bc96709e18ae",
+    "commit": "d50fe0c298b512d9c21fe5e70f17bc96709e18ae",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "emu-lane",
+     "known": "published"
+    }
+   ],
+   "offers": []
+  },
+  "fan-2510-24v": {
+   "name": "25 x 10 mm axial fan, 24 V",
+   "kind": "fan",
+   "made": "bought",
+   "about": "For a board that only gives its fans the supply voltage. Pick one with airflow close to the Delta's 4.3 CFM.",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": 7,
+    "known": "guess",
+    "check": "Read the fan's datasheet."
+   },
+   "source": {},
+   "mounts_to": [
+    {
+     "mount": "fan-2510",
+     "known": "guess"
+    }
+   ],
+   "offers": []
+  },
+  "fan-2510-delta-5v": {
+   "name": "Delta ASB02505SHA-AY6B, 25 x 10 mm, 5 V",
+   "kind": "fan",
+   "made": "bought",
+   "about": "A4T's recommended hotend fan: 15,000 rpm, with a speed signal.",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": 6.4,
+    "known": "published",
+    "link": "https://it.farnell.com/en-IT/delta-electronics-fans/asb02505sha-ay6b/axial-fan-25mm-5vdc-4-31cfm-31dba/dp/3533309"
+   },
+   "source": {
+    "url": "https://www.arrow.com/en/products/asb02505sha-ay6b/delta-electronics"
+   },
+   "mounts_to": [
+    {
+     "mount": "fan-2510",
+     "known": "published"
+    }
+   ],
+   "offers": []
+  },
+  "fan-4010-axial-24v": {
+   "name": "40 x 10 mm axial fan, 24 V",
+   "kind": "fan",
+   "made": "bought",
+   "about": "The Stealthburner's hotend fan.",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": 16,
+    "known": "guess",
+    "check": "Weigh it or read its label."
+   },
+   "source": {},
+   "mounts_to": [
+    {
+     "mount": "fan-4010-axial",
+     "known": "derived"
+    }
+   ],
+   "offers": []
+  },
+  "fan-4010-gdstime-12k-24v": {
+   "name": "GDStime 4010 blower, 12,000 rpm, 24 V",
+   "kind": "fan",
+   "made": "bought",
+   "about": "A4T's recommended part fan. Two are needed.",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": 15,
+    "known": "published",
+    "link": "https://west3d.com/products/gdstime-dc-24v-40x40x10-centrifugal-blower-fan-gdb4010-dual-ball-bearing-9500rpm-08a-xh2-54"
+   },
+   "source": {
+    "url": "https://west3d.com/products/gdstime-dc-24v-40x40x10-centrifugal-blower-fan-gdb4010-dual-ball-bearing-9500rpm-08a-xh2-54"
+   },
+   "mounts_to": [
+    {
+     "mount": "fan-4010-blower",
+     "known": "published"
+    }
+   ],
+   "offers": []
+  },
+  "fan-4015-peopoly": {
+   "name": "Peopoly Lancer 4015 blower",
+   "kind": "fan",
+   "made": "bought",
+   "about": "A4Tv2's stronger part fan. Sold by one maker only.",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": null,
+    "known": "guess",
+    "check": "Weigh one."
+   },
+   "source": {
+    "url": "https://peopoly.net/products/magneto-x-lancer-extruder-side-turbo-fan?variant=50568975810842"
+   },
+   "mounts_to": [
+    {
+     "mount": "fan-4015-blower",
+     "known": "published"
+    }
+   ],
+   "offers": []
+  },
+  "fan-5015-blower-24v": {
+   "name": "50 x 15 mm blower, 24 V",
+   "kind": "fan",
+   "made": "bought",
+   "about": "The Stealthburner's part fan.",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": 27,
+    "known": "published",
+    "link": "https://west3d.com/en-au/products/gdstime-dc-24v-50x50x15-centrifugal-blower-fan-gdb5015dual-ball-bearing-6000rpm-2-2w-1a-xh2-54",
+    "note": "GDStime GDB5015."
+   },
+   "source": {},
+   "mounts_to": [
+    {
+     "mount": "fan-5015-blower",
+     "known": "derived"
+    }
+   ],
+   "offers": []
+  },
+  "filament-sensor-after-extruder": {
+   "name": "Filament sensor after the extruder",
+   "kind": "sensor",
+   "made": "bought",
+   "about": "Many toolheads have one before and one after the extruder. The type and place here are only an example.",
+   "tags": [],
+   "stand_in": true,
+   "mass": {
+    "g": 3,
+    "known": "guess",
+    "check": "Too light to matter."
+   },
+   "source": {},
+   "mounts_to": [
+    {
+     "mount": "filament-sensor-spot",
+     "known": "guess"
+    }
+   ],
+   "offers": []
+  },
+  "filament-sensor-before-extruder": {
+   "name": "Filament sensor before the extruder",
+   "kind": "sensor",
+   "made": "bought",
+   "about": "Many toolheads have one before and one after the extruder. The type and place here are only an example.",
+   "tags": [],
+   "stand_in": true,
+   "mass": {
+    "g": 3,
+    "known": "guess",
+    "check": "Too light to matter."
+   },
+   "source": {},
+   "mounts_to": [
+    {
+     "mount": "filament-sensor-spot",
+     "known": "guess"
+    }
+   ],
+   "offers": []
+  },
+  "galileo2-g2e": {
+   "name": "Galileo 2 extruder (G2E)",
+   "kind": "extruder",
+   "made": "assembly",
+   "about": "A planetary extruder that replaces Clockwork 2 on a Stealthburner. LDO makes the only official kit.",
+   "tags": [
+    "front-extruder",
+    "galileo2-gears"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 184,
+    "known": "derived",
+    "how": "80 g of printed parts, a 92 g motor and 12 g of gears and screws. Printed parts from CAD in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "Galileo 2 extruder",
+    "url": "https://github.com/JaredC01/Galileo2/tree/98f8a37944d7277cd37231776400553cc402219f",
+    "commit": "98f8a37944d7277cd37231776400553cc402219f",
+    "license": "GPL-3.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "sb-extruder",
+     "known": "derived"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "board-stealthburner",
+     "known": "derived"
+    },
+    {
+     "mount": "filament-sensor-spot",
+     "max": 2,
+     "known": "guess"
+    }
+   ]
+  },
+  "leds-neopixel-3": {
+   "name": "Three small Neopixel boards",
+   "kind": "light",
+   "made": "bought",
+   "about": "The lights a Stealthburner uses. An A4T takes the same boards with solder pads.",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": 2,
+    "known": "guess",
+    "check": "Too light to matter."
+   },
+   "source": {},
+   "mounts_to": [
+    {
+     "mount": "leds-stealthburner",
+     "known": "derived"
+    },
+    {
+     "mount": "leds-a4t",
+     "known": "published"
+    }
+   ],
+   "offers": []
+  },
+  "octopus-v1": {
+   "name": "BTT Octopus V1",
+   "kind": "board",
+   "made": "bought",
+   "about": "BTT's main board for printers with many motors. None of the toolhead swaps here change it.",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": null,
+    "known": "guess",
+    "check": "Not needed: it doesn't move."
+   },
+   "source": {},
+   "mounts_to": [
+    {
+     "mount": "bench",
+     "known": "derived"
+    }
+   ],
+   "offers": []
+  },
+  "orbiter-2": {
+   "name": "Orbiter 2.0 extruder",
+   "kind": "extruder",
+   "made": "bought",
+   "about": "A bought planetary extruder with an LDO-36STH20-1004AHG motor.",
+   "tags": [
+    "front-extruder"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 135,
+    "known": "published",
+    "link": "https://www.orbiterprojects.com/orbiter-v2-0/",
+    "note": "The page doesn't say so, but this must include the motor, which is 92 g by itself."
+   },
+   "source": {
+    "url": "https://www.orbiterprojects.com/orbiter-v2-0/",
+    "license": "CC-BY-NC-SA (the site names both 3.0 and 4.0)"
+   },
+   "mounts_to": [
+    {
+     "mount": "extruder-orbiter2",
+     "known": "derived"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "motor-back-orbiter2",
+     "known": "published"
+    }
+   ]
+  },
+  "ramalama-24-front-idler-left": {
+   "name": "Ramalama2's front idler for the 2.4, left (B belt)",
+   "kind": "idler",
+   "made": "printed",
+   "about": "9 mm thinner than stock.",
+   "tags": [
+    "slim-front-idler"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 22.7,
+    "known": "derived",
+    "how": "26.5 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill (housing, cover and inlet)"
+   },
+   "source": {
+    "name": "Ramalama2's front idlers",
+    "url": "https://github.com/Ramalama2/Voron-2-Mods/tree/f23cdfd632fe65a097c42ec55a356ad97a49a80d",
+    "commit": "f23cdfd632fe65a097c42ec55a356ad97a49a80d",
+    "license": "GPL-3.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "front-idler-24-left",
+     "known": "derived"
+    }
+   ],
+   "offers": []
+  },
+  "ramalama-24-front-idler-right": {
+   "name": "Ramalama2's front idler for the 2.4, right (A belt)",
+   "kind": "idler",
+   "made": "printed",
+   "about": "9 mm thinner than stock.",
+   "tags": [
+    "slim-front-idler"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 22.7,
+    "known": "derived",
+    "how": "26.5 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill (housing, cover and inlet)"
+   },
+   "source": {
+    "name": "Ramalama2's front idlers",
+    "url": "https://github.com/Ramalama2/Voron-2-Mods/tree/f23cdfd632fe65a097c42ec55a356ad97a49a80d",
+    "commit": "f23cdfd632fe65a097c42ec55a356ad97a49a80d",
+    "license": "GPL-3.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "front-idler-24-right",
+     "known": "derived"
+    }
+   ],
+   "offers": []
+  },
+  "revo-voron": {
+   "name": "E3D Revo Voron hotend",
+   "kind": "hotend",
+   "made": "bought",
+   "about": "E3D's hotend made for Voron's printheads. Its nozzle and heatbreak are one piece.",
+   "tags": [
+    "revo"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 40,
+    "known": "guess",
+    "check": "Weigh it."
+   },
+   "source": {},
+   "mounts_to": [
+    {
+     "mount": "sb-hotend",
+     "known": "derived"
+    }
+   ],
+   "offers": []
+  },
+  "sb-printhead-bambu": {
+   "name": "Stealthburner printhead for a Bambu-style hotend (unknown design)",
+   "kind": "toolhead-body",
+   "made": "printed",
+   "about": "Voron publishes no printhead for this hotend, but there are community ones. This stands in for them.",
+   "tags": [
+    "stealthburner"
+   ],
+   "stand_in": true,
+   "mass": {
+    "g": 51,
+    "known": "guess",
+    "check": "Weigh it, or name the design. Taken from Voron's Revo printhead."
+   },
+   "source": {
+    "name": "Voron Stealthburner",
+    "url": "https://github.com/VoronDesign/Voron-Stealthburner/tree/1572a42e6df5d2f0ddf04a2145be4dc9c3693723",
+    "commit": "1572a42e6df5d2f0ddf04a2145be4dc9c3693723",
+    "license": "GPL-3.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "cw2-tap-face",
+     "known": "derived"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "sb-hotend",
+     "known": "guess"
+    },
+    {
+     "mount": "sb-extruder",
+     "known": "derived"
+    },
+    {
+     "mount": "sb-front",
+     "known": "derived"
+    }
+   ]
+  },
+  "sb-printhead-dragon": {
+   "name": "Stealthburner printhead for Phaetus Dragon",
+   "kind": "toolhead-body",
+   "made": "printed",
+   "about": "Front and rear halves that hold the hotend.",
+   "tags": [
+    "stealthburner"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 50.6,
+    "known": "derived",
+    "how": "57.4 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill, taken from the Revo Voron version"
+   },
+   "source": {
+    "name": "Voron Stealthburner",
+    "url": "https://github.com/VoronDesign/Voron-Stealthburner/tree/1572a42e6df5d2f0ddf04a2145be4dc9c3693723",
+    "commit": "1572a42e6df5d2f0ddf04a2145be4dc9c3693723",
+    "license": "GPL-3.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "cw2-tap-face",
+     "known": "derived"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "sb-hotend",
+     "known": "published"
+    },
+    {
+     "mount": "sb-extruder",
+     "known": "derived"
+    },
+    {
+     "mount": "sb-front",
+     "known": "derived"
+    }
+   ]
+  },
+  "sb-printhead-revo-voron": {
+   "name": "Stealthburner printhead for E3D Revo Voron",
+   "kind": "toolhead-body",
+   "made": "printed",
+   "about": "Front and rear halves that hold the hotend.",
+   "tags": [
+    "stealthburner"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 50,
+    "known": "guess",
+    "check": "Weigh it."
+   },
+   "source": {
+    "name": "Voron Stealthburner",
+    "url": "https://github.com/VoronDesign/Voron-Stealthburner/tree/1572a42e6df5d2f0ddf04a2145be4dc9c3693723",
+    "commit": "1572a42e6df5d2f0ddf04a2145be4dc9c3693723",
+    "license": "GPL-3.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "cw2-tap-face",
+     "known": "derived"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "sb-hotend",
+     "known": "published"
+    },
+    {
+     "mount": "sb-extruder",
+     "known": "derived"
+    },
+    {
+     "mount": "sb-front",
+     "known": "derived"
+    }
+   ]
+  },
+  "sherpa-mini": {
+   "name": "Sherpa Mini extruder",
+   "kind": "extruder",
+   "made": "printed",
+   "about": "A small extruder from Annex Engineering for BMG or RIDGA v2 gears and a pancake motor with a 10-tooth gear.",
+   "tags": [
+    "front-extruder"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 112,
+    "known": "derived",
+    "how": "12 g of printed parts from CAD, a 92 g motor and 8 g of gears",
+    "check": "Weigh the motor you buy: pancake motors run from 70 to 95 g."
+   },
+   "source": {
+    "name": "Sherpa Mini extruder",
+    "url": "https://github.com/Annex-Engineering/Sherpa_Mini-Extruder/tree/e95e98dcb83f523c33f022acfd5be4893082ae3c",
+    "commit": "e95e98dcb83f523c33f022acfd5be4893082ae3c",
+    "license": "see repo LICENSE.md"
+   },
+   "mounts_to": [
+    {
+     "mount": "extruder-sherpa-mini",
+     "known": "derived"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "motor-back-sherpa-mini",
+     "known": "published"
+    }
+   ]
+  },
+  "stealthburner-cover": {
+   "name": "Stealthburner front cover",
+   "kind": "toolhead-body",
+   "made": "printed",
+   "about": "The nose of the Stealthburner: holds the hotend fan, the part fan and the lights.",
+   "tags": [
+    "stealthburner"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 39.5,
+    "known": "derived",
+    "how": "42.4 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "Voron Stealthburner",
+    "url": "https://github.com/VoronDesign/Voron-Stealthburner/tree/1572a42e6df5d2f0ddf04a2145be4dc9c3693723",
+    "commit": "1572a42e6df5d2f0ddf04a2145be4dc9c3693723",
+    "license": "GPL-3.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "sb-front",
+     "known": "derived"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "fan-4010-axial",
+     "required": true,
+     "known": "derived"
+    },
+    {
+     "mount": "fan-5015-blower",
+     "required": true,
+     "known": "derived"
+    },
+    {
+     "mount": "leds-stealthburner",
+     "known": "derived"
+    }
+   ]
+  },
+  "voron-24-frame": {
+   "name": "Voron 2.4 frame, bed, panels and doors",
+   "kind": "frame",
+   "made": "bought",
+   "about": "Everything that doesn't move. Extrusion lengths depend on the build size.",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": null,
+    "known": "guess",
+    "check": "Not needed: it doesn't move."
+   },
+   "source": {
+    "name": "Voron 2.4",
+    "url": "https://github.com/VoronDesign/Voron-2/tree/7b32e405f0719881cca782500c822e01e3b16bf2",
+    "commit": "7b32e405f0719881cca782500c822e01e3b16bf2",
+    "license": "GPL-3.0"
+   },
+   "mounts_to": [],
+   "offers": [
+    {
+     "mount": "gantry-24",
+     "known": "derived"
+    },
+    {
+     "mount": "bench",
+     "max": 4,
+     "known": "published"
+    }
+   ]
+  },
+  "voron-24-front-idler-left": {
+   "name": "Voron 2.4 stock front idler, left (B belt)",
+   "kind": "idler",
+   "made": "printed",
+   "about": "Reaches 26 mm inward past the Y extrusion and 24.5 mm in front of it.",
+   "tags": [
+    "stock-front-idler"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 30.0,
+    "known": "derived",
+    "how": "32.8 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill, with the tensioner"
+   },
+   "source": {
+    "name": "Voron 2.4",
+    "url": "https://github.com/VoronDesign/Voron-2/tree/7b32e405f0719881cca782500c822e01e3b16bf2",
+    "commit": "7b32e405f0719881cca782500c822e01e3b16bf2",
+    "license": "GPL-3.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "front-idler-24-left",
+     "known": "derived"
+    }
+   ],
+   "offers": []
+  },
+  "voron-24-front-idler-right": {
+   "name": "Voron 2.4 stock front idler, right (A belt)",
+   "kind": "idler",
+   "made": "printed",
+   "about": "Reaches 26 mm inward past the Y extrusion and 24.5 mm in front of it.",
+   "tags": [
+    "stock-front-idler"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 30.0,
+    "known": "derived",
+    "how": "32.8 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill, with the tensioner"
+   },
+   "source": {
+    "name": "Voron 2.4",
+    "url": "https://github.com/VoronDesign/Voron-2/tree/7b32e405f0719881cca782500c822e01e3b16bf2",
+    "commit": "7b32e405f0719881cca782500c822e01e3b16bf2",
+    "license": "GPL-3.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "front-idler-24-right",
+     "known": "derived"
+    }
+   ],
+   "offers": []
+  },
+  "voron-24-gantry": {
+   "name": "Voron 2.4 gantry",
+   "kind": "gantry",
+   "made": "assembly",
+   "about": "The X and Y extrusions and rails, the XY joints, the AB drives and the Z joints. The front idlers are separate parts.",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": null,
+    "known": "guess",
+    "check": "Weigh the gantry, or skip: only the toolhead's mass changes here."
+   },
+   "source": {
+    "name": "Voron 2.4",
+    "url": "https://github.com/VoronDesign/Voron-2/tree/7b32e405f0719881cca782500c822e01e3b16bf2",
+    "commit": "7b32e405f0719881cca782500c822e01e3b16bf2",
+    "license": "GPL-3.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "gantry-24",
+     "known": "derived"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "mgn12h",
+     "known": "derived"
+    },
+    {
+     "mount": "front-idler-24-left",
+     "known": "derived"
+    },
+    {
+     "mount": "front-idler-24-right",
+     "known": "derived"
+    },
+    {
+     "mount": "depressor-24",
+     "known": "published"
+    }
+   ]
+  },
+  "voron-cw2-carriage": {
+   "name": "Voron Clockwork 2 carriage",
+   "kind": "carriage",
+   "made": "printed",
+   "about": "The standard carriage for an inductive or Klicky-style probe.",
+   "tags": [],
+   "stand_in": false,
+   "mass": {
+    "g": 45,
+    "known": "derived",
+    "how": "The two printed halves are 51.2 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "Voron Stealthburner",
+    "url": "https://github.com/VoronDesign/Voron-Stealthburner/tree/1572a42e6df5d2f0ddf04a2145be4dc9c3693723",
+    "commit": "1572a42e6df5d2f0ddf04a2145be4dc9c3693723",
+    "license": "GPL-3.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "mgn12h",
+     "known": "derived"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "cw2-tap-face",
+     "known": "derived"
+    }
+   ]
+  },
+  "voron-tap-r8": {
+   "name": "Voron Tap R8",
+   "kind": "carriage",
+   "made": "assembly",
+   "about": "Carriage and probe in one: when the nozzle touches the bed, the whole toolhead slides up a short rail and trips a sensor.",
+   "tags": [
+    "tap",
+    "nozzle-probe"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 109,
+    "known": "derived",
+    "how": "34 g of printed parts, 46 g of MGN9 rail and block, and 29 g of screws, inserts, magnets and sensor, from CAD volumes. Tap itself says about 50 g more than a stock carriage"
+   },
+   "source": {
+    "name": "Voron Tap",
+    "url": "https://github.com/VoronDesign/Voron-Tap/tree/29e900094a0f094aad88493c76ec5a6d39f94812",
+    "commit": "29e900094a0f094aad88493c76ec5a6d39f94812",
+    "license": "GPL-3.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "mgn12h",
+     "known": "published"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "cw2-tap-face",
+     "known": "derived"
+    }
+   ]
+  },
+  "wristwatch-bmg-a4t": {
+   "name": "WristWatch BMG for A4T, two filament sensors",
+   "kind": "extruder",
+   "made": "printed",
+   "about": "A4T's own version: Sherpa Mini spacing, tuned for RIDGA v2 gears. This body has a filament sensor before and after the gears.",
+   "tags": [
+    "front-extruder"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 120,
+    "known": "derived",
+    "how": "20 g of printed parts from CAD, a 92 g motor like the Galileo 2's and 8 g of gears",
+    "check": "Weigh the motor you buy: pancake motors run from 70 to 95 g."
+   },
+   "source": {
+    "name": "A4T toolhead",
+    "url": "https://github.com/Armchair-Heavy-Industries/A4T/tree/d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "commit": "d675d3518c5a6213bb0d9dcc7380bbf9342066df",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "extruder-sherpa-mini",
+     "known": "published"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "motor-back-wwbmg",
+     "known": "published"
+    },
+    {
+     "mount": "filament-sensor-spot",
+     "max": 2,
+     "known": "published"
+    }
+   ]
+  },
+  "wristwatch-bmg": {
+   "name": "WristWatch BMG extruder",
+   "kind": "extruder",
+   "made": "printed",
+   "about": "A small extruder with BMG or RIDGA gears. The original has Orbiter 2 spacing.",
+   "tags": [
+    "front-extruder"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 120,
+    "known": "derived",
+    "how": "20 g of printed parts from CAD, a 92 g motor like the Galileo 2's and 8 g of gears",
+    "check": "Weigh the motor you buy: pancake motors run from 70 to 95 g."
+   },
+   "source": {
+    "name": "WristWatch BMG extruder",
+    "url": "https://github.com/bythorsthunder/Voron_Mods/tree/7be44f0a8e23e4b8d938e2354b8bfd3ad595644b",
+    "commit": "7be44f0a8e23e4b8d938e2354b8bfd3ad595644b",
+    "license": "GPL-3.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "extruder-orbiter2",
+     "known": "published"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "motor-back-wwbmg",
+     "known": "published"
+    }
+   ]
+  },
+  "wristwatch-g2": {
+   "name": "WristWatch G2 extruder",
+   "kind": "extruder",
+   "made": "printed",
+   "about": "A small printed body for the insides of a Galileo 2 kit.",
+   "tags": [
+    "front-extruder",
+    "galileo2-gears"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 127,
+    "known": "derived",
+    "how": "23 g of printed parts, a 92 g motor and 12 g of gears and screws. Printed parts from CAD in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "WristWatch G2 extruder",
+    "url": "https://github.com/tetsu97/WristWatch-G2-Extruder/tree/8b24c22c8f4301a6d1c691f4ccfa295f3dcf43f3",
+    "commit": "8b24c22c8f4301a6d1c691f4ccfa295f3dcf43f3",
+    "license": "GPL-3.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "extruder-orbiter2",
+     "known": "published"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "motor-back-wwg2",
+     "known": "derived"
+    }
+   ]
+  },
+  "xol-carriage-v1": {
+   "name": "Xol carriage",
+   "kind": "carriage",
+   "made": "printed",
+   "about": "Carriage with swappable probe modules. Tap isn't one of them: it would replace this carriage.",
+   "tags": [
+    "xol-carriage"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": null,
+    "known": "guess",
+    "check": "Weigh it once printed. The newer v2 comes to about 16 g."
+   },
+   "source": {
+    "name": "Xol toolhead and carriage",
+    "url": "https://github.com/Armchair-Heavy-Industries/Xol-Toolhead/tree/c00b13ef851d38fef6e295e18296650e1ca50d7e",
+    "commit": "c00b13ef851d38fef6e295e18296650e1ca50d7e",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "mgn12h",
+     "known": "published"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "xol-face",
+     "known": "derived"
+    },
+    {
+     "mount": "xol-probe",
+     "known": "published"
+    }
+   ]
+  },
+  "xol-carriage-v2": {
+   "name": "Printed Xol carriage v2",
+   "kind": "carriage",
+   "made": "printed",
+   "about": "For Beacon, Cartographer or Klicky probes and 6 mm belts on the stock belt path.",
+   "tags": [
+    "xol-carriage"
+   ],
+   "stand_in": false,
+   "mass": {
+    "g": 16.1,
+    "known": "derived",
+    "how": "17.84 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill"
+   },
+   "source": {
+    "name": "Printed Xol carriage v2",
+    "url": "https://github.com/DW-Tas/Printed-Xol-Carriage-v2/tree/cdf3241e8e9569ac478ad20761419c70701ae746",
+    "commit": "cdf3241e8e9569ac478ad20761419c70701ae746",
+    "license": "CC-BY-NC-SA-4.0"
+   },
+   "mounts_to": [
+    {
+     "mount": "mgn12h",
+     "known": "published"
+    }
+   ],
+   "offers": [
+    {
+     "mount": "xol-face",
+     "known": "derived"
+    },
+    {
+     "mount": "xol-probe",
+     "known": "published"
+    }
+   ]
+  }
+ },
+ "mounts": {
+  "mgn12h": {
+   "name": "MGN12H rail block",
+   "about": "The X axis's sliding block. Four M3 screws into the block."
+  },
+  "cw2-tap-face": {
+   "name": "Clockwork 2 and Tap toolhead face",
+   "about": "The face a Stealthburner hangs on: two M3 inserts at the bottom, two screws to hook over, and two M3 inserts at the top on a face 7.8 mm further back. The top screws go in from the front."
+  },
+  "xol-face": {
+   "name": "Xol carriage toolhead face",
+   "about": "The same six positions as the Clockwork 2 and Tap face, but the top screws come from behind, through the carriage, into nuts in the toolhead. So toolhead parts are printed for one face or the other."
+  },
+  "sb-hotend": {
+   "name": "Stealthburner printhead's hotend pocket",
+   "about": "Different for every hotend: each printhead version is printed for one hotend."
+  },
+  "a4t-hotend-bambu": {
+   "name": "A4T pocket for a Bambu Lab-style hotend",
+   "about": "Two pairs of small screws from the side, 6.85 mm apart vertically."
+  },
+  "sb-extruder": {
+   "name": "Stealthburner extruder position",
+   "about": "On top of the Stealthburner printhead, and screwed to the carriage's two upper inserts with M3x30 screws. Clockwork 2 and Galileo 2 (G2E) fit."
+  },
+  "sb-front": {
+   "name": "Stealthburner front cover position",
+   "about": "The Stealthburner body with its fans covers the printhead, held by two M3x50 screws through to the carriage's lower inserts."
+  },
+  "a4t1-seat-o2-tap": {
+   "name": "A4T top seat, Orbiter 2 spacing, CW2/Tap",
+   "about": "Where an extruder adapter sits in an A4T body made for Orbiter 2 spacing and a CW2/Tap carriage. The extruder's underside ends up 8.4 mm above the seat."
+  },
+  "a4t1-seat-o2-xol": {
+   "name": "A4T top seat, Orbiter 2 spacing, Xol",
+   "about": "Where an extruder adapter sits in an A4T body made for Orbiter 2 spacing and a Xol carriage. The extruder's underside ends up 8.4 mm above the seat."
+  },
+  "a4t1-seat-sherpa-tap": {
+   "name": "A4T top seat, Sherpa Mini spacing, CW2/Tap",
+   "about": "Where an extruder adapter sits in an A4T body made for Sherpa Mini spacing and a CW2/Tap carriage. The extruder's underside ends up 5.6 mm above the seat."
+  },
+  "a4t1-seat-sherpa-xol": {
+   "name": "A4T top seat, Sherpa Mini spacing, Xol",
+   "about": "Where an extruder adapter sits in an A4T body made for Sherpa Mini spacing and a Xol carriage. The extruder's underside ends up 5.6 mm above the seat."
+  },
+  "a4t2-seat-o2-tap": {
+   "name": "A4Tv2 top seat, Orbiter 2 spacing, CW2/Tap",
+   "about": "Where an extruder adapter sits in an A4Tv2 body made for Orbiter 2 spacing and a CW2/Tap carriage. The extruder's underside ends up 8.8 mm above the seat."
+  },
+  "a4t2-seat-o2-xol": {
+   "name": "A4Tv2 top seat, Orbiter 2 spacing, Xol",
+   "about": "Where an extruder adapter sits in an A4Tv2 body made for Orbiter 2 spacing and a Xol carriage. The extruder's underside ends up 8.8 mm above the seat."
+  },
+  "a4t2-seat-sherpa-tap": {
+   "name": "A4Tv2 top seat, Sherpa Mini spacing, CW2/Tap",
+   "about": "Where an extruder adapter sits in an A4Tv2 body made for Sherpa Mini spacing and a CW2/Tap carriage. The extruder's underside ends up 6.6 mm above the seat."
+  },
+  "a4t2-seat-sherpa-xol": {
+   "name": "A4Tv2 top seat, Sherpa Mini spacing, Xol",
+   "about": "Where an extruder adapter sits in an A4Tv2 body made for Sherpa Mini spacing and a Xol carriage. The extruder's underside ends up 6.6 mm above the seat."
+  },
+  "extruder-orbiter2": {
+   "name": "Orbiter 2 extruder spacing",
+   "about": "Two vertical M3 screws, 37 mm apart, off center: 17.5 mm to one side of the filament and 19.5 mm to the other."
+  },
+  "extruder-sherpa-mini": {
+   "name": "Sherpa Mini extruder spacing",
+   "about": "Two vertical M3 screws, 43.5 mm apart, centered on the filament."
+  },
+  "cutter-crossbow": {
+   "name": "Crossbow cutter pocket",
+   "about": "A pocket under the extruder for the 7.7 mm thick Crossbow. The extruder's two screws pass through the cutter."
+  },
+  "board-stealthburner": {
+   "name": "Stealthburner-shaped toolhead board position",
+   "about": "On edge at the back of a Clockwork 2 or Galileo 2 extruder, in place of the cable cover. The board has two 3.5 mm holes, 17.5 mm apart on a slant."
+  },
+  "board-36mm": {
+   "name": "Round 36 mm toolhead board position",
+   "about": "Behind a round 36 mm extruder motor. The board has two 3.1 mm holes, 43.85 mm apart. Mounts for A4T and Xol have two M3 inserts at 43.84 mm."
+  },
+  "motor-back-wwg2": {
+   "name": "Back of the WristWatch G2's motor",
+   "about": "Two threaded standoffs, 20 or 21 mm long, on the motor's own screws hold a board mount made for this extruder."
+  },
+  "motor-back-wwbmg": {
+   "name": "Back of the WristWatch BMG's motor",
+   "about": "Two threaded standoffs, 20 or 21 mm long, on the motor's own screws hold a board mount made for this extruder."
+  },
+  "motor-back-orbiter2": {
+   "name": "Back of the Orbiter 2's motor",
+   "about": "Two threaded standoffs, 20 or 21 mm long, on the motor's own screws hold a board mount made for this extruder."
+  },
+  "motor-back-sherpa-mini": {
+   "name": "Back of the Sherpa Mini's motor",
+   "about": "Two threaded standoffs, 20 or 21 mm long, on the motor's own screws hold a board mount made for this extruder."
+  },
+  "filament-sensor-spot": {
+   "name": "Filament sensor beside the extruder",
+   "about": "A switch or Hall sensor just before or just after the extruder's gears. Printed into some extruder bodies, missing from most."
+  },
+  "fan-2510": {
+   "name": "25 x 10 mm axial fan pocket",
+   "about": "The hotend fan of A4T and Xol toolheads."
+  },
+  "fan-4010-axial": {
+   "name": "40 x 10 mm axial fan position",
+   "about": "The Stealthburner's hotend fan."
+  },
+  "fan-5015-blower": {
+   "name": "50 x 15 mm blower position",
+   "about": "The Stealthburner's part fan."
+  },
+  "fan-4010-blower": {
+   "name": "40 x 10 mm blower slot",
+   "about": "One on each side of an A4T. A friction fit."
+  },
+  "fan-4015-blower": {
+   "name": "40 x 15 mm blower slot",
+   "about": "One on each side of an A4Tv2 with the 4015 ducts."
+  },
+  "a4tv2-ducts": {
+   "name": "A4Tv2 duct pair position",
+   "about": "Left and right part-cooling ducts screw to the sides of the A4Tv2 body and carry the lower M3x50 screws."
+  },
+  "a4t-hotend-duct": {
+   "name": "A4T hotend-fan duct slot",
+   "about": "Slides in from below and locks the 2510 fan. Made for one group of hotends each."
+  },
+  "leds-stealthburner": {
+   "name": "Stealthburner light positions",
+   "about": "One logo light and two nozzle lights on small Neopixel boards."
+  },
+  "leds-a4t": {
+   "name": "A4T light positions",
+   "about": "One status light and two nozzle lights. The same small Neopixel boards as the Stealthburner."
+  },
+  "front-idler-24-left": {
+   "name": "Voron 2.4 front idler, left (B belt)",
+   "about": "The front end of the left Y extrusion."
+  },
+  "front-idler-24-right": {
+   "name": "Voron 2.4 front idler, right (A belt)",
+   "about": "The front end of the right Y extrusion. The two belts run at different heights, so left and right parts differ."
+  },
+  "gantry-24": {
+   "name": "Voron 2.4 gantry",
+   "about": "The flying gantry: X extrusion and rail, XY joints, AB drives, Y extrusions and rails."
+  },
+  "frame-24": {
+   "name": "Voron 2.4 frame",
+   "about": "Frame extrusions, bed, panels and doors."
+  },
+  "depressor-24": {
+   "name": "Voron 2.4 XY joint, cutter depressor position",
+   "about": "A fixed arm on the left XY joint that the cutter's lever is pushed against."
+  },
+  "xol-probe": {
+   "name": "Xol carriage probe module position",
+   "about": "Probe modules screw to the Xol carriage: Beacon, Cartographer, Klicky, Euclid and others. Tap isn't one: it replaces the carriage."
+  },
+  "emu-lane": {
+   "name": "A lane of an EMU filament changer",
+   "about": "Where a lane's own controller board goes."
+  },
+  "bench": {
+   "name": "Beside or on top of the printer",
+   "about": "Not bolted to the printer's moving parts; only a tube and a cable connect it."
+  }
+ }
+}

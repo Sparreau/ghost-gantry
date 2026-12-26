@@ -1,0 +1,97 @@
+# Ten lanes of the EMU filament changer, from its own five-lane CAD. Written by
+# emu/make_lanes.py. The first lane is on the left, seen from the front. X right, Y back,
+# Z up, in mm, with the CAD's own origin.
+
+name = "emu-ten-lanes"
+quality = "normal"  # it stands beside the printer
+
+[[use]]
+source = "emu-five-lanes"
+group = "lane0"
+pick = ["Full Assembly - Left <1>"]
+drop = ["*EBB + Holder*", "*MMB*", "*Neopixel Mini Button PCB*", "*Silkscreen*", "*M3 Threaded Insert*", "*688_Bearing", "*688_Bearing (1)*", "*Foam cord*", "*Square thin nut*"]
+move = [0.0, 0, 0]
+part_id = "emu-changer"
+
+[[use]]
+source = "emu-five-lanes"
+group = "lane1"
+pick = ["Full Assembly - Extender <1>"]
+drop = ["*EBB + Holder*", "*MMB*", "*Neopixel Mini Button PCB*", "*Silkscreen*", "*M3 Threaded Insert*", "*688_Bearing", "*688_Bearing (1)*", "*Foam cord*", "*Square thin nut*"]
+move = [0.0, 0, 0]
+part_id = "emu-changer"
+
+[[use]]
+source = "emu-five-lanes"
+group = "lane2"
+pick = ["Full Assembly - Extender <1>"]
+drop = ["*EBB + Holder*", "*MMB*", "*Neopixel Mini Button PCB*", "*Silkscreen*", "*M3 Threaded Insert*", "*688_Bearing", "*688_Bearing (1)*", "*Foam cord*", "*Square thin nut*"]
+move = [92.3, 0, 0]
+part_id = "emu-changer"
+
+[[use]]
+source = "emu-five-lanes"
+group = "lane3"
+pick = ["Full Assembly - Extender <1>"]
+drop = ["*EBB + Holder*", "*MMB*", "*Neopixel Mini Button PCB*", "*Silkscreen*", "*M3 Threaded Insert*", "*688_Bearing", "*688_Bearing (1)*", "*Foam cord*", "*Square thin nut*"]
+move = [184.6, 0, 0]
+part_id = "emu-changer"
+
+[[use]]
+source = "emu-five-lanes"
+group = "lane4"
+pick = ["Full Assembly - Extender <1>"]
+drop = ["*EBB + Holder*", "*MMB*", "*Neopixel Mini Button PCB*", "*Silkscreen*", "*M3 Threaded Insert*", "*688_Bearing", "*688_Bearing (1)*", "*Foam cord*", "*Square thin nut*"]
+move = [276.9, 0, 0]
+part_id = "emu-changer"
+
+[[use]]
+source = "emu-five-lanes"
+group = "lane5"
+pick = ["Full Assembly - Extender <1>"]
+drop = ["*EBB + Holder*", "*MMB*", "*Neopixel Mini Button PCB*", "*Silkscreen*", "*M3 Threaded Insert*", "*688_Bearing", "*688_Bearing (1)*", "*Foam cord*", "*Square thin nut*"]
+move = [369.2, 0, 0]
+part_id = "emu-changer"
+
+[[use]]
+source = "emu-five-lanes"
+group = "lane6"
+pick = ["Full Assembly - Extender <1>"]
+drop = ["*EBB + Holder*", "*MMB*", "*Neopixel Mini Button PCB*", "*Silkscreen*", "*M3 Threaded Insert*", "*688_Bearing", "*688_Bearing (1)*", "*Foam cord*", "*Square thin nut*"]
+move = [461.5, 0, 0]
+part_id = "emu-changer"
+
+[[use]]
+source = "emu-five-lanes"
+group = "lane7"
+pick = ["Full Assembly - Extender <1>"]
+drop = ["*EBB + Holder*", "*MMB*", "*Neopixel Mini Button PCB*", "*Silkscreen*", "*M3 Threaded Insert*", "*688_Bearing", "*688_Bearing (1)*", "*Foam cord*", "*Square thin nut*"]
+move = [553.8, 0, 0]
+part_id = "emu-changer"
+
+[[use]]
+source = "emu-five-lanes"
+group = "lane8"
+pick = ["Full Assembly - Extender <1>"]
+drop = ["*EBB + Holder*", "*MMB*", "*Neopixel Mini Button PCB*", "*Silkscreen*", "*M3 Threaded Insert*", "*688_Bearing", "*688_Bearing (1)*", "*Foam cord*", "*Square thin nut*"]
+move = [646.1, 0, 0]
+part_id = "emu-changer"
+
+[[use]]
+source = "emu-five-lanes"
+group = "lane9"
+pick = ["Full Assembly - Right <1>"]
+drop = ["*EBB + Holder*", "*MMB*", "*Neopixel Mini Button PCB*", "*Silkscreen*", "*M3 Threaded Insert*", "*688_Bearing", "*688_Bearing (1)*", "*Foam cord*", "*Square thin nut*"]
+move = [461.5, 0, 0]
+part_id = "emu-changer"
+
+[finish]
+"PETG Sheet" = "plastic_clear"
+"17HE08" = "steel_black"
+"Drive Gear|Bearing|MR\\d|Spring|DIN|screw|washer|stand-off" = "steel"
+"RenderSpool" = "plastic"
+"PTFE" = "ptfe"
+"Roller|TPU|CDR|Foot|Rubber" = "rubber"
+"Box_Lid|\\[a\\]|Button|Latch|Hatch" = "printed_accent"
+"WAGO|Switch|Fan|ECAS|/Main body|Release" = "plastic_black"
+"_Base|Main_Body|Mount|holder|axle|border|Logo|Bushing" = "printed_main"

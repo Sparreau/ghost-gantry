@@ -1,0 +1,24 @@
+[project]
+name = "gg-catalog"
+version = "0.1.0"
+description = "Parts catalog: checks, rules, collision and what-if builds for the digital workshop"
+requires-python = "==3.12.*"
+dependencies = [
+    "cadquery-ocp-novtk==8.0.1.1.0", # Open CASCADE: reads STEP files (same version as tools/cad)
+    "numpy==2.3.5",
+    "scipy==1.16.3",
+    "trimesh==4.10.1",
+    "python-fcl==0.7.0.8", # exact triangle-to-triangle distance
+    "rtree==1.4.1",
+    "jsonschema==4.25.1",
+]
+
+[dependency-groups]
+dev = ["pytest==9.0.2"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-rs" # end with every skipped test's reason

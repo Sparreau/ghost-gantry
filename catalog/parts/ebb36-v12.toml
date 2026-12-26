@@ -1,0 +1,65 @@
+id = "ebb36-v12"
+name = "BTT EBB36 CAN V1.2"
+kind = "board"
+made = "bought"
+source = "ebb"
+about = "Round board that sits behind a 36 mm extruder motor. Two fan outputs, both at the supply voltage."
+mass = { known = "guess", check = "Weigh it with its plugs." }
+
+[cad]
+hull = true
+file = "ebb/BIGTREETECH EBB36 CAN V1.1.step"
+skip = ["/CP1/", "/CP2/"]
+origin = [25.72, 17.96, -1.1]
+axes = "-x z y"
+plugs = { board = "/PCB/Board/", headers = ["/XH2.54", "/PH2.0"] }
+note = "Headers face away from the motor, CAN plug up. BTT draws the board 0.6 mm thick and a real one is about 1.6, so it's 0.5 mm off its mount, where the real pins would end. CP1 and CP2 are BTT's own standoffs for hanging it on a motor; a printed mount takes their place."
+
+[[mounts_to]]
+mount = "board-36mm"
+known = "derived"
+how = "Two 3.1 mm holes 43.85 mm apart in BTT's V1.1 model. V1.2 changed only the heater pin."
+
+[board]
+mcu = "STM32G0B1"
+known = "published"
+link = "ebb:EBB CAN V1.1 and V1.2 (STM32G0B1)/EBB36 CAN V1.1 and V1.2/Hardware/EBB36 CAN V1.1&V1.2-PIN.png"
+supplies = ["5V", "VIN"]
+fan_volts = ["VIN"]
+fans = ["fan1", "fan2"]
+max_fan_amps = 1.0
+
+[board.pins]
+extruder_step = "PD0"
+extruder_dir = "PD1"
+extruder_enable = "PD2"
+extruder_uart = "PA15"
+heater = "PB13"
+thermistor = "PA3"
+fan1 = "PA0"
+fan2 = "PA1"
+neopixel = "PD3"
+stop1 = "PB6"
+stop2 = "PB5"
+stop3 = "PB7"
+probe = "PB8"
+servo = "PB9"
+adxl_cs = "PB12"
+adxl_sclk = "PB10"
+adxl_mosi = "PB11"
+adxl_miso = "PB2"
+i2c_a = "PB3"
+i2c_b = "PB4"
+rtd_cs = "PA4"
+
+[board.accel]
+chip = "adxl345"
+axes_map = "x,z,-y"
+known = "derived"
+how = "The pinout picture shows the chip's axes: with the headers facing you and the CAN plug up, X points left, Y down and Z at you. This holds if the headers face the back of the printer."
+check = "Run ACCELEROMETER_QUERY with the printer still: the Z value must be near 9,800 and the other two near 0."
+
+[[notes]]
+text = "V1.1 has the heater on PA2, which can switch the heater on in update mode. Buy V1.2."
+known = "published"
+link = "ebb:README.md#L108"

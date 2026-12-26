@@ -1,0 +1,520 @@
+{
+ "format": 1,
+ "build": {
+  "id": "real",
+  "name": "SIM voron-24",
+  "printer": "voron-24",
+  "trial": false,
+  "file": "printers/voron-24/parts.toml",
+  "config": {
+   "file": "printers/voron-24/config/printer.cfg"
+  },
+  "size": {
+   "bed": 350,
+   "known": "derived",
+   "how": "A standard Voron size, picked for this example."
+  },
+  "travel": {
+   "x": [
+    0,
+    350
+   ],
+   "y": [
+    0,
+    350
+   ],
+   "z": [
+    -5,
+    310
+   ]
+  }
+ },
+ "verdict": {
+  "connects": true,
+  "buildable": true,
+  "text": "Goes together. 0 things to check by hand.",
+  "known": "derived"
+ },
+ "parts": [
+  {
+   "id": "frame",
+   "part": "voron-24-frame",
+   "name": "Voron 2.4 frame, bed, panels and doors",
+   "kind": "frame",
+   "made": "bought",
+   "on": null,
+   "mount": null,
+   "mount_name": null,
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "derived",
+    "how": "A standard build."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "Voron 2.4",
+    "url": "https://github.com/VoronDesign/Voron-2/tree/7b32e405f0719881cca782500c822e01e3b16bf2",
+    "commit": "7b32e405f0719881cca782500c822e01e3b16bf2",
+    "license": "GPL-3.0"
+   }
+  },
+  {
+   "id": "gantry",
+   "part": "voron-24-gantry",
+   "name": "Voron 2.4 gantry",
+   "kind": "gantry",
+   "made": "assembly",
+   "on": "frame",
+   "mount": "gantry-24",
+   "mount_name": "Voron 2.4 gantry",
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "derived",
+    "how": "A standard build."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "Voron 2.4",
+    "url": "https://github.com/VoronDesign/Voron-2/tree/7b32e405f0719881cca782500c822e01e3b16bf2",
+    "commit": "7b32e405f0719881cca782500c822e01e3b16bf2",
+    "license": "GPL-3.0"
+   }
+  },
+  {
+   "id": "idler-left",
+   "part": "voron-24-front-idler-left",
+   "name": "Voron 2.4 stock front idler, left (B belt)",
+   "kind": "idler",
+   "made": "printed",
+   "on": "gantry",
+   "mount": "front-idler-24-left",
+   "mount_name": "Voron 2.4 front idler, left (B belt)",
+   "at": [
+    -68.0,
+    -8.0,
+    78.0
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "derived",
+    "how": "A standard build."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "Voron 2.4",
+    "url": "https://github.com/VoronDesign/Voron-2/tree/7b32e405f0719881cca782500c822e01e3b16bf2",
+    "commit": "7b32e405f0719881cca782500c822e01e3b16bf2",
+    "license": "GPL-3.0"
+   }
+  },
+  {
+   "id": "idler-right",
+   "part": "voron-24-front-idler-right",
+   "name": "Voron 2.4 stock front idler, right (A belt)",
+   "kind": "idler",
+   "made": "printed",
+   "on": "gantry",
+   "mount": "front-idler-24-right",
+   "mount_name": "Voron 2.4 front idler, right (A belt)",
+   "at": [
+    422.0,
+    -8.0,
+    78.0
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "derived",
+    "how": "A standard build."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "Voron 2.4",
+    "url": "https://github.com/VoronDesign/Voron-2/tree/7b32e405f0719881cca782500c822e01e3b16bf2",
+    "commit": "7b32e405f0719881cca782500c822e01e3b16bf2",
+    "license": "GPL-3.0"
+   }
+  },
+  {
+   "id": "carriage",
+   "part": "voron-tap-r8",
+   "name": "Voron Tap R8",
+   "kind": "carriage",
+   "made": "assembly",
+   "on": "gantry",
+   "mount": "mgn12h",
+   "mount_name": "MGN12H rail block",
+   "at": [
+    127.0,
+    160.0,
+    77.91
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "derived",
+    "how": "probe in printer.cfg."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "Voron Tap",
+    "url": "https://github.com/VoronDesign/Voron-Tap/tree/29e900094a0f094aad88493c76ec5a6d39f94812",
+    "commit": "29e900094a0f094aad88493c76ec5a6d39f94812",
+    "license": "GPL-3.0"
+   }
+  },
+  {
+   "id": "printhead",
+   "part": "sb-printhead-revo-voron",
+   "name": "Stealthburner printhead for E3D Revo Voron",
+   "kind": "toolhead-body",
+   "made": "printed",
+   "on": "carriage",
+   "mount": "cw2-tap-face",
+   "mount_name": "Clockwork 2 and Tap toolhead face",
+   "at": [
+    127.0,
+    142.6,
+    47.64
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "derived",
+    "how": "The Stealthburner's own printhead for this hotend."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "Voron Stealthburner",
+    "url": "https://github.com/VoronDesign/Voron-Stealthburner/tree/1572a42e6df5d2f0ddf04a2145be4dc9c3693723",
+    "commit": "1572a42e6df5d2f0ddf04a2145be4dc9c3693723",
+    "license": "GPL-3.0"
+   }
+  },
+  {
+   "id": "hotend",
+   "part": "revo-voron",
+   "name": "E3D Revo Voron hotend",
+   "kind": "hotend",
+   "made": "bought",
+   "on": "printhead",
+   "mount": "sb-hotend",
+   "mount_name": "Stealthburner printhead's hotend pocket",
+   "at": null,
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "derived",
+    "how": "The hotend in Voron's own Stealthburner assembly."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {}
+  },
+  {
+   "id": "cover",
+   "part": "stealthburner-cover",
+   "name": "Stealthburner front cover",
+   "kind": "toolhead-body",
+   "made": "printed",
+   "on": "printhead",
+   "mount": "sb-front",
+   "mount_name": "Stealthburner front cover position",
+   "at": [
+    127.0,
+    142.6,
+    47.64
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "derived",
+    "how": "A standard build."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "Voron Stealthburner",
+    "url": "https://github.com/VoronDesign/Voron-Stealthburner/tree/1572a42e6df5d2f0ddf04a2145be4dc9c3693723",
+    "commit": "1572a42e6df5d2f0ddf04a2145be4dc9c3693723",
+    "license": "GPL-3.0"
+   }
+  },
+  {
+   "id": "hotend-fan",
+   "part": "fan-4010-axial-24v",
+   "name": "40 x 10 mm axial fan, 24 V",
+   "kind": "fan",
+   "made": "bought",
+   "on": "cover",
+   "mount": "fan-4010-axial",
+   "mount_name": "40 x 10 mm axial fan position",
+   "at": [
+    127.0,
+    142.6,
+    47.64
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "derived",
+    "how": "The Stealthburner's own parts list."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {}
+  },
+  {
+   "id": "part-fan",
+   "part": "fan-5015-blower-24v",
+   "name": "50 x 15 mm blower, 24 V",
+   "kind": "fan",
+   "made": "bought",
+   "on": "cover",
+   "mount": "fan-5015-blower",
+   "mount_name": "50 x 15 mm blower position",
+   "at": [
+    127.0,
+    142.6,
+    47.64
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "derived",
+    "how": "The Stealthburner's own parts list."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {}
+  },
+  {
+   "id": "lights",
+   "part": "leds-neopixel-3",
+   "name": "Three small Neopixel boards",
+   "kind": "light",
+   "made": "bought",
+   "on": "cover",
+   "mount": "leds-stealthburner",
+   "mount_name": "Stealthburner light positions",
+   "at": null,
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "derived",
+    "how": "Three lights in printer.cfg."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {}
+  },
+  {
+   "id": "extruder",
+   "part": "clockwork2",
+   "name": "Clockwork 2 extruder",
+   "kind": "extruder",
+   "made": "printed",
+   "on": "printhead",
+   "mount": "sb-extruder",
+   "mount_name": "Stealthburner extruder position",
+   "at": [
+    127.0,
+    142.6,
+    47.64
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "derived",
+    "how": "The Stealthburner's own extruder."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "Voron Stealthburner",
+    "url": "https://github.com/VoronDesign/Voron-Stealthburner/tree/1572a42e6df5d2f0ddf04a2145be4dc9c3693723",
+    "commit": "1572a42e6df5d2f0ddf04a2145be4dc9c3693723",
+    "license": "GPL-3.0"
+   }
+  },
+  {
+   "id": "toolboard",
+   "part": "ebb-sb2209-v10",
+   "name": "BTT EBB SB2209 CAN V1.0",
+   "kind": "board",
+   "made": "bought",
+   "on": "extruder",
+   "mount": "board-stealthburner",
+   "mount_name": "Stealthburner-shaped toolhead board position",
+   "at": null,
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "derived",
+    "how": "The pins in printer.cfg."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "BIGTREETECH EBB toolhead boards",
+    "url": "https://github.com/bigtreetech/EBB/tree/2b839d629b174dc1da4f470cd703e5b5fcb43cbe",
+    "commit": "2b839d629b174dc1da4f470cd703e5b5fcb43cbe",
+    "license": "none stated"
+   }
+  },
+  {
+   "id": "mainboard",
+   "part": "octopus-v1",
+   "name": "BTT Octopus V1",
+   "kind": "board",
+   "made": "bought",
+   "on": "frame",
+   "mount": "bench",
+   "mount_name": "Beside or on top of the printer",
+   "at": null,
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "derived",
+    "how": "The pins in printer.cfg."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {}
+  }
+ ],
+ "removed": [],
+ "findings": [],
+ "mass": {
+  "g": 283.5,
+  "known": "guess",
+  "guessed_g": 108,
+  "without": [
+   "Clockwork 2 extruder",
+   "BTT EBB SB2209 CAN V1.0"
+  ],
+  "note": "Screws, wires and umbilical aren't counted.",
+  "parts": [
+   {
+    "id": "carriage",
+    "name": "Voron Tap R8",
+    "g": 109,
+    "known": "derived",
+    "check": ""
+   },
+   {
+    "id": "printhead",
+    "name": "Stealthburner printhead for E3D Revo Voron",
+    "g": 50,
+    "known": "guess",
+    "check": "Weigh it."
+   },
+   {
+    "id": "hotend",
+    "name": "E3D Revo Voron hotend",
+    "g": 40,
+    "known": "guess",
+    "check": "Weigh it."
+   },
+   {
+    "id": "cover",
+    "name": "Stealthburner front cover",
+    "g": 39.5,
+    "known": "derived",
+    "check": ""
+   },
+   {
+    "id": "hotend-fan",
+    "name": "40 x 10 mm axial fan, 24 V",
+    "g": 16,
+    "known": "guess",
+    "check": "Weigh it or read its label."
+   },
+   {
+    "id": "part-fan",
+    "name": "50 x 15 mm blower, 24 V",
+    "g": 27,
+    "known": "published",
+    "check": ""
+   },
+   {
+    "id": "lights",
+    "name": "Three small Neopixel boards",
+    "g": 2,
+    "known": "guess",
+    "check": "Too light to matter."
+   },
+   {
+    "id": "extruder",
+    "name": "Clockwork 2 extruder",
+    "g": null,
+    "known": "guess",
+    "check": "Weigh it with its motor."
+   },
+   {
+    "id": "toolboard",
+    "name": "BTT EBB SB2209 CAN V1.0",
+    "g": null,
+    "known": "guess",
+    "check": "Weigh it with its small connection board."
+   }
+  ]
+ },
+ "shopping": {
+  "print": [],
+  "buy": [],
+  "reuse": [],
+  "screws": []
+ },
+ "config": [],
+ "clearance": null,
+ "check_by_hand": [],
+ "changes": null
+}

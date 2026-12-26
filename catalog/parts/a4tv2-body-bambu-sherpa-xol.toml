@@ -1,0 +1,143 @@
+id = "a4tv2-body-bambu-sherpa-xol"
+name = "A4Tv2 main body for Bambu-style hotends, Sherpa Mini spacing, Xol"
+kind = "toolhead-body"
+made = "printed"
+source = "a4tv2"
+tags = ["a4t", "a4t2"]
+about = "The next A4T: a slimmer body with separate ducts. A prerelease."
+mass = { g = 25.3, known = "derived", how = "29.1 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill" }
+
+[cad]
+file = "a4tv2/main-body_bambulab_sherpa_xol.step"
+only = ["main-body"]
+skip = ["Support"]
+axes = "x z -y"
+origin = [0, 26.5, 48]
+
+[[mounts_to]]
+mount = "xol-face"
+known = "published"
+link = "a4tv2:README.md#L27"
+
+[[offers]]
+mount = "a4t2-seat-sherpa-xol"
+at = [0, -14.15, 49]
+known = "derived"
+how = "Placement in the A4Tv2 assembly."
+
+[[offers]]
+mount = "a4t-hotend-bambu"
+at = [0, -14.15, 27.2]
+required = true
+known = "derived"
+how = "The Bambulab body's side screw holes."
+
+[[offers]]
+mount = "a4tv2-ducts"
+at = [0, 0, 0]
+required = true
+known = "derived"
+how = "Placement in the A4Tv2 assembly."
+
+[[offers]]
+mount = "fan-2510"
+required = true
+known = "published"
+link = "a4tv2:README.md#L88"
+
+[[offers]]
+mount = "a4t-hotend-duct"
+at = [0, 0, 0]
+required = true
+known = "derived"
+how = "Hotend fan ducts in the A4Tv2 assembly."
+
+[[offers]]
+mount = "leds-a4t"
+known = "published"
+link = "a4tv2:README.md#L90"
+
+[points]
+nozzle = { at = [0, -14.15, -17], known = "derived", how = "Nozzle tip in the A4Tv2 assembly (Dragon Ace and Chube hotends)", check = "Measure the clone hotend from its screw holes to the nozzle tip." }
+
+[[hardware]]
+item = "M3x8 SHCS"
+qty = 4
+known = "published"
+link = "a4tv2:README.md#L95"
+
+[[hardware]]
+item = "M3x6 BHCS"
+qty = 6
+known = "published"
+link = "a4tv2:README.md#L96"
+
+[[hardware]]
+item = "M3 square nut (DIN 562)"
+qty = 8
+known = "published"
+link = "a4tv2:README.md#L98"
+
+[[notes]]
+text = "The parts list puts M3x8 screws at the bottom, but the text above it still says M3x50, as on the first A4T. Check the hole depth before buying screws."
+known = "published"
+link = "a4tv2:README.md#L34"
+
+[[notes]]
+text = "Its author calls it a prerelease: still in development and experimental."
+known = "published"
+link = "a4tv2:README.md#L10"
+
+[[conflicts]]
+with = ["stock-front-idler"]
+level = "collides"
+why = "The toolhead can hit the stock front idlers in the two front corners. Homing X with the toolhead at the front of Y is the usual way it happens."
+known = "published"
+link = "a4tv2:README.md#L46"
+check = "Move the toolhead to both front corners by hand, power off, before the first homing."
+
+[[conflicts]]
+with = ["honeybadger-9k", "creality-pb04010ms4"]
+level = "blocks"
+why = "These 4010 blowers don't fit."
+known = "published"
+link = "a4tv2:README.md#L79"
+
+[[config]]
+section = "input_shaper"
+action = "recalibrate"
+why = "The toolhead's mass and stiffness change."
+known = "derived"
+how = "Resonance depends on the moving mass."
+
+[[config]]
+section = "extruder"
+option = "control"
+action = "recalibrate"
+why = "Another fan duct cools the heater block differently: run PID again."
+known = "derived"
+how = "The heater's losses change with the airflow around it."
+
+[[config]]
+section = "probe"
+option = "z_offset"
+action = "recalibrate"
+why = "The hotend has been taken out and put back at another height."
+known = "derived"
+how = "Tap's offset is measured with the nozzle in place."
+
+[[config]]
+section = "stepper_y"
+option = "position_max"
+action = "check"
+why = "The nozzle sits 0.45 mm further back than on a Stealthburner, so Y 0 lands 0.45 mm further back too."
+known = "derived"
+how = "Distance from the nozzle to the carriage face: 14.15 mm here, 14.6 mm on a Stealthburner."
+
+[[config]]
+section = "neopixel"
+option = "chain_count"
+action = "check"
+why = "Still three lights, but in another order: the A4T guide starts with the status light nearest the connector, then the nozzle lights."
+known = "published"
+link = "a4t:README.md#L126"

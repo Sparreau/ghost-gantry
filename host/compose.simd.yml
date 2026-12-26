@@ -1,0 +1,45 @@
+# `simd`: the simulated boards and machine, from this repo's own builds:
+#   bash firmware/build.sh
+#   bash tools/rust.sh cargo build --release -p simd
+#
+# To try another worktree's build without merging it:
+#   DW_SIMD_TREE=C:/src/ghost-gantry-2
+# `sim.py up` builds this folder's `simd` first. It never builds in another worktree: if the build
+# there is older than its code, it stops and says so. DW_SIMD_FLAGS adds options, such as --stub-machine. The build file comes from that worktree too,
+# if it has one for this printer, and otherwise from here.
+services:
+  net:
+    ports:
+      # simd's state for the browser. It's published here because simd shares this network.
+      - "127.0.0.1:${DW_SIMD_PORT}:28200"
+
+  # The same host image, plus what puts Klipper on simd's clock and on its CAN buses.
+  host:
+    image: gg-${DW_ID}-host-simd
+    build:
+      target: host-simd
+      additional_contexts:
+        hostclock: ${DW_SIMD_TREE:-..}/firmware/hostclock
+
+  simd:
+    container_name: gg-${DW_ID}-simd
+    image: debian:bookworm-slim
+    command: /target/release/simd ${DW_SIMD_FLAGS:-} /printers/${DW_PRINTER}/build.toml
+    init: true
+    network_mode: "service:net"
+    depends_on: [net]
+    volumes:
+      - run:/run/dw
+      - pts:/dev/pts
+      - target:/target:ro
+      - ${DW_FIRMWARE:-${DW_SIMD_TREE:-..}/firmware/out}:/firmware:ro
+      # simd tells the browser which printer it is by this folder's name.
+      - ${DW_BUILD_FILE}:/printers/${DW_PRINTER}/build.toml:ro
+      # For swapping parts: the catalog, and this printer's parts.toml and what-if/.
+      - ${DW_SIMD_TREE:-..}/catalog:/catalog:ro
+      - ${DW_PARTS}:/parts:ro
+
+volumes:
+  target:
+    external: true
+    name: ${DW_SIMD_TARGET:-gg-target-ghost-gantry}

@@ -1,0 +1,10 @@
+# The software that runs the changer, at one commit each. `emu/fetch.py` downloads the files.
+
+[happy-hare]
+repo = "moggieuk/Happy-Hare"
+commit = "b7c0a351c8dec7ff7f0c3a1dfb3b0ca94112703a"
+version = "v4.3.0"
+date = "2026-12-22"
+license = "GPL-3.0"
+files = ["install.sh", "Makefile", "LICENSE", "ruff.toml", "extras/*", "config/*", "installer/*", "components/*"]
+skip = ["*.png", "*.svg"]

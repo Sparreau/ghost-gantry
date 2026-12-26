@@ -1,0 +1,209 @@
+# Where the catalog's facts come from: public projects, each pinned to one commit, and the single
+# files downloaded from them to local/cad/<source>/ (git ignores that folder).
+#   uv run python fetch.py --record     downloads what's missing and records each file's SHA-256
+# "none stated" means the project has no license file: treat its files as for private use only.
+# The CAD agent's own list is catalog/sources.toml; files it already has are read from there.
+
+[a4t]
+name = "A4T toolhead"
+repo = "Armchair-Heavy-Industries/A4T"
+commit = "d675d3518c5a6213bb0d9dcc7380bbf9342066df"
+date = "2026-10-18"
+license = "CC-BY-NC-SA-4.0"
+files = [
+  "CAD/Cowlings/A4T Cowling - Bambulab - G2-Orbiter spacing [cw2-tap].step",
+  "CAD/Cowlings/A4T Cowling - Bambulab - G2-Orbiter spacing [xol-carriage].step",
+  "CAD/Cowlings/A4T Cowling - Bambulab [cw2-tap].step",
+  "CAD/Cowlings/A4T Cowling - Bambulab [xol-carriage].step",
+  "CAD/Extruder Adapters/A4T - Orbiter - Extruder Adapter [cw2-tap].step",
+  "CAD/Extruder Adapters/A4T - Orbiter - Extruder Adapter [xol-carriage].step",
+  "CAD/Extruder Adapters/A4T - WWBMG - Extruder Adapter [cw2-tap].step",
+  "CAD/Extruder Adapters/A4T - WWBMG - Extruder Adapter [xol-carriage].step",
+  "CAD/Extruder Adapters/A4T - WWG2 - Extruder Adapter [cw2-tap].step",
+  "CAD/Extruder Adapters/A4T - WWG2 - Extruder Adapter [xol-carriage].step",
+  "CAD/Extruder Adapters/For Crossbow filament cutter/Crossbow cutter holder - Orbiter2.step",
+  "CAD/Extruder Adapters/For Crossbow filament cutter/Crossbow cutter holder - WW-BMG (Sherpa-Mini spacing).step",
+  "CAD/Extruder Adapters/For Crossbow filament cutter/Crossbow cutter holder - WW-G2 (Oribiter2 Spacing).step",
+  "CAD/Hotend Fan Ducts/A4T HE Duct - Bambulab.step",
+  "CAD/LED Holder + Filter/A4T LED Carrier.step",
+  "CAD/Backflow Inhibitors/A4T Backflow Inhibitor [x2].step",
+  "CAD/Toolhead Board Mounts/A4T - THB Mount - WWG2.step",
+  "CAD/Toolhead Board Mounts/A4T - THB Mount - WWBMG.step",
+  "CAD/Toolhead Board Mounts/A4T - THB Mount - Sherpa-Mini.step",
+  "CAD/Toolhead Board Mounts/A4T - THB Mount - Orbiter - NH36.step",
+  "CAD/Toolhead Board Mounts/A4T - Xol_PCB Mount - Orbiter v2.0.step",
+  "CAD/WW-BMG for A4T/A4T - WWBMG - Main_Body [Sherpa-Mini spacing].step",
+  "CAD/WW-BMG for A4T/A4T - WWBMG - Motor Plate.step",
+  "CAD/WW-BMG for A4T/A4T - WWBMG - Tension_Arm - BMG_Idler.step",
+]
+
+[a4tv2]
+name = "A4Tv2 toolhead (prerelease)"
+repo = "DW-Tas/A4Tv2"
+commit = "25490aea9f4ddbf130e670d6b0df4e47233b884d"
+date = "2026-12-10"
+license = "CC-BY-NC-SA-4.0"
+files = [
+  "CAD/A4Tv2_assembly.zip",
+  "CAD/main_bodies/main-body_bambulab_o2_tap.step",
+  "CAD/main_bodies/main-body_bambulab_o2_xol.step",
+  "CAD/main_bodies/main-body_bambulab_sherpa_tap.step",
+  "CAD/main_bodies/main-body_bambulab_sherpa_xol.step",
+  "CAD/extruder_adapters/[a]_orbiter-adapter_o2_tap.step",
+  "CAD/extruder_adapters/[a]_orbiter-adapter_o2_xol.step",
+  "CAD/extruder_adapters/[a]_wwg2-adapter_o2_tap.step",
+  "CAD/extruder_adapters/[a]_wwg2-adapter_o2_xol.step",
+  "CAD/extruder_adapters/[a]_wwbmg-adapter_sherpa_tap.step",
+  "CAD/extruder_adapters/[a]_wwbmg-adapter_sherpa_xol.step",
+  "CAD/extruder_adapters/[a]_wwg2-crossbow-adapter_o2_xol.step",
+  "CAD/extruder_adapters/[a]_orbiter-crossbow-adapter_o2_xol.step",
+  "CAD/extruder_adapters/[a]_wwbmg-crossbow-adapter_sherpa_xol.step",
+  "CAD/ducts/A4Tv2_4010_Ducts.step",
+  "CAD/ducts/A4Tv2_4015_Ducts.step",
+  "CAD/ducts/Duct-HEF-default.step",
+  "CAD/led_carrier/LED_Carrier.step",
+]
+
+[wwg2]
+name = "WristWatch G2 extruder"
+repo = "tetsu97/WristWatch-G2-Extruder"
+commit = "8b24c22c8f4301a6d1c691f4ccfa295f3dcf43f3"
+date = "2024-05-14"
+license = "GPL-3.0"
+files = ["CAD/Wristwatch_G2.step"]
+
+[wwbmg]
+name = "WristWatch BMG extruder"
+repo = "bythorsthunder/Voron_Mods"
+commit = "7be44f0a8e23e4b8d938e2354b8bfd3ad595644b"
+date = "2025-04-04"
+license = "GPL-3.0"
+files = ["Wristwatch_Extruder_BMG/CAD/Wristwatch BMG v3.step"]
+
+[crossbow]
+name = "Crossbow filament cutter"
+repo = "DW-Tas/Crossbow-Filament-Cutter"
+commit = "5395af65bed8c26566069b7009b9a7f8b7a05bb5"
+date = "2026-07-05"
+license = "CC-BY-NC-SA-4.0"
+files = [
+  "CAD/Crossbow CNC filament cutter assembly.step",
+  "CAD/Crossbow integration CAD.step",
+  "CAD/Crossbow Depressor Arm and Holder [Standard Voron Gantry].step",
+]
+
+[xol]
+name = "Xol toolhead and carriage"
+repo = "Armchair-Heavy-Industries/Xol-Toolhead"
+commit = "c00b13ef851d38fef6e295e18296650e1ca50d7e"
+date = "2026-03-18"
+license = "CC-BY-NC-SA-4.0"
+files = [
+  "CAD/parts/Xol-Carriage_Parts.step",
+  "CAD/parts/Xol-Carriage_Probe_Modules.step",
+  "CAD/parts/Xol-Carriage_EBB_Mounts.step",
+]
+
+[xol2]
+name = "Printed Xol carriage v2"
+repo = "DW-Tas/Printed-Xol-Carriage-v2"
+commit = "cdf3241e8e9569ac478ad20761419c70701ae746"
+date = "2026-11-16"
+license = "CC-BY-NC-SA-4.0"
+files = ["CAD/Xol-Carriage v2 (assembly).step"]
+
+[bfi]
+name = "Beefy Front Idlers"
+repo = "clee/VoronBFI"
+commit = "3ae9aceab5db11d579f20dc23cccdab06e089ec1"
+date = "2025-04-30"
+license = "GPL-3.0"
+files = ["CAD/BFI.step", "docs/Assembly_Manual_BFI.pdf"]
+
+[ramalama]
+name = "Ramalama2's front idlers"
+repo = "Ramalama2/Voron-2-Mods"
+commit = "f23cdfd632fe65a097c42ec55a356ad97a49a80d"
+date = "2023-08-18"
+license = "GPL-3.0"
+files = [
+  "Front_Idlers/Voron 2.4/CAD/Front-Idlers_Housing.stp",
+  "Front_Idlers/Voron 2.4/CAD/Front-Idlers_Housing-Cover.stp",
+  "Front_Idlers/Voron 2.4/CAD/Front-Idlers_Inlet.stp",
+]
+
+[sherpa]
+name = "Sherpa Mini extruder"
+repo = "Annex-Engineering/Sherpa_Mini-Extruder"
+commit = "e95e98dcb83f523c33f022acfd5be4893082ae3c"
+date = "2024-03-12"
+license = "see repo LICENSE.md"
+files = ["CAD/sherpa_mini_release_2_rev1.STEP"]
+
+[ebb]
+name = "BIGTREETECH EBB toolhead boards"
+repo = "bigtreetech/EBB"
+commit = "2b839d629b174dc1da4f470cd703e5b5fcb43cbe"
+date = "2026-01-27"
+license = "none stated"
+files = [
+  "EBB CAN V1.1 and V1.2 (STM32G0B1)/EBB36 CAN V1.1 and V1.2/3D/BIGTREETECH EBB36 CAN V1.1.step",
+  "EBB CAN V1.1 and V1.2 (STM32G0B1)/EBB36 CAN V1.1 and V1.2/Hardware/BIGTREETECH EBB36 CAN V1.1-SIZE.pdf",
+  "EBB SB2240_2209 CAN/SB2209/Hardware/BIGTREETECHEBB SB2209 CAN V1.0_SIZE.pdf",
+]
+
+[emu]
+name = "EMU filament changer"
+repo = "DW-Tas/EMU"
+commit = "d50fe0c298b512d9c21fe5e70f17bc96709e18ae"
+date = "2026-12-22"
+license = "CC-BY-NC-SA-4.0"
+files = ["CAD/EMU Single_Lane_Base.step", "CAD/EMU Combiners.step"]
+
+[boxturtle]
+name = "BoxTurtle filament changer"
+repo = "ArmoredTurtle/BoxTurtle"
+commit = "1fc4b19c7b252addc492e818803caa12c3cd38c0"
+date = "2026-12-20"
+license = "GPL-3.0"
+files = []
+
+[tap]
+name = "Voron Tap"
+repo = "VoronDesign/Voron-Tap"
+commit = "29e900094a0f094aad88493c76ec5a6d39f94812"
+date = "2023-09-20"
+license = "GPL-3.0"
+files = []
+
+[stealthburner]
+name = "Voron Stealthburner"
+repo = "VoronDesign/Voron-Stealthburner"
+commit = "1572a42e6df5d2f0ddf04a2145be4dc9c3693723"
+date = "2026-11-08"
+license = "GPL-3.0"
+files = []
+
+[voron2]
+name = "Voron 2.4"
+repo = "VoronDesign/Voron-2"
+commit = "7b32e405f0719881cca782500c822e01e3b16bf2"
+date = "2026-10-22"
+license = "GPL-3.0"
+files = []
+
+[galileo2]
+name = "Galileo 2 extruder"
+repo = "JaredC01/Galileo2"
+commit = "98f8a37944d7277cd37231776400553cc402219f"
+date = "2025-04-14"
+license = "GPL-3.0"
+files = ["galileo2_standalone/CAD/G2_Standalone_And_Bowden.step"]
+
+[happyhare]
+name = "Happy Hare software for filament changers"
+repo = "moggieuk/Happy-Hare"
+commit = "b7c0a351c8dec7ff7f0c3a1dfb3b0ca94112703a"
+date = "2026-12-22"
+license = "GPL-3.0"
+files = []

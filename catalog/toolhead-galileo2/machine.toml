@@ -1,0 +1,135 @@
+# What the parts of a Stealthburner with a Galileo 2 are, for tools/cad/structure.py. Same rules as
+# ../voron24/machine.toml; patterns look in this folder's assembly.
+
+# The belts are clamped in this part of Tap, which slides along X. Its sides are where they enter.
+belt_clamp = "Tap_Center_6mm_rods"
+# The nozzle's tip from the model's origin: see assembly.toml.
+nozzle = [0, 0, -0.49]
+
+[[rail]]
+id = "tap_rail"
+body = "x_carriage"
+size = "MGN9"
+part = 'MGN9:1/SOLID$'
+carriage = "tap_block"
+rides = "toolhead"
+block = 'MGN9:1/MGN9H'
+
+# ---- Fans. `stream` is the name in the printer's Klipper config ----
+
+[[fan]]
+id = "part_fan"
+stream = "fan"
+kind = "blower"
+body = "toolhead"
+parts = '5015 Fan:1/turbine'
+axis = [0, -1, 0]
+max_rpm = 6500
+[[fan]]
+id = "hotend_fan"
+body = "toolhead"
+parts = '4010 Axial Fan:1/impeller'
+axis = [0, -1, 0]
+max_rpm = 7000
+
+# ---- Lights: sb_leds is a chain of three: the logo, then the two at the nozzle ----
+
+[[light]]
+stream = "sb_leds"
+index = 0
+body = "toolhead"
+part = 'Logo_Led:1/rgbw_led_pcb:1'
+area = [24, 26] # the white LED's own back, mm2
+thick = 1.6
+size = [5, 5]
+lit = ['Logo_Led:1/LED_Diffuser:1']
+[[light]]
+stream = "sb_leds"
+index = 1
+body = "toolhead"
+part = 'LEDs:1/rgbw_led_pcb:3'
+area = [24, 26]
+thick = 1.6
+size = [5, 5]
+[[light]]
+stream = "sb_leds"
+index = 2
+body = "toolhead"
+part = 'LEDs:1/rgbw_led_pcb:2'
+area = [24, 26]
+thick = 1.6
+size = [5, 5]
+
+[[hot]]
+stream = "extruder"
+part = "nozzle"
+body = "toolhead"
+parts = 'Hotend:1/.*/Nozzle$'
+[[hot]]
+stream = "extruder"
+part = "heater"
+body = "toolhead"
+parts = 'Hotend:1/.*/Heater$'
+
+# ---- Galileo 2: a 9 tooth gear on the motor, three planets in a fixed 72 tooth ring, 9 to 1 ----
+# The carrier turns the hobbed gear. The motor's shaft faces the front; seen from there the hobbed
+# gear turns clockwise to push filament down on its right side.
+
+[[motor]]
+id = "extruder"
+body = "toolhead"
+parts = 'Extruder Motor:1/36mm Nema14'
+axis = [0, -1, 0]
+turns = -1
+
+[[wheel]]
+id = "sun"
+kind = "gear"
+body = "toolhead"
+shaft = "extruder"
+module = 0.5
+parts = 'Extruder Motor:1/9T Spur Gear'
+axis = [0, -1, 0]
+[[wheel]]
+id = "planet_1"
+kind = "gear"
+body = "toolhead"
+module = 0.5
+parts = 'Planetary Gears:1/(Spur Gear \(31 teeth\):1|MR115 Bearing:2)'
+axis = [0, -1, 0]
+planet = { sun = "sun", ring = 'galileo_2_clockwork:1/Ring Gear', carrier = "drive" }
+[[wheel]]
+id = "planet_2"
+kind = "gear"
+body = "toolhead"
+module = 0.5
+parts = 'Planetary Gears:1/(Spur Gear \(31 teeth\):2|MR115 Bearing:3)'
+axis = [0, -1, 0]
+planet = { sun = "sun", ring = 'galileo_2_clockwork:1/Ring Gear', carrier = "drive" }
+[[wheel]]
+id = "planet_3"
+kind = "gear"
+body = "toolhead"
+module = 0.5
+parts = 'Planetary Gears:1/(Spur Gear \(31 teeth\):3|MR115 Bearing:1)'
+axis = [0, -1, 0]
+planet = { sun = "sun", ring = 'galileo_2_clockwork:1/Ring Gear', carrier = "drive" }
+# Not meshing with anything: its teeth bite the filament.
+[[wheel]]
+id = "drive_gear"
+kind = "gear"
+body = "toolhead"
+shaft = "drive"
+parts = 'Galileo Module:1/main_gear_g2'
+axis = [0, -1, 0]
+with = ['galileo_2_clockwork:1/Carrier']
+
+# A plain bearing presses the filament against the drive gear. `per_turn` is Galileo 2's
+# published rotation_distance.
+[[wheel]]
+id = "pressure_bearing"
+kind = "bearing"
+body = "toolhead"
+parts = 'Extruder:1/Bearings:1/mr115_bearing:3'
+axis = [0, -1, 0]
+filament = { pushed_by = "drive_gear", per_turn = 47.088 }

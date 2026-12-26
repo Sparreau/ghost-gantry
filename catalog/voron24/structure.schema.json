@@ -1,0 +1,388 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "structure.schema.json",
+  "title": "Machine structure",
+  "description": "How a printer's CAD model moves: which parts belong to which moving body, and every motor, wheel, belt, rail, fan, chain, light and display. The browser rig (web/src/rig) reads this and nothing else. All lengths in mm, angles in degrees, in the printer's axes: X right, Y back, Z up, origin at the bed's front-left corner on the print surface. Every position is where the part stands in the CAD model, whatever pose the model is in; `pose` says what that pose is. Check a file with `node web/src/rig/tools/check-structure.mts <file> [model.glb]`.",
+  "type": "object",
+  "required": ["schema", "printer", "pose", "build", "nozzle", "corners", "bodies", "motors", "wheels", "belts"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema": { "const": 1 },
+    "printer": { "type": "string", "examples": ["voron24-250"] },
+    "source": { "type": "string", "description": "The CAD files and commit this came from." },
+    "model": {
+      "type": "object",
+      "description": "The converted models. Leave out for a rig that draws its own plain shapes.",
+      "required": ["files"],
+      "additionalProperties": false,
+      "properties": {
+        "files": { "type": "array", "items": { "type": "string" }, "description": ".glb files, relative to this file or to local/models/." },
+        "place": { "type": "object", "additionalProperties": { "$ref": "#/$defs/vec3" }, "description": "For a file whose origin isn't the others': where its origin goes, in mm along the printer's axes. A toolhead on another carriage, for one." },
+        "without": { "$ref": "#/$defs/nodes", "description": "Nodes of the files to leave out, because another file's parts take their place or this build doesn't have them." },
+        "origin": { "$ref": "#/$defs/vec3", "description": "Where the glTF origin is in printer axes. glTF is in meters with Y up: glTF (x, y, z) is printer (1000x, -1000z, 1000y) + origin. Default [0, 0, 0].", "default": [0, 0, 0] }
+      }
+    },
+    "pose": {
+      "type": "object",
+      "description": "Where the machine stands in the CAD model, in the same terms as the simulator's frames.",
+      "required": ["xyz"],
+      "additionalProperties": false,
+      "properties": {
+        "xyz": { "$ref": "#/$defs/vec3", "description": "Nozzle tip position in the model." },
+        "gantry": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4, "description": "Corner heights, in the order of `corners`. Default: all equal to the nozzle's Z." },
+        "tap": { "type": "number", "default": 0 }
+      }
+    },
+    "build": {
+      "type": "object",
+      "description": "Travel of the nozzle.",
+      "required": ["min", "max"],
+      "additionalProperties": false,
+      "properties": { "min": { "$ref": "#/$defs/vec3" }, "max": { "$ref": "#/$defs/vec3" } }
+    },
+    "nozzle": {
+      "type": "object",
+      "description": "The nozzle tip and the body that carries it.",
+      "required": ["body", "at"],
+      "additionalProperties": false,
+      "properties": { "body": { "$ref": "#/$defs/id" }, "at": { "$ref": "#/$defs/vec3" } }
+    },
+    "corners": {
+      "type": "array",
+      "description": "Where each Z drive holds the gantry, in the order of `gantry` in the stream: front-left, rear-left, rear-right, front-right.",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["id", "motor", "at"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "motor": { "$ref": "#/$defs/id" },
+          "at": { "$ref": "#/$defs/vec3", "description": "The joint between the Z carriage and the gantry." }
+        }
+      }
+    },
+    "bodies": {
+      "type": "array",
+      "description": "Things that move as one piece. `frame` (fixed) must exist. List parents before children.",
+      "items": {
+        "type": "object",
+        "required": ["id", "motion"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "label": { "type": "string", "description": "Name for people, such as \"X carriage\"." },
+          "parent": { "$ref": "#/$defs/id", "description": "Moves along with this body. Required unless the motion is fixed." },
+          "motion": { "$ref": "#/$defs/motion" },
+          "nodes": { "$ref": "#/$defs/nodes", "description": "Parts that belong to this body. The most deeply nested match wins, so a body can name a whole group and another body can take a few parts out of it. Parts nobody names go to `frame`." }
+        }
+      }
+    },
+    "motors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "body", "center", "axis"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/$defs/id", "description": "The key in the stream's `motors`: stepper_x, stepper_y, stepper_z, stepper_z1, stepper_z2, stepper_z3, extruder. Also the name of its shaft." },
+          "body": { "$ref": "#/$defs/id" },
+          "center": { "$ref": "#/$defs/vec3", "description": "Any point on the shaft." },
+          "axis": { "$ref": "#/$defs/vec3", "description": "Along the shaft, out of the motor." },
+          "turns": { "enum": [1, -1], "description": "Which way the shaft turns when its angle in the stream grows: 1 is right-handed about `axis`. Leave out for motors that drive a belt: the rig works it out from the belt." },
+          "drives": { "enum": ["x+y", "x-y", "z0", "z1", "z2", "z3", "extruder"], "description": "What a positive angle moves. Default by id: stepper_x x+y, stepper_y x-y, stepper_z z0, stepper_z1 z1, stepper_z2 z2, stepper_z3 z3." },
+          "nodes": { "$ref": "#/$defs/nodes", "description": "Only what turns: the shaft or rotor. The motor's case belongs to a body." }
+        }
+      }
+    },
+    "wheels": {
+      "type": "array",
+      "description": "Everything round that turns: pulleys, idlers, bearings and gears. Two flanged bearings that make one idler are one wheel.",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "body", "center", "axis", "width"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "kind": { "enum": ["pulley", "idler", "bearing", "gear"], "description": "pulley: toothed, fixed on a shaft. idler: toothed, turns freely. bearing: smooth, turns freely. gear: meshes with other gears." },
+          "body": { "$ref": "#/$defs/id", "description": "The body it's mounted on, not itself." },
+          "center": { "$ref": "#/$defs/vec3", "description": "On the axis, at the middle of the belt or tooth face." },
+          "axis": { "$ref": "#/$defs/vec3" },
+          "width": { "type": "number", "exclusiveMinimum": 0, "description": "Width of the running surface." },
+          "teeth": { "type": "integer", "minimum": 3, "description": "Required for pulley, idler and gear." },
+          "radius": { "type": "number", "exclusiveMinimum": 0, "description": "bearing: radius of the running surface (6.5 for an F695). Toothed wheels: outside radius over the teeth, only if it isn't teeth * pitch / 2pi - 0.254. gear: pitch radius." },
+          "bore": { "type": "number", "exclusiveMinimum": 0 },
+          "flange": { "type": "number", "exclusiveMinimum": 0, "description": "Flange radius, if it has flanges." },
+          "shaft": { "$ref": "#/$defs/id", "description": "Wheels with the same shaft name turn together. A motor's id is its shaft." },
+          "meshes_with": { "$ref": "#/$defs/id", "description": "gear: turned by this other gear, by tooth count." },
+          "internal": { "type": "boolean", "description": "gear: teeth on the inside (a ring gear)." },
+          "planet": {
+            "type": "object",
+            "description": "gear: a planet between a sun and a fixed ring. It turns, and circles the sun with the carrier.",
+            "required": ["sun", "ring_teeth", "carrier"],
+            "additionalProperties": false,
+            "properties": {
+              "sun": { "$ref": "#/$defs/id", "description": "The sun gear's wheel id." },
+              "ring_teeth": { "type": "integer", "minimum": 3 },
+              "carrier": { "$ref": "#/$defs/id", "description": "Shaft name that the carrier turns." }
+            }
+          },
+          "filament": {
+            "type": "object",
+            "description": "Turned by the filament it presses against another wheel, as the plain bearing in Galileo 2 is. Needs a `radius`.",
+            "required": ["pushed_by"],
+            "additionalProperties": false,
+            "properties": {
+              "pushed_by": { "$ref": "#/$defs/id", "description": "The wheel across the filament that pushes it." },
+              "per_turn": { "type": "number", "exclusiveMinimum": 0, "description": "Filament moved by one turn of that wheel, mm: Klipper's rotation_distance. Default: the way round it at its `radius`." }
+            }
+          },
+          "nodes": { "$ref": "#/$defs/nodes", "description": "What turns. Without nodes the rig draws the wheel itself." }
+        }
+      }
+    },
+    "belts": {
+      "type": "array",
+      "description": "Each belt is a path round wheels, listed in order. The rig draws the belt with real teeth and works out its length, every wheel's speed and every direction of turn from this.",
+      "items": {
+        "type": "object",
+        "required": ["id", "body", "normal", "teeth_side", "path", "width"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "label": { "type": "string" },
+          "body": { "$ref": "#/$defs/id", "description": "The body whose axes the belt stays flat in: gantry for A and B, frame for Z. Every wheel and anchor must be on this body or on one that rides on it." },
+          "normal": { "$ref": "#/$defs/vec3", "description": "Square to the belt's plane. \"Left\" and \"right\" below are as seen looking down against it, with it pointing at you." },
+          "teeth_side": { "enum": ["left", "right"], "description": "Which side the teeth are on, walking along the path. A belt with teeth on the left curls left round a pulley it meshes with, and right round a wheel that touches its smooth back." },
+          "path": {
+            "type": "array",
+            "minItems": 2,
+            "description": "An open belt starts and ends with an anchor. A loop has only wheels.",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "required": ["wheel", "contact"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "wheel": { "$ref": "#/$defs/id" },
+                    "contact": { "enum": ["teeth", "back"], "description": "Which face of the belt touches this wheel." }
+                  }
+                },
+                {
+                  "type": "object",
+                  "required": ["anchor"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "anchor": {
+                      "type": "object",
+                      "required": ["body", "at"],
+                      "additionalProperties": false,
+                      "properties": {
+                        "body": { "$ref": "#/$defs/id" },
+                        "at": { "$ref": "#/$defs/vec3", "description": "Where the free belt enters the clamp, at the middle of its width, on the pitch line (0.38 mm in from the smooth back). For a Z belt the body is the gantry, not the Z carriage." }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "width": { "type": "number", "exclusiveMinimum": 0 },
+          "pitch": { "type": "number", "default": 2 },
+          "thickness": { "type": "number", "default": 1.38, "description": "Over the teeth." },
+          "tooth_height": { "type": "number", "default": 0.75 },
+          "pitch_line": { "type": "number", "default": 0.254, "description": "From the bottom of the tooth gaps to the cords, where length doesn't change." },
+          "nodes": { "$ref": "#/$defs/nodes", "description": "The CAD's own belt. Hidden, because the rig draws a moving one." }
+        }
+      }
+    },
+    "rails": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "body", "start", "end", "up"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "body": { "$ref": "#/$defs/id" },
+          "start": { "$ref": "#/$defs/vec3", "description": "Middle of the mounting face at one end." },
+          "end": { "$ref": "#/$defs/vec3" },
+          "up": { "$ref": "#/$defs/vec3", "description": "From the mounting face out through the carriage." },
+          "size": { "type": "string", "examples": ["MGN9", "MGN12"], "default": "MGN9" },
+          "nodes": { "$ref": "#/$defs/nodes" }
+        }
+      }
+    },
+    "carriages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "rail", "body", "center"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "rail": { "$ref": "#/$defs/id" },
+          "body": { "$ref": "#/$defs/id", "description": "The body that rides on it." },
+          "center": { "$ref": "#/$defs/vec3", "description": "Middle of the carriage along the rail." },
+          "size": { "type": "string", "examples": ["MGN9H", "MGN12H"], "default": "MGN9H" },
+          "nodes": { "$ref": "#/$defs/nodes" },
+          "ball_nodes": { "$ref": "#/$defs/nodes", "description": "The CAD's own balls, if it has any. Hidden, because the rig draws moving ones." }
+        }
+      }
+    },
+    "fans": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "body", "center", "axis", "radius"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "stream": { "type": "string", "description": "The key in the stream's `fans`. Default: the id. Several fans can share one." },
+          "body": { "$ref": "#/$defs/id" },
+          "center": { "$ref": "#/$defs/vec3", "description": "Middle of the impeller." },
+          "axis": { "$ref": "#/$defs/vec3" },
+          "turns": { "enum": [1, -1], "default": 1, "description": "1 is right-handed about `axis`." },
+          "kind": { "enum": ["axial", "blower"], "default": "axial" },
+          "radius": { "type": "number", "exclusiveMinimum": 0 },
+          "hub_radius": { "type": "number", "exclusiveMinimum": 0 },
+          "depth": { "type": "number", "exclusiveMinimum": 0 },
+          "blades": { "type": "integer", "minimum": 1, "default": 7 },
+          "max_rpm": { "type": "number", "default": 6000 },
+          "nodes": { "$ref": "#/$defs/nodes", "description": "Only the impeller. The housing belongs to a body." }
+        }
+      }
+    },
+    "chains": {
+      "type": "array",
+      "description": "Cable chains, umbilicals and tubes. Their length never changes.",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "from", "to", "length"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "kind": { "enum": ["chain", "cable", "tube"], "description": "chain: links that fold in one plane round `bend_radius`. cable, tube: a springy bundle or PTFE tube." },
+          "from": { "$ref": "#/$defs/end" },
+          "to": { "$ref": "#/$defs/end" },
+          "length": { "type": "number", "exclusiveMinimum": 0 },
+          "bend_radius": { "type": "number", "exclusiveMinimum": 0, "description": "chain: radius of the fold, on the center line. Default: half the gap between the two runs. cable, tube: it slides through its first end and never bends tighter than this; `length` is the most there can be between the ends." },
+          "width": { "type": "number", "exclusiveMinimum": 0, "description": "Across the fold. For cable and tube, the outside diameter." },
+          "height": { "type": "number", "exclusiveMinimum": 0 },
+          "pitch": { "type": "number", "exclusiveMinimum": 0, "description": "chain: length of one link." },
+          "sag": { "$ref": "#/$defs/vec3", "description": "cable, tube: the way it bows out. Default straight up." },
+          "nodes": { "$ref": "#/$defs/nodes", "description": "The CAD's own chain. Hidden, because the rig draws a moving one." },
+          "link_node": { "type": "string", "description": "One CAD link to repeat along the chain, instead of the rig's plain one. List `nodes` in order from the first end, so its place in the chain is known." }
+        }
+      }
+    },
+    "lights": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["stream", "body", "center"],
+        "additionalProperties": false,
+        "properties": {
+          "stream": { "type": "string", "description": "The key in the stream's `leds`." },
+          "index": { "type": "integer", "minimum": 0, "default": 0, "description": "Place in the chain, from 0." },
+          "body": { "$ref": "#/$defs/id" },
+          "center": { "$ref": "#/$defs/vec3" },
+          "normal": { "$ref": "#/$defs/vec3", "description": "The way it shines.", "default": [0, 0, 1] },
+          "size": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2, "default": [5, 5] },
+          "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "For a plain one-color light." },
+          "nodes": { "$ref": "#/$defs/nodes", "description": "Parts that light up: the LED and its diffuser." }
+        }
+      }
+    },
+    "displays": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "body", "center", "normal", "up", "size"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/$defs/id", "description": "The key in the stream's `displays`." },
+          "body": { "$ref": "#/$defs/id" },
+          "center": { "$ref": "#/$defs/vec3", "description": "Middle of the lit area." },
+          "normal": { "$ref": "#/$defs/vec3", "description": "Toward the person looking at it." },
+          "up": { "$ref": "#/$defs/vec3" },
+          "size": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2, "description": "Lit area, width and height." },
+          "backlight": {
+            "type": "object",
+            "description": "The light behind it, if its color can change.",
+            "required": ["stream"],
+            "additionalProperties": false,
+            "properties": {
+              "stream": { "type": "string", "description": "The key in the stream's `leds`." },
+              "index": { "type": "integer", "minimum": 0, "default": 0 }
+            }
+          },
+          "nodes": { "$ref": "#/$defs/nodes", "description": "The CAD's own screen face, if it's a separate part. Hidden, because the rig draws the picture." }
+        }
+      }
+    },
+    "hot": {
+      "type": "array",
+      "description": "Parts that glow or change color with heat.",
+      "items": {
+        "type": "object",
+        "required": ["stream", "part", "body"],
+        "additionalProperties": false,
+        "properties": {
+          "stream": { "type": "string", "description": "The key in the stream's `temps`." },
+          "part": { "enum": ["nozzle", "heater", "bed", "other"], "description": "nozzle: the tip. heater: the heater block and what's near it. bed: the plate." },
+          "body": { "$ref": "#/$defs/id" },
+          "nodes": { "$ref": "#/$defs/nodes" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "vec3": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+    "nodes": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Nodes in the glTF, each given by its `extras.cad_path` or, if that's unambiguous, its `name`. A group whose name repeats is given with the one it is in, as in `gantry/y_chain_end`. Naming a group takes everything under it. Leave off `__lod0` and so on: all detail levels are taken together."
+    },
+    "motion": {
+      "oneOf": [
+        { "type": "object", "required": ["type"], "additionalProperties": false, "properties": { "type": { "const": "fixed" } } },
+        {
+          "type": "object",
+          "description": "Tilts and rises as a plane through the four corner heights.",
+          "required": ["type"],
+          "additionalProperties": false,
+          "properties": { "type": { "const": "gantry" } }
+        },
+        {
+          "type": "object",
+          "description": "A Z carriage: goes straight up and down with one corner.",
+          "required": ["type", "corner"],
+          "additionalProperties": false,
+          "properties": { "type": { "const": "corner" }, "corner": { "$ref": "#/$defs/id" } }
+        },
+        {
+          "type": "object",
+          "description": "Slides along `axis`, in its parent's axes, by the change in `by`: x or y (the nozzle's position), or tap (mm the toolhead is lifted).",
+          "required": ["type", "by", "axis"],
+          "additionalProperties": false,
+          "properties": { "type": { "const": "slide" }, "by": { "enum": ["x", "y", "tap"] }, "axis": { "$ref": "#/$defs/vec3" } }
+        }
+      ]
+    },
+    "end": {
+      "type": "object",
+      "required": ["body", "at", "dir"],
+      "additionalProperties": false,
+      "properties": {
+        "body": { "$ref": "#/$defs/id" },
+        "at": { "$ref": "#/$defs/vec3" },
+        "dir": { "$ref": "#/$defs/vec3", "description": "The way it leaves this end, into the chain." }
+      }
+    }
+  }
+}

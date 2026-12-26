@@ -1,0 +1,22 @@
+id = "fan-4010-gdstime-12k-24v"
+name = "GDStime 4010 blower, 12,000 rpm, 24 V"
+kind = "fan"
+made = "bought"
+source = "none"
+url = "https://west3d.com/products/gdstime-dc-24v-40x40x10-centrifugal-blower-fan-gdb4010-dual-ball-bearing-9500rpm-08a-xh2-54"
+volts = "VIN"
+amps = 0.1
+role = "fan"
+about = "A4T's recommended part fan. Two are needed."
+mass = { g = 15, known = "published", link = "https://west3d.com/products/gdstime-dc-24v-40x40x10-centrifugal-blower-fan-gdb4010-dual-ball-bearing-9500rpm-08a-xh2-54" }
+
+[[mounts_to]]
+mount = "fan-4010-blower"
+known = "published"
+link = "a4t:README.md#L74"
+
+[[physics]]
+what = "airflow_cfm"
+value = 4.17
+known = "guess"
+check = "Seen only as a search result quoting a shop; the page couldn't be opened. Read it on the shop's page or the fan's datasheet."

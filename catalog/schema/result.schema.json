@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "result.schema.json",
+  "title": "What tools/catalog/workshop.py says about one build",
+  "description": "Millimeters and grams. `known` is measured, published, derived or guess, surest first. Text is ready to show.",
+  "type": "object",
+  "required": ["format", "build", "verdict", "parts", "removed", "findings", "mass", "shopping", "config", "clearance", "check_by_hand", "changes"],
+  "additionalProperties": false,
+  "properties": {
+    "format": { "const": 1 },
+    "build": {
+      "type": "object",
+      "required": ["id", "name", "printer", "trial", "file", "config", "size", "travel"],
+      "properties": { "id": { "type": "string" }, "name": { "type": "string", "pattern": "^SIM " }, "trial": { "type": "boolean" } }
+    },
+    "verdict": {
+      "type": "object",
+      "required": ["connects", "buildable", "text", "known"],
+      "properties": {
+        "connects": { "type": "boolean", "description": "Every part plugs into the one it's on" },
+        "buildable": { "type": "boolean", "description": "And nothing would break" },
+        "text": { "type": "string" },
+        "known": { "$ref": "#/$defs/known" }
+      }
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "part", "name", "kind", "on", "mount", "at", "joined", "new", "stand_in", "source"],
+        "properties": {
+          "on": { "type": ["string", "null"], "description": "The id of the piece it plugs into" },
+          "at": {
+            "description": "Where the part's own frame sits, in the Voron 2.4 r2 model's coordinates (X right, Y back, Z up), toolhead mid-travel. null: not worked out, so don't draw it",
+            "oneOf": [{ "type": "null" }, { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 }]
+          },
+          "joined": { "type": "object", "required": ["ok", "known"] },
+          "there": { "type": ["object", "null"], "description": "How it's known that the real printer has this part" },
+          "new": { "type": "boolean" },
+          "stand_in": { "type": "boolean", "description": "Draw it as a placeholder: the real part isn't identified" }
+        }
+      }
+    },
+    "removed": { "type": "array", "items": { "type": "object", "required": ["id", "part", "name"] } },
+    "findings": {
+      "type": "array",
+      "description": "Most serious first",
+      "items": {
+        "type": "object",
+        "required": ["level", "code", "title", "why", "known", "parts"],
+        "properties": {
+          "level": { "enum": ["stop", "warn", "check", "info"] },
+          "code": {
+            "enum": ["no-connection", "no-host", "mount-full", "missing-part", "missing-supply", "conflict", "fan-voltage", "fan-jumper",
+              "fan-shared", "lost-output", "lost-sensor", "reuse", "unsure-fit", "stand-in", "clearance", "plugs"]
+          },
+          "known": { "$ref": "#/$defs/known" },
+          "parts": { "type": "array", "items": { "type": "string" }, "description": "Ids to highlight" },
+          "link": { "type": "string" },
+          "check": { "type": "string", "description": "What to check by hand" },
+          "fix": { "type": "string" },
+          "fits": { "type": "array", "items": { "type": "string" }, "description": "Catalog ids to offer as replacements" }
+        }
+      }
+    },
+    "mass": { "type": "object", "required": ["g", "known", "without", "parts"] },
+    "shopping": { "type": "object", "required": ["print", "buy", "reuse", "screws"] },
+    "config": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["section", "option", "action", "from", "to", "why", "file", "line", "part", "known"],
+        "properties": {
+          "action": { "enum": ["set", "add", "remove", "recalibrate", "check"] },
+          "to": { "type": ["string", "null"], "description": "A single ? means only the real board can tell" },
+          "line": { "type": ["integer", "null"] }
+        }
+      }
+    },
+    "clearance": {
+      "description": "null until workshop.py --clearance has worked it out",
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "required": ["pairs", "low", "plugs", "model", "reach", "error", "not_checked", "lines"],
+          "properties": {
+            "model": { "type": "string", "description": "What stood in for the printer's frame and gantry" },
+            "plugs": { "type": "array", "description": "Board plugs with something in the way", "items": { "type": "object", "required": ["id", "part", "plug", "against"] } },
+            "pairs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["with", "name", "touches", "gap"],
+                "properties": {
+                  "point": { "description": "Where they're closest, in the model's coordinates with the gantry as drawn" },
+                  "zones": {
+                    "type": "array",
+                    "description": "Printer positions where they touch. x and y are [low, high]; lost is the travel given up by staying out along that axis, [least, most]",
+                    "items": { "type": "object", "required": ["x", "y", "lost"] }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "check_by_hand": { "type": "array", "items": { "type": "string" } },
+    "changes": {
+      "description": "Trial builds only: the difference from the real one",
+      "oneOf": [
+        { "type": "null" },
+        { "type": "object", "required": ["lines", "mass", "nozzle"], "properties": { "lines": { "type": "array", "items": { "type": "string" } } } }
+      ]
+    }
+  },
+  "$defs": { "known": { "enum": ["measured", "published", "derived", "guess"] } }
+}

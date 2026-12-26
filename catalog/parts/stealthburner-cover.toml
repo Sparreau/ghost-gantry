@@ -1,0 +1,43 @@
+id = "stealthburner-cover"
+name = "Stealthburner front cover"
+kind = "toolhead-body"
+made = "printed"
+source = "stealthburner"
+tags = ["stealthburner"]
+about = "The nose of the Stealthburner: holds the hotend fan, the part fan and the lights."
+mass = { g = 39.5, known = "derived", how = "42.4 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill" }
+
+[cad]
+file = "stealthburner-cw2.5/Stealthburner_CW2.5_Assembly.step"
+only = ["stealthburner_body"]
+origin = [0, 14.6, 19.3]
+
+[[mounts_to]]
+mount = "sb-front"
+known = "derived"
+how = "Placement in Voron's Stealthburner assembly."
+
+[[offers]]
+mount = "fan-4010-axial"
+at = [0, 0, 0]
+required = true
+known = "derived"
+how = "The fan in Voron's Stealthburner assembly."
+
+[[offers]]
+mount = "fan-5015-blower"
+at = [0, 0, 0]
+required = true
+known = "derived"
+how = "The fan in Voron's Stealthburner assembly."
+
+[[offers]]
+mount = "leds-stealthburner"
+known = "derived"
+how = "The three light boards in Voron's Stealthburner assembly."
+
+[[hardware]]
+item = "M3x50 SHCS"
+qty = 2
+known = "derived"
+how = "Counted in Voron's Stealthburner assembly."

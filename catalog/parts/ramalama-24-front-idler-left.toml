@@ -1,0 +1,86 @@
+id = "ramalama-24-front-idler-left"
+name = "Ramalama2's front idler for the 2.4, left (B belt)"
+kind = "idler"
+made = "printed"
+source = "ramalama"
+tags = ["slim-front-idler"]
+about = "9 mm thinner than stock."
+mass = { g = 22.7, known = "derived", how = "26.5 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill (housing, cover and inlet)" }
+
+[cad]
+file = "ramalama/Front-Idlers_Housing.stp"
+axes = "-x -z -y"
+origin = [-10, 20, 0]
+note = "The housing only. The project's files are drawn for printing: the turn is worked out from its 2020 extrusion pocket, and the left one is taken to be the same print turned over, since the two belts sit 5 mm above and below the middle."
+
+[[mounts_to]]
+mount = "front-idler-24-left"
+known = "derived"
+how = "Screw holes 20 mm wide pattern, matched to a 2020 extrusion end."
+
+[[prints]]
+file = "Front-Idlers_Housing, Front-Idlers_Housing-Cover, Front-Idlers_Inlet"
+qty = 1
+known = "published"
+link = "ramalama:Front_Idlers/README.md#L51"
+
+[[hardware]]
+item = "M3x30 SHCS, fully threaded"
+qty = 2
+known = "published"
+link = "ramalama:Front_Idlers/README.md#L53"
+
+[[hardware]]
+item = "M3x8 or M3x10"
+qty = 1
+known = "published"
+link = "ramalama:Front_Idlers/README.md#L54"
+
+[[hardware]]
+item = "M3 washer"
+qty = 2
+known = "published"
+link = "ramalama:Front_Idlers/README.md#L55"
+
+[[hardware]]
+item = "M5 washer"
+qty = 2
+known = "published"
+link = "ramalama:Front_Idlers/README.md#L56"
+
+[[hardware]]
+item = "M3 heat insert"
+qty = 2
+known = "published"
+link = "ramalama:Front_Idlers/README.md#L57"
+
+[[hardware]]
+item = "F695 bearing"
+qty = 2
+from = "stock-front-idler"
+known = "published"
+link = "ramalama:Front_Idlers/README.md#L58"
+
+[[hardware]]
+item = "5 mm pin, 18 mm long"
+qty = 1
+known = "published"
+link = "ramalama:Front_Idlers/README.md#L59"
+
+[[hardware]]
+item = "Magnet 3 x 6 mm"
+qty = 2
+known = "published"
+link = "ramalama:Front_Idlers/README.md#L60"
+
+[[notes]]
+text = "The Beefy Front Idler project shows photos of cracked idlers: one stock, one of these."
+known = "published"
+link = "bfi:README.md#L17"
+
+[[config]]
+section = "input_shaper"
+action = "recalibrate"
+why = "The belts are taken off and tensioned again."
+known = "derived"
+how = "Changing the idlers means loosening both belts."

@@ -1,0 +1,29 @@
+id = "a4t-adapter-wwbmg-tap"
+name = "A4T extruder adapter for WristWatch BMG, CW2/Tap"
+kind = "extruder-adapter"
+made = "printed"
+source = "a4t"
+about = "Fills the gap between the cowling and the extruder."
+mass = { g = 6.2, known = "derived", how = "6.78 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill" }
+
+[cad]
+file = "a4t/A4T - WWBMG - Extruder Adapter [cw2-tap].step"
+axes = "-x y -z"
+origin = [0, 0, 5.6]
+
+[[mounts_to]]
+mount = "a4t1-seat-sherpa-tap"
+known = "published"
+link = "a4t:README.md#L149"
+
+[[offers]]
+mount = "extruder-sherpa-mini"
+at = [0, 0, 5.6]
+known = "derived"
+how = "Screw holes through the adapter in CAD."
+
+[[hardware]]
+item = "M3x16 SHCS or BHCS"
+qty = 2
+known = "published"
+link = "a4t:README.md#L73"

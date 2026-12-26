@@ -1,0 +1,80 @@
+# An A4T with a Crossbow filament cutter, for a filament changer. The A4T project doesn't say whether its
+# cutter holder works with a Tap's two upper screws, so that joint is a guess to check.
+base = "../parts.toml"
+name = "SIM voron-24, A4T with Crossbow and WristWatch G2"
+remove = ["printhead", "hotend", "cover", "hotend-fan", "part-fan", "lights", "extruder", "toolboard", "idler-left", "idler-right"]
+
+[[part]]
+id = "idler-left"
+part = "bfi-24-front-idler-left"
+on = "gantry"
+
+[[part]]
+id = "idler-right"
+part = "bfi-24-front-idler-right"
+on = "gantry"
+
+[[part]]
+id = "body"
+part = "a4t-cowling-bambu-o2-tap"
+on = "carriage"
+
+[[part]]
+id = "hotend"
+part = "bambu-style-hotend"
+on = "body"
+
+[[part]]
+id = "hotend-duct"
+part = "a4t-hotend-duct-bambu"
+on = "body"
+
+[[part]]
+id = "hotend-fan"
+part = "fan-2510-24v"
+on = "body"
+
+[[part]]
+id = "part-fan-left"
+part = "fan-4010-gdstime-12k-24v"
+on = "body"
+
+[[part]]
+id = "part-fan-right"
+part = "fan-4010-gdstime-12k-24v"
+on = "body"
+
+[[part]]
+id = "lights"
+part = "leds-neopixel-3"
+on = "body"
+
+[[part]]
+id = "holder"
+part = "a4t-crossbow-holder-wwg2"
+on = "body"
+
+[[part]]
+id = "cutter"
+part = "crossbow"
+on = "holder"
+
+[[part]]
+id = "depressor"
+part = "crossbow-depressor-24"
+on = "gantry"
+
+[[part]]
+id = "extruder"
+part = "wristwatch-g2"
+on = "cutter"
+
+[[part]]
+id = "board-mount"
+part = "a4t-board-mount-wwg2"
+on = "extruder"
+
+[[part]]
+id = "toolboard"
+part = "ebb36-v12"
+on = "board-mount"

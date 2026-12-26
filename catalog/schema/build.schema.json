@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "build.schema.json",
+  "title": "A printer's parts (printers/<name>/parts.toml) or a trial build (printers/<name>/what-if/<trial>.toml)",
+  "type": "object",
+  "required": ["name", "part"],
+  "additionalProperties": false,
+  "properties": {
+    "name": { "type": "string", "pattern": "^SIM ", "description": "Simulated printers always start with SIM" },
+    "printer": { "type": "string" },
+    "base": { "type": "string", "description": "Trial builds only: the build they start from, relative to this file" },
+    "remove": { "type": "array", "items": { "type": "string" }, "description": "Trial builds only: ids taken off the base" },
+    "config": {
+      "type": "object",
+      "required": ["file"],
+      "properties": {
+        "file": { "type": "string", "description": "Path in this repo" }
+      }
+    },
+    "size": { "type": "object", "required": ["bed", "known"], "properties": { "bed": { "type": "number" }, "model": { "type": "string", "description": "The converted printer to check against, when it isn't voron24-<bed>, such as voron24-330-tall" } } },
+    "travel": { "type": "object", "required": ["x", "y", "z", "known"] },
+    "part": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "part"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+          "part": { "type": "string", "description": "A part id from catalog/parts" },
+          "on": { "type": "string", "description": "The id of the piece it plugs into. Only the frame has none" },
+          "mount": { "type": "string", "description": "Which mount type, when more than one would do" },
+          "config": { "type": "array", "items": { "type": "string" }, "description": "printer.cfg sections that drive it. Left out in a trial build: taken from the pieces it replaces" },
+          "options": { "type": "object" },
+          "known": { "enum": ["published", "measured", "derived", "guess"] },
+          "link": { "type": "string" },
+          "by": { "type": "string" },
+          "when": { "type": "string" },
+          "how": { "type": "string" },
+          "check": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  },
+  "oneOf": [{ "required": ["base"] }, { "required": ["printer", "config", "size", "travel"] }]
+}

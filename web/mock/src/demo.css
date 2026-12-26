@@ -1,0 +1,31 @@
+:root { color-scheme: dark; font: 14px/1.45 system-ui, "Segoe UI", sans-serif; }
+body { margin: 0; overflow: hidden; background: #16181b; color: #e8e9eb; }
+#view { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+#status { position: fixed; top: 16px; left: 18px; white-space: pre; font-variant-numeric: tabular-nums; text-shadow: 0 1px 3px #000a; pointer-events: none; }
+#status b { font-size: 17px; }
+#bar { position: fixed; left: 16px; right: 16px; bottom: 14px; display: flex; gap: 10px; align-items: center; background: #1f2226e6; padding: 8px 12px; border-radius: 10px; }
+#bar button, #bar select { font: inherit; color: inherit; background: #33383e; border: 0; border-radius: 6px; padding: 5px 12px; }
+#bar button.on { background: #b3202a; }
+#time { flex: 1; min-width: 0; margin: 0; accent-color: #d23b45; }
+#clock { min-width: 9em; text-align: right; font-variant-numeric: tabular-nums; }
+body.bare #bar, body.bare #status { display: none; }
+#slider { flex: 1; position: relative; display: flex; }
+#marks { position: absolute; left: 8px; right: 8px; top: -7px; height: 5px; }
+#marks i { position: absolute; height: 100%; border-radius: 1px; background: #6f7a86; }
+#marks i.heating, #marks i.changing-filament { opacity: 0.6; }
+#marks i.problem { background: #e8a33a; }
+#marks i.stopped { background: #ff4d4d; min-width: 4px; }
+#quick { position: fixed; top: 16px; right: 16px; width: 330px; max-height: calc(100vh - 110px); overflow: auto; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; background: #1f2226e6; }
+#quick b { display: block; font-size: 15px; overflow-wrap: anywhere; }
+#quick p { margin: 6px 0; }
+#quick .stopped { color: #ff8a80; }
+#quick .older, #quick .problem { color: #f0bd6a; }
+#quick .busy { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+#quick .busy progress { flex: 1; min-width: 80px; accent-color: #d23b45; }
+#quick .busy:empty { display: none; }
+#quick button, #quick select { font: inherit; color: inherit; background: #33383e; border: 0; border-radius: 6px; padding: 4px 10px; }
+#quick p button { padding: 0 6px; margin-right: 6px; font-variant-numeric: tabular-nums; }
+#quick summary { cursor: pointer; margin-top: 6px; }
+#quick .pick { display: flex; gap: 8px; margin-top: 10px; }
+#quick .pick select { flex: 1; min-width: 0; }
+body.bare #quick { display: none; }

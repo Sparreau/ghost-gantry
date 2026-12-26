@@ -1,0 +1,43 @@
+# How SIM ten-color's Klipper host runs. `host/printer.py` reads it. It's a design: see
+# docs/emu.md.
+
+# One version for the host and every board: Klipper's release from 2026-11-20.
+[klipper]
+commit = "c9559fa04ec6b11fb1a9a1610903546319fcf310"
+version = "v0.14.0-0-gc9559fa04"
+
+[moonraker]
+commit = "16e530eb663218faa6ccd97ffb0583f1880e2983"
+version = "v0.10.0-0-g16e530e"
+
+[design]
+make = "emu/make_config.py"
+build = "emu/make_build.py"  # what `simd` runs, made from that config
+lanes = 10  # DW_LANES=5 for the first stage
+moonraker = "printers/ten-color/moonraker.conf"
+firmware = "firmware/out"
+
+[stack]
+id = "emu"
+subnet = "10.214.24.64/28"
+
+[ports]  # On 127.0.0.1 only. Listed in docs/architecture.md.
+simd = 28220
+moonraker = 27127
+mainsail = 28082
+
+# From firmware/build.sh, in firmware/out. The lane boards are added by number of lanes.
+[dictionaries]
+mcu = "v0.14.0-stm32f446xx"
+toolhead = "v0.14.0-stm32g0b1xx"
+
+# Mainsail's colors. Not Mainsail's own, so nobody mistakes this for a real printer.
+[theme]
+color = "#ff8ad8"  # pink
+background = "#1f0a19"
+stripes_deg = 135
+
+[orca]
+plate = [330, 330]
+height = 460
+start = ""  # emu/orca/preset.py has a filament changer's

@@ -1,0 +1,210 @@
+# Every device of a usual Voron 2.4 with a CAN toolhead board, as a build file lists them. Numbers such as
+# `motor = 0` are the machine's: its first motor, heater, sensor, fan or switch.
+
+[[devices]]
+type = "tmc2209"
+name = "stepper_x"
+pins = { step = "octopus:PF13", dir = "octopus:PF12", enable = "octopus:PF14", uart = "octopus:PC4" }
+params = { motor = 0 }
+
+[[devices]]
+type = "tmc2209"
+name = "stepper_y"
+pins = { step = "octopus:PG0", dir = "octopus:PG1", enable = "octopus:PF15", uart = "octopus:PD11" }
+params = { motor = 1 }
+
+[[devices]]
+type = "tmc2209"
+name = "stepper_z"
+pins = { step = "octopus:PF11", dir = "octopus:PG3", enable = "octopus:PG5", uart = "octopus:PC6" }
+params = { motor = 2 }
+
+[[devices]]
+type = "tmc2209"
+name = "stepper_z1"
+pins = { step = "octopus:PG4", dir = "octopus:PC1", enable = "octopus:PA0", uart = "octopus:PC7" }
+params = { motor = 3 }
+
+[[devices]]
+type = "tmc2209"
+name = "stepper_z2"
+pins = { step = "octopus:PF9", dir = "octopus:PF10", enable = "octopus:PG2", uart = "octopus:PF2" }
+params = { motor = 4 }
+
+[[devices]]
+type = "tmc2209"
+name = "stepper_z3"
+pins = { step = "octopus:PC13", dir = "octopus:PF0", enable = "octopus:PF1", uart = "octopus:PE4" }
+params = { motor = 5 }
+
+[[devices]]
+type = "tmc2209"
+name = "extruder"
+pins = { step = "ebb:PD0", dir = "ebb:PD1", enable = "ebb:PD2", uart = "ebb:PA15" }
+params = { motor = 6 }
+
+[[devices]]
+type = "adxl345"
+name = "adxl345"
+pins = { cs = "ebb:PB12", sclk = "ebb:PB10", mosi = "ebb:PB11", miso = "ebb:PB2" }
+params = { axes_map = "z,-y,x" }
+
+[[devices]]
+type = "heater"
+name = "extruder_heater"
+pins = { pwm = "ebb:PB13" }
+params = { heater = 0 }
+
+[[devices]]
+type = "heater"
+name = "bed_heater"
+pins = { pwm = "octopus:PA3" }
+params = { heater = 1 }
+
+[[devices]]
+type = "thermistor"
+name = "extruder_thermistor"
+pins = { adc = "ebb:PA3" }
+params = { sensor = 0, sensor_type = "Generic 3950" }
+
+[[devices]]
+type = "thermistor"
+name = "bed_thermistor"
+pins = { adc = "octopus:PF3" }
+params = { sensor = 1, sensor_type = "Generic 3950" }
+
+[[devices]]
+type = "thermistor"
+name = "frame_thermistor"
+pins = { adc = "octopus:PF5" }
+params = { sensor = 2, sensor_type = "Generic 3950" }
+
+[[devices]]
+type = "thermistor"
+name = "toolhead_thermistor"
+pins = { adc = "ebb:PA2" }
+params = { sensor = 3, sensor_type = "Generic 3950" }
+
+[[devices]]
+type = "mcu_temperature"
+name = "octopus_temperature"
+pins = { adc = "octopus:ADC_TEMPERATURE" }
+params = { sensor = 4, chip = "stm32f446xx" }
+
+# Not every config reads this one, but the chip has it.
+[[devices]]
+type = "mcu_temperature"
+name = "ebb_temperature"
+pins = { adc = "ebb:ADC_TEMPERATURE" }
+params = { sensor = 5, chip = "stm32g0b1xx" }
+
+[[devices]]
+type = "endstop"
+name = "endstop_x"
+pins = { signal = "octopus:PG6" }
+params = { switch = 0 }
+
+[[devices]]
+type = "endstop"
+name = "endstop_y"
+pins = { signal = "octopus:PG9" }
+params = { switch = 1 }
+
+[[devices]]
+type = "tap"
+name = "probe"
+pins = { signal = "ebb:PB6" }
+params = { switch = 2 }
+
+[[devices]]
+type = "filament_switch"
+name = "pre_sensor"
+pins = { signal = "ebb:PB5" }
+params = { switch = 3 }
+
+[[devices]]
+type = "filament_switch"
+name = "post_sensor"
+pins = { signal = "ebb:PB7" }
+params = { switch = 4 }
+
+[[devices]]
+type = "fan"
+name = "fan"
+pins = { pwm = "ebb:PB14", tachometer = "ebb:PB15" }
+params = { fan = 0, tachometer_ppr = 1 }
+
+[[devices]]
+type = "fan"
+name = "hotend_fan"
+pins = { pwm = "ebb:PA0" }
+params = { fan = 1 }
+
+[[devices]]
+type = "fan"
+name = "controller_fan"
+pins = { pwm = "octopus:PD15" }
+params = { fan = 2 }
+
+[[devices]]
+type = "fan"
+name = "controller_fan2"
+pins = { pwm = "ebb:PA1" }
+params = { fan = 3 }
+
+[[devices]]
+type = "fan"
+name = "bedfan1"
+pins = { pwm = "octopus:PA8" }
+params = { fan = 4 }
+
+[[devices]]
+type = "fan"
+name = "bedfan2"
+pins = { pwm = "octopus:PE5" }
+params = { fan = 5 }
+
+[[devices]]
+type = "fan"
+name = "bedfan3"
+pins = { pwm = "octopus:PD12" }
+params = { fan = 6 }
+
+[[devices]]
+type = "light"
+name = "caselight"
+pins = { pwm = "octopus:PB11" }
+
+[[devices]]
+type = "beeper"
+name = "beeper"
+pins = { pwm = "octopus:PE8" }
+
+[[devices]]
+type = "uc1701"
+name = "mini12864"
+pins = { cs = "octopus:PE9", sclk = "octopus:PA5", mosi = "octopus:PA7", miso = "octopus:PA6", a0 = "octopus:PE10", reset = "octopus:PE12" }
+
+[[devices]]
+type = "encoder"
+name = "knob"
+pins = { a = "octopus:PB1", b = "octopus:PB2" }
+params = { steps_per_detent = 2 }
+
+[[devices]]
+type = "button"
+name = "knob_click"
+pins = { signal = "octopus:PE7" }
+
+# The config drives a chain of 60, but the display has three LEDs.
+[[devices]]
+type = "neopixel"
+name = "fysetc_mini12864"
+pins = { data = "octopus:PE13" }
+params = { count = 3, color_order = "RGB" }
+
+[[devices]]
+type = "neopixel"
+name = "sb_leds"
+pins = { data = "ebb:PD3" }
+params = { count = 3, color_order = "GRBW" }

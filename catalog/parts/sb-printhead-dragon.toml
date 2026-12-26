@@ -1,0 +1,37 @@
+id = "sb-printhead-dragon"
+name = "Stealthburner printhead for Phaetus Dragon"
+kind = "toolhead-body"
+made = "printed"
+source = "stealthburner"
+tags = ["stealthburner"]
+about = "Front and rear halves that hold the hotend."
+mass = { g = 50.6, known = "derived", how = "57.4 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill, taken from the Revo Voron version" }
+
+[cad]
+file = "sb-printhead-dragon/Stealthburner_Printhead_Dragon.step"
+origin = [0, 14.6, 19.3]
+
+[[mounts_to]]
+mount = "cw2-tap-face"
+known = "derived"
+how = "Lower screw holes at X 16.25 on both sides, back face 14.6 mm behind the nozzle, in Voron's assembly."
+
+[[offers]]
+mount = "sb-hotend"
+known = "published"
+link = "stealthburner:STLs/Stealthburner/Printheads"
+
+[[offers]]
+mount = "sb-extruder"
+at = [0, 0, 0]
+known = "derived"
+how = "Placement in Voron's Stealthburner assembly."
+
+[[offers]]
+mount = "sb-front"
+at = [0, 0, 0]
+known = "derived"
+how = "Placement in Voron's Stealthburner assembly."
+
+[points]
+nozzle = { at = [0, -14.6, -19.3], known = "derived", how = "Nozzle tip at Z 0 and screws at Z 19.3 in Voron's Stealthburner assembly" }

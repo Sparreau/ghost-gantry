@@ -1,0 +1,19 @@
+# Only these go to Docker, so nothing in local/ or a private file ever gets into an image.
+*
+!catalog
+!core
+!docker
+!emu
+!firmware
+!host
+!printers
+!tools/cad
+!tools/catalog
+!tools/get_models.py
+!web
+**/.venv
+**/__pycache__
+**/dist
+**/node_modules
+**/target
+firmware/out

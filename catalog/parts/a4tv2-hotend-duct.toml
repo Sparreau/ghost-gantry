@@ -1,0 +1,23 @@
+id = "a4tv2-hotend-duct"
+name = "A4Tv2 hotend-fan duct (default)"
+kind = "duct"
+made = "printed"
+source = "a4tv2"
+mass = { g = 1.8, known = "derived", how = "1.75 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill" }
+
+[cad]
+file = "a4tv2/A4Tv2_assembly/A4Tv2_assembly.step"
+only = ["Ducts_HEF_low <1>/Duct-HEF-Default"]
+origin = [0, 14.15, -49]
+
+[[mounts_to]]
+mount = "a4t-hotend-duct"
+known = "derived"
+how = "Placement in the A4Tv2 assembly. The default duct is taken to suit the Bambulab body."
+check = "Confirm in the A4Tv2 parts picker which duct goes with a Bambu hotend."
+
+[[hardware]]
+item = "M3x16 BHCS"
+qty = 2
+known = "published"
+link = "a4tv2:README.md#L97"

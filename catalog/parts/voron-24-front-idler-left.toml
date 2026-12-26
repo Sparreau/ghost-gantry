@@ -1,0 +1,19 @@
+id = "voron-24-front-idler-left"
+name = "Voron 2.4 stock front idler, left (B belt)"
+kind = "idler"
+made = "printed"
+source = "voron2"
+tags = ["stock-front-idler"]
+about = "Reaches 26 mm inward past the Y extrusion and 24.5 mm in front of it."
+mass = { g = 30.0, known = "derived", how = "32.8 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill, with the tensioner" }
+
+[cad]
+file = "voron-2.4r2/unpacked/Voron_2.4r2_Assembly.step"
+only = ["Front Idler B"]
+skip = ["Z Belt Clamp"]
+origin = [-68, -8, 78]
+
+[[mounts_to]]
+mount = "front-idler-24-left"
+known = "derived"
+how = "Placement in the Voron 2.4 r2 model."

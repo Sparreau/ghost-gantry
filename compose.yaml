@@ -1,0 +1,89 @@
+# Ghost Gantry as an app. `start.cmd` runs `docker compose up -d --build --wait` with this, and that's all it
+# needs: docker/Dockerfile builds everything.
+#
+# Only this PC can reach it, at http://127.0.0.1:28000. The printers and quick look can reach each other and
+# the page's server, and nothing else: not the internet, your home network or a real printer.
+name: ghost-gantry
+
+x-build: &build
+  context: .
+  dockerfile: docker/Dockerfile
+  args:  # The same as in printers/<name>/host.toml. docker/bake.py checks
+    KLIPPER_COMMIT: c9559fa04ec6b11fb1a9a1610903546319fcf310
+    MOONRAKER_COMMIT: 16e530eb663218faa6ccd97ffb0583f1880e2983
+
+x-every: &every
+  platform: linux/amd64
+  init: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+
+x-printer: &printer
+  <<: *every
+  # Each printer's image gets a name of its own, though they're the same. Docker labels it with the printer, so
+  # with one name it would change every time, and that starts both printers again
+  build: { <<: *build, target: printer }
+  networks: [inner]
+  # The virtual board and Klipper meet here. In memory, and new each time
+  tmpfs: ["/run/dw:uid=1000,gid=1000,mode=755,size=16m", "/dev/serial:uid=1000,gid=1000,mode=755,size=1m", "/tmp:mode=1777,size=64m"]
+  stop_grace_period: 20s
+
+services:
+  web:
+    <<: *every
+    image: ghost-gantry-web
+    build: { <<: *build, target: web }
+    networks: [inner, front]
+    ports: ["127.0.0.1:28000:8080"]
+    environment:
+      DW_ORIGINS: http://127.0.0.1:28000,http://localhost:28000  # requests for any other address are refused
+      DW_PRINTERS: voron-24,ten-color
+    volumes:
+      - ./local/models:/files/models:ro  # what get-models.cmd made
+      - ./local/catalog:/files/catalog:ro
+      - quicklook:/files/quicklook:ro
+
+  # A printer that's off costs nothing. The page turns it on and off, and that's kept
+  voron-24:
+    <<: *printer
+    hostname: SIM-voron-24
+    environment: { DW_PRINTER: voron-24, DW_START: "on" }  # until someone turns it off
+    volumes: ["voron-24:/home/dw/printer_data", "voron-24-state:/data"]
+
+  ten-color:
+    <<: *printer
+    hostname: SIM-ten-color
+    environment: { DW_PRINTER: ten-color, DW_START: "off" }
+    volumes: ["ten-color:/home/dw/printer_data", "ten-color-state:/data"]
+
+  # One at a time, as fast as it can. The limit is so that a mistake ends it and not the PC
+  quicklook:
+    <<: *every
+    image: ghost-gantry-quicklook
+    build: { <<: *build, target: quicklook }
+    networks: [inner]
+    environment: { DW_PRINTERS: "voron-24,ten-color" }
+    mem_limit: 2g
+    volumes: ["quicklook:/files/quicklook", "scratch:/scratch"]
+
+  # Only when asked: `get-models.cmd`
+  models:
+    platform: linux/amd64
+    profiles: [models]
+    image: ghost-gantry-models
+    build: { <<: *build, target: models }
+    init: true
+    volumes: ["./local:/w/local"]
+
+networks:
+  inner: { internal: true }
+  front: {}
+
+volumes:
+  voron-24:
+  voron-24-state:
+  ten-color:
+  ten-color-state:
+  quicklook:
+  scratch:

@@ -1,0 +1,25 @@
+id = "a4tv2-crossbow-adapter-wwbmg-xol"
+name = "A4Tv2 Crossbow adapter for WristWatch BMG, Xol"
+kind = "extruder-adapter"
+made = "printed"
+source = "a4tv2"
+tags = ["crossbow-adapter"]
+about = "Holds the Crossbow cutter under the extruder. The project publishes this for the Xol carriage only."
+mass = { g = 5.1, known = "derived", how = "5.52 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill" }
+
+[cad]
+file = "a4tv2/[a]_wwbmg-crossbow-adapter_sherpa_xol.step"
+axes = "-x y -z"
+origin = [0, 0, 6.6]
+
+[[mounts_to]]
+mount = "a4t2-seat-sherpa-xol"
+known = "derived"
+how = "At commit 25490ae every Crossbow adapter file in CAD/extruder_adapters ends in _xol; none ends in _tap."
+
+[[offers]]
+mount = "cutter-crossbow"
+at = [0, 0, 0]
+required = true
+known = "derived"
+how = "Placement in the A4Tv2 assembly."

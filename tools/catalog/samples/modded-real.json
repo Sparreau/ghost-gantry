@@ -1,0 +1,644 @@
+{
+ "format": 1,
+ "build": {
+  "id": "real",
+  "name": "SIM modded",
+  "printer": "modded",
+  "trial": false,
+  "file": "tests/fixtures/modded/parts.toml",
+  "config": {
+   "file": "tests/fixtures/modded/config/printer.cfg"
+  },
+  "size": {
+   "bed": 330,
+   "known": "derived",
+   "how": "Made up for the tests."
+  },
+  "travel": {
+   "x": [
+    0,
+    330
+   ],
+   "y": [
+    0,
+    335
+   ],
+   "z": [
+    -5,
+    290
+   ]
+  }
+ },
+ "verdict": {
+  "connects": true,
+  "buildable": true,
+  "text": "Goes together. 4 things to check by hand.",
+  "known": "guess"
+ },
+ "parts": [
+  {
+   "id": "frame",
+   "part": "voron-24-frame",
+   "name": "Voron 2.4 frame, bed, panels and doors",
+   "kind": "frame",
+   "made": "bought",
+   "on": null,
+   "mount": null,
+   "mount_name": null,
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "derived",
+    "how": "Made up for the tests."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "Voron 2.4",
+    "url": "https://github.com/VoronDesign/Voron-2/tree/7b32e405f0719881cca782500c822e01e3b16bf2",
+    "commit": "7b32e405f0719881cca782500c822e01e3b16bf2",
+    "license": "GPL-3.0"
+   }
+  },
+  {
+   "id": "gantry",
+   "part": "voron-24-gantry",
+   "name": "Voron 2.4 gantry",
+   "kind": "gantry",
+   "made": "assembly",
+   "on": "frame",
+   "mount": "gantry-24",
+   "mount_name": "Voron 2.4 gantry",
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "derived",
+    "how": "Made up for the tests."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "Voron 2.4",
+    "url": "https://github.com/VoronDesign/Voron-2/tree/7b32e405f0719881cca782500c822e01e3b16bf2",
+    "commit": "7b32e405f0719881cca782500c822e01e3b16bf2",
+    "license": "GPL-3.0"
+   }
+  },
+  {
+   "id": "idler-left",
+   "part": "voron-24-front-idler-left",
+   "name": "Voron 2.4 stock front idler, left (B belt)",
+   "kind": "idler",
+   "made": "printed",
+   "on": "gantry",
+   "mount": "front-idler-24-left",
+   "mount_name": "Voron 2.4 front idler, left (B belt)",
+   "at": [
+    -68.0,
+    -8.0,
+    78.0
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "derived",
+    "how": "Made up for the tests."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "Voron 2.4",
+    "url": "https://github.com/VoronDesign/Voron-2/tree/7b32e405f0719881cca782500c822e01e3b16bf2",
+    "commit": "7b32e405f0719881cca782500c822e01e3b16bf2",
+    "license": "GPL-3.0"
+   }
+  },
+  {
+   "id": "idler-right",
+   "part": "voron-24-front-idler-right",
+   "name": "Voron 2.4 stock front idler, right (A belt)",
+   "kind": "idler",
+   "made": "printed",
+   "on": "gantry",
+   "mount": "front-idler-24-right",
+   "mount_name": "Voron 2.4 front idler, right (A belt)",
+   "at": [
+    402.0,
+    -8.0,
+    78.0
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "derived",
+    "how": "Made up for the tests."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "Voron 2.4",
+    "url": "https://github.com/VoronDesign/Voron-2/tree/7b32e405f0719881cca782500c822e01e3b16bf2",
+    "commit": "7b32e405f0719881cca782500c822e01e3b16bf2",
+    "license": "GPL-3.0"
+   }
+  },
+  {
+   "id": "carriage",
+   "part": "voron-tap-r8",
+   "name": "Voron Tap R8",
+   "kind": "carriage",
+   "made": "assembly",
+   "on": "gantry",
+   "mount": "mgn12h",
+   "mount_name": "MGN12H rail block",
+   "at": [
+    127.0,
+    160.0,
+    77.91
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "derived",
+    "how": "Made up for the tests."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "Voron Tap",
+    "url": "https://github.com/VoronDesign/Voron-Tap/tree/29e900094a0f094aad88493c76ec5a6d39f94812",
+    "commit": "29e900094a0f094aad88493c76ec5a6d39f94812",
+    "license": "GPL-3.0"
+   }
+  },
+  {
+   "id": "printhead",
+   "part": "sb-printhead-bambu",
+   "name": "Stealthburner printhead for a Bambu-style hotend (unknown design)",
+   "kind": "toolhead-body",
+   "made": "printed",
+   "on": "carriage",
+   "mount": "cw2-tap-face",
+   "mount_name": "Clockwork 2 and Tap toolhead face",
+   "at": [
+    127.0,
+    142.6,
+    47.64
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "derived",
+    "how": "Made up for the tests."
+   },
+   "new": false,
+   "stand_in": true,
+   "source": {
+    "name": "Voron Stealthburner",
+    "url": "https://github.com/VoronDesign/Voron-Stealthburner/tree/1572a42e6df5d2f0ddf04a2145be4dc9c3693723",
+    "commit": "1572a42e6df5d2f0ddf04a2145be4dc9c3693723",
+    "license": "GPL-3.0"
+   }
+  },
+  {
+   "id": "hotend",
+   "part": "bambu-style-hotend",
+   "name": "Bambu-style hotend (unknown maker)",
+   "kind": "hotend",
+   "made": "bought",
+   "on": "printhead",
+   "mount": "sb-hotend",
+   "mount_name": "Stealthburner printhead's hotend pocket",
+   "at": null,
+   "joined": {
+    "ok": true,
+    "known": "guess"
+   },
+   "there": {
+    "known": "derived",
+    "how": "Made up for the tests."
+   },
+   "new": false,
+   "stand_in": true,
+   "source": {}
+  },
+  {
+   "id": "cover",
+   "part": "stealthburner-cover",
+   "name": "Stealthburner front cover",
+   "kind": "toolhead-body",
+   "made": "printed",
+   "on": "printhead",
+   "mount": "sb-front",
+   "mount_name": "Stealthburner front cover position",
+   "at": [
+    127.0,
+    142.6,
+    47.64
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "derived",
+    "how": "Made up for the tests."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "Voron Stealthburner",
+    "url": "https://github.com/VoronDesign/Voron-Stealthburner/tree/1572a42e6df5d2f0ddf04a2145be4dc9c3693723",
+    "commit": "1572a42e6df5d2f0ddf04a2145be4dc9c3693723",
+    "license": "GPL-3.0"
+   }
+  },
+  {
+   "id": "hotend-fan",
+   "part": "fan-4010-axial-24v",
+   "name": "40 x 10 mm axial fan, 24 V",
+   "kind": "fan",
+   "made": "bought",
+   "on": "cover",
+   "mount": "fan-4010-axial",
+   "mount_name": "40 x 10 mm axial fan position",
+   "at": [
+    127.0,
+    142.6,
+    47.64
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "derived",
+    "how": "Made up for the tests."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {}
+  },
+  {
+   "id": "part-fan",
+   "part": "fan-5015-blower-24v",
+   "name": "50 x 15 mm blower, 24 V",
+   "kind": "fan",
+   "made": "bought",
+   "on": "cover",
+   "mount": "fan-5015-blower",
+   "mount_name": "50 x 15 mm blower position",
+   "at": [
+    127.0,
+    142.6,
+    47.64
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "derived",
+    "how": "Made up for the tests."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {}
+  },
+  {
+   "id": "lights",
+   "part": "leds-neopixel-3",
+   "name": "Three small Neopixel boards",
+   "kind": "light",
+   "made": "bought",
+   "on": "cover",
+   "mount": "leds-stealthburner",
+   "mount_name": "Stealthburner light positions",
+   "at": null,
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "derived",
+    "how": "Made up for the tests."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {}
+  },
+  {
+   "id": "extruder",
+   "part": "galileo2-g2e",
+   "name": "Galileo 2 extruder (G2E)",
+   "kind": "extruder",
+   "made": "assembly",
+   "on": "printhead",
+   "mount": "sb-extruder",
+   "mount_name": "Stealthburner extruder position",
+   "at": [
+    127.0,
+    142.6,
+    47.64
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "derived",
+    "how": "Made up for the tests."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "Galileo 2 extruder",
+    "url": "https://github.com/JaredC01/Galileo2/tree/98f8a37944d7277cd37231776400553cc402219f",
+    "commit": "98f8a37944d7277cd37231776400553cc402219f",
+    "license": "GPL-3.0"
+   }
+  },
+  {
+   "id": "sensor-before",
+   "part": "filament-sensor-before-extruder",
+   "name": "Filament sensor before the extruder",
+   "kind": "sensor",
+   "made": "bought",
+   "on": "extruder",
+   "mount": "filament-sensor-spot",
+   "mount_name": "Filament sensor beside the extruder",
+   "at": null,
+   "joined": {
+    "ok": true,
+    "known": "guess"
+   },
+   "there": {
+    "known": "derived",
+    "how": "Made up for the tests."
+   },
+   "new": false,
+   "stand_in": true,
+   "source": {}
+  },
+  {
+   "id": "sensor-after",
+   "part": "filament-sensor-after-extruder",
+   "name": "Filament sensor after the extruder",
+   "kind": "sensor",
+   "made": "bought",
+   "on": "extruder",
+   "mount": "filament-sensor-spot",
+   "mount_name": "Filament sensor beside the extruder",
+   "at": null,
+   "joined": {
+    "ok": true,
+    "known": "guess"
+   },
+   "there": {
+    "known": "derived",
+    "how": "Made up for the tests."
+   },
+   "new": false,
+   "stand_in": true,
+   "source": {}
+  },
+  {
+   "id": "toolboard",
+   "part": "ebb-sb2209-v10",
+   "name": "BTT EBB SB2209 CAN V1.0",
+   "kind": "board",
+   "made": "bought",
+   "on": "extruder",
+   "mount": "board-stealthburner",
+   "mount_name": "Stealthburner-shaped toolhead board position",
+   "at": [
+    127.0,
+    142.6,
+    47.64
+   ],
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "derived",
+    "how": "Made up for the tests."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {
+    "name": "BIGTREETECH EBB toolhead boards",
+    "url": "https://github.com/bigtreetech/EBB/tree/2b839d629b174dc1da4f470cd703e5b5fcb43cbe",
+    "commit": "2b839d629b174dc1da4f470cd703e5b5fcb43cbe",
+    "license": "none stated"
+   }
+  },
+  {
+   "id": "mainboard",
+   "part": "octopus-v1",
+   "name": "BTT Octopus V1",
+   "kind": "board",
+   "made": "bought",
+   "on": "frame",
+   "mount": "bench",
+   "mount_name": "Beside or on top of the printer",
+   "at": null,
+   "joined": {
+    "ok": true,
+    "known": "derived"
+   },
+   "there": {
+    "known": "derived",
+    "how": "Made up for the tests."
+   },
+   "new": false,
+   "stand_in": false,
+   "source": {}
+  }
+ ],
+ "removed": [],
+ "findings": [
+  {
+   "level": "check",
+   "code": "stand-in",
+   "title": "Stealthburner printhead for a Bambu-style hotend (unknown design) is a stand-in",
+   "why": "Voron publishes no printhead for this hotend, but there are community ones. This stands in for them.",
+   "known": "guess",
+   "check": "Photograph the printhead with the front cover off, and find the file it was printed from.",
+   "parts": [
+    "printhead"
+   ]
+  },
+  {
+   "level": "check",
+   "code": "stand-in",
+   "title": "Bambu-style hotend (unknown maker) is a stand-in",
+   "why": "A copy of the Bambu Lab hotend, as several makers sell. Their sizes and rated temperatures differ.",
+   "known": "guess",
+   "check": "Find the order, or photograph the hotend beside a ruler: overall length, screw holes and heat-sink height.",
+   "parts": [
+    "hotend"
+   ]
+  },
+  {
+   "level": "check",
+   "code": "stand-in",
+   "title": "Filament sensor before the extruder is a stand-in",
+   "why": "Many toolheads have one before and one after the extruder. The type and place here are only an example.",
+   "known": "guess",
+   "check": "Photograph the sensor and where it sits.",
+   "parts": [
+    "sensor-before"
+   ]
+  },
+  {
+   "level": "check",
+   "code": "stand-in",
+   "title": "Filament sensor after the extruder is a stand-in",
+   "why": "Many toolheads have one before and one after the extruder. The type and place here are only an example.",
+   "known": "guess",
+   "check": "Photograph the sensor and where it sits.",
+   "parts": [
+    "sensor-after"
+   ]
+  }
+ ],
+ "mass": {
+  "g": 464.5,
+  "known": "guess",
+  "guessed_g": 105,
+  "without": [
+   "BTT EBB SB2209 CAN V1.0"
+  ],
+  "note": "Screws, wires and umbilical aren't counted.",
+  "parts": [
+   {
+    "id": "carriage",
+    "name": "Voron Tap R8",
+    "g": 109,
+    "known": "derived",
+    "check": ""
+   },
+   {
+    "id": "printhead",
+    "name": "Stealthburner printhead for a Bambu-style hotend (unknown design)",
+    "g": 51,
+    "known": "guess",
+    "check": "Weigh it, or name the design. Taken from Voron's Revo printhead."
+   },
+   {
+    "id": "hotend",
+    "name": "Bambu-style hotend (unknown maker)",
+    "g": 30,
+    "known": "guess",
+    "check": "Weigh it, or find the order."
+   },
+   {
+    "id": "cover",
+    "name": "Stealthburner front cover",
+    "g": 39.5,
+    "known": "derived",
+    "check": ""
+   },
+   {
+    "id": "hotend-fan",
+    "name": "40 x 10 mm axial fan, 24 V",
+    "g": 16,
+    "known": "guess",
+    "check": "Weigh it or read its label."
+   },
+   {
+    "id": "part-fan",
+    "name": "50 x 15 mm blower, 24 V",
+    "g": 27,
+    "known": "published",
+    "check": ""
+   },
+   {
+    "id": "lights",
+    "name": "Three small Neopixel boards",
+    "g": 2,
+    "known": "guess",
+    "check": "Too light to matter."
+   },
+   {
+    "id": "extruder",
+    "name": "Galileo 2 extruder (G2E)",
+    "g": 184,
+    "known": "derived",
+    "check": ""
+   },
+   {
+    "id": "sensor-before",
+    "name": "Filament sensor before the extruder",
+    "g": 3,
+    "known": "guess",
+    "check": "Too light to matter."
+   },
+   {
+    "id": "sensor-after",
+    "name": "Filament sensor after the extruder",
+    "g": 3,
+    "known": "guess",
+    "check": "Too light to matter."
+   },
+   {
+    "id": "toolboard",
+    "name": "BTT EBB SB2209 CAN V1.0",
+    "g": null,
+    "known": "guess",
+    "check": "Weigh it with its small connection board."
+   }
+  ]
+ },
+ "shopping": {
+  "print": [],
+  "buy": [],
+  "reuse": [],
+  "screws": []
+ },
+ "config": [
+  {
+   "section": "extruder",
+   "option": "rotation_distance",
+   "action": "check",
+   "from": "46.9",
+   "to": "46.9",
+   "why": "Starting value for the Galileo 2 gears. Then calibrate. The usual starting value is 47.088; yours has been calibrated.",
+   "file": "printer.cfg",
+   "line": 121,
+   "part": "Galileo 2 extruder (G2E)",
+   "known": "published",
+   "link": "https://github.com/JaredC01/Galileo2/blob/98f8a37944d7277cd37231776400553cc402219f/README.md?plain=1#L52"
+  }
+ ],
+ "clearance": null,
+ "check_by_hand": [
+  "Photograph the printhead with the front cover off, and find the file it was printed from.",
+  "Find the order, or photograph the hotend beside a ruler: overall length, screw holes and heat-sink height.",
+  "Photograph the sensor and where it sits."
+ ],
+ "changes": null
+}

@@ -1,0 +1,8 @@
+# SIM voron-24 with the parts of printers/voron-24/what-if/a4t-g2.toml: A4T, WristWatch G2, EBB36 and Beefy
+# Front Idlers. The same frame .glb as ../voron24-350; the toolhead and idlers are other files.
+
+like = "../voron24-350/frame.toml"
+name = "voron24-350-a4t"
+printers = ["voron-24"]
+toolhead = "../toolhead-a4t/assembly.toml"
+swap = ["../front-idlers-bfi/assembly.toml"]

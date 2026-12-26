@@ -1,0 +1,64 @@
+id = "orbiter-2"
+name = "Orbiter 2.0 extruder"
+kind = "extruder"
+made = "bought"
+source = "none"
+url = "https://www.orbiterprojects.com/orbiter-v2-0/"
+license = "CC-BY-NC-SA (the site names both 3.0 and 4.0)"
+tags = ["front-extruder"]
+about = "A bought planetary extruder with an LDO-36STH20-1004AHG motor."
+mass = { g = 135, known = "published", link = "https://www.orbiterprojects.com/orbiter-v2-0/", note = "The page doesn't say so, but this must include the motor, which is 92 g by itself." }
+
+[[mounts_to]]
+mount = "extruder-orbiter2"
+known = "derived"
+how = "The A4T and A4Tv2 adapters made for it have holes 17.5 and 19.5 mm from the filament."
+
+[[offers]]
+mount = "motor-back-orbiter2"
+at = [0, 0, 0]
+known = "published"
+link = "a4t:README.md#L82"
+
+[[config]]
+section = "extruder"
+option = "rotation_distance"
+value = 4.69
+action = "set"
+why = "Orbiter 2's own starting value, used without a gear_ratio line. Then calibrate."
+known = "published"
+link = "https://www.orbiterprojects.com/orbiter-v2-0/"
+
+[[config]]
+section = "extruder"
+option = "gear_ratio"
+action = "remove"
+why = "Orbiter's rotation_distance already includes the gears. Leaving 9:1 in would extrude nine times too much."
+known = "derived"
+how = "690 steps/mm at 16 microsteps is 200 x 16 / 4.64, which matches 4.69 with no gear ratio."
+
+[[config]]
+section = "tmc2209 extruder"
+option = "run_current"
+value = 0.85
+action = "set"
+why = "Orbiter 2's own value."
+known = "published"
+link = "https://www.orbiterprojects.com/orbiter-v2-0/"
+
+[[config]]
+section = "extruder"
+option = "pressure_advance"
+value = 0.025
+action = "recalibrate"
+why = "Orbiter 2's own starting value is 0.02 to 0.03."
+known = "published"
+link = "https://www.orbiterprojects.com/orbiter-v2-0/"
+
+[[config]]
+section = "extruder"
+option = "dir_pin"
+action = "check"
+why = "The motor may have to turn the other way."
+known = "guess"
+check = "Heat the nozzle, extrude 10 mm and see which way the filament goes."

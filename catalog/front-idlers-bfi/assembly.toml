@@ -1,0 +1,31 @@
+# Beefy Front Idlers for the 2.4, in place of the stock ones (frame group `gantry/front_idlers`).
+# The machine's axes, for the published 250 mm frame; `--frame` moves the right one out:
+#   step2glb.py --assembly catalog/front-idlers-bfi/assembly.toml --frame catalog/voron24-330/frame.toml
+#
+# Placed by the end of the Y extrusions, which BFI's file has too. Its bearings then line up with
+# the stock ones to 0.02 mm across and in height, and sit 5.4 mm further forward, where BFI's CAD draws
+# its tensioner. The belts follow them.
+
+name = "front-idlers-bfi"
+
+[[use]]
+source = "bfi"
+group = "front_idlers_bfi/left"
+pick = ["BFI-V2.4:1:1/V2_BFI_Assembly v5:2"]
+drop = ["*/2020_Extrusion:*", "*/3mmx18mm pin:*", "*MGN9*"]
+move = [-77.12, -20.85, -10.41]
+[use.finish]
+"V2_Housing|V2_Belt_Clamp" = "printed_main"
+"Front_Cover|Front_Carrier" = "printed_accent"
+"F695" = "steel"
+
+[[use]]
+source = "bfi"
+group = "front_idlers_bfi/right"
+pick = ["BFI-V2.4:1:1/V2_BFI_Assembly v5:1"]
+drop = ["*/2020_Extrusion:*", "*/3mmx18mm pin:*", "*MGN9*"]
+move = [247.88, -20.85, -10.41]
+[use.finish]
+"V2_Housing|V2_Belt_Clamp" = "printed_main"
+"Front_Cover|Front_Carrier" = "printed_accent"
+"F695" = "steel"

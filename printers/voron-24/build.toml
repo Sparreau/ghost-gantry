@@ -1,0 +1,334 @@
+# The simulated voron-24, as `simd` runs it: a standard Voron 2.4, 350 mm. Pins and names are from
+# config/printer.cfg beside this file. tests/test_build_files.py checks that the two agree.
+#
+# EXAMPLE marks a number that's only plausible. It isn't measured on any printer.
+
+[printer]
+name = "SIM voron-24"
+config = "printers/voron-24/config/printer.cfg"
+structure = "voron24-350"
+
+# Each is a library from firmware/build.sh, named <version>-<config>. The first is [mcu].
+[boards.octopus]
+firmware = "v0.14.0-stm32f446xx"
+serial = "/dev/serial/by-id/usb-Klipper_stm32f446xx_AA0102030405060708090A0B-if00"
+links = ["/run/dw/mcu"]
+
+[boards.ebb]
+firmware = "v0.14.0-stm32g0b1xx"
+can = "can0"
+canbus_uuid = "c0ffee240001"
+bitrate = 1_000_000
+
+# Every device in the config. Numbers such as `motor = 0` are the machine's: its first motor,
+# heater, sensor, fan or switch. core/sim-devices/README.md lists the types.
+[[devices]]
+type = "tmc2209"
+name = "stepper_x"
+pins = { step = "octopus:PF13", dir = "octopus:PF12", enable = "octopus:PF14", uart = "octopus:PC4" }
+params = { motor = 0 }
+
+[[devices]]
+type = "tmc2209"
+name = "stepper_y"
+pins = { step = "octopus:PG0", dir = "octopus:PG1", enable = "octopus:PF15", uart = "octopus:PD11" }
+params = { motor = 1 }
+
+[[devices]]
+type = "tmc2209"
+name = "stepper_z"
+pins = { step = "octopus:PF11", dir = "octopus:PG3", enable = "octopus:PG5", uart = "octopus:PC6" }
+params = { motor = 2 }
+
+[[devices]]
+type = "tmc2209"
+name = "stepper_z1"
+pins = { step = "octopus:PG4", dir = "octopus:PC1", enable = "octopus:PA0", uart = "octopus:PC7" }
+params = { motor = 3 }
+
+[[devices]]
+type = "tmc2209"
+name = "stepper_z2"
+pins = { step = "octopus:PF9", dir = "octopus:PF10", enable = "octopus:PG2", uart = "octopus:PF2" }
+params = { motor = 4 }
+
+[[devices]]
+type = "tmc2209"
+name = "stepper_z3"
+pins = { step = "octopus:PC13", dir = "octopus:PF0", enable = "octopus:PF1", uart = "octopus:PE4" }
+params = { motor = 5 }
+
+[[devices]]
+type = "tmc2209"
+name = "extruder"
+pins = { step = "ebb:PD0", dir = "ebb:PD1", enable = "ebb:PD2", uart = "ebb:PA15" }
+params = { motor = 6 }
+
+[[devices]]
+type = "adxl345"
+name = "adxl345"
+pins = { cs = "ebb:PB12", sclk = "ebb:PB10", mosi = "ebb:PB11", miso = "ebb:PB2" }
+params = { axes_map = "z,-y,x" }
+
+[[devices]]
+type = "heater"
+name = "extruder_heater"
+pins = { pwm = "ebb:PB13" }
+params = { heater = 0 }
+
+[[devices]]
+type = "heater"
+name = "bed_heater"
+pins = { pwm = "octopus:PA3" }
+params = { heater = 1 }
+
+# `noise` is an EXAMPLE, in steps of the board's converter: core/sim-machine/README.md, "Noise".
+[[devices]]
+type = "thermistor"
+name = "extruder_thermistor"
+pins = { adc = "ebb:PA3" }
+params = { sensor = 0, sensor_type = "Generic 3950", noise = 1.5 }
+
+[[devices]]
+type = "thermistor"
+name = "bed_thermistor"
+pins = { adc = "octopus:PF3" }
+params = { sensor = 1, sensor_type = "Generic 3950", noise = 0.6 }
+
+[[devices]]
+type = "thermistor"
+name = "toolhead_thermistor"
+pins = { adc = "ebb:PA2" }
+params = { sensor = 2, sensor_type = "Generic 3950", noise = 2.0 }
+
+[[devices]]
+type = "mcu_temperature"
+name = "octopus_temperature"
+pins = { adc = "octopus:ADC_TEMPERATURE" }
+params = { sensor = 3, chip = "stm32f446xx" }
+
+# The config doesn't read these two, but the chips have them.
+[[devices]]
+type = "mcu_temperature"
+name = "ebb_temperature"
+pins = { adc = "ebb:ADC_TEMPERATURE" }
+params = { sensor = 4, chip = "stm32g0b1xx" }
+
+[[devices]]
+type = "endstop"
+name = "endstop_x"
+pins = { signal = "octopus:PG6" }
+params = { switch = 0 }
+
+[[devices]]
+type = "endstop"
+name = "endstop_y"
+pins = { signal = "octopus:PG9" }
+params = { switch = 1 }
+
+[[devices]]
+type = "tap"
+name = "probe"
+pins = { signal = "ebb:PB6" }
+params = { switch = 2 }
+
+[[devices]]
+type = "fan"
+name = "fan"
+pins = { pwm = "ebb:PA0" }
+params = { fan = 0 }
+
+[[devices]]
+type = "fan"
+name = "hotend_fan"
+pins = { pwm = "ebb:PA1" }
+params = { fan = 1 }
+
+[[devices]]
+type = "fan"
+name = "controller_fan"
+pins = { pwm = "octopus:PD12" }
+params = { fan = 2 }
+
+[[devices]]
+type = "light"
+name = "caselight"
+pins = { pwm = "octopus:PB10" }
+
+[[devices]]
+type = "uc1701"
+name = "mini12864"
+pins = { cs = "octopus:PE9", sclk = "octopus:PA5", mosi = "octopus:PA7", miso = "octopus:PA6", a0 = "octopus:PE10", reset = "octopus:PE12" }
+
+[[devices]]
+type = "encoder"
+name = "knob"
+pins = { a = "octopus:PB2", b = "octopus:PB1" }
+params = { steps_per_detent = 4 }
+
+[[devices]]
+type = "button"
+name = "knob_click"
+pins = { signal = "octopus:PE7" }
+
+[[devices]]
+type = "neopixel"
+name = "btt_mini12864"
+pins = { data = "octopus:PE13" }
+params = { count = 3, color_order = "RGB" }
+
+[[devices]]
+type = "neopixel"
+name = "sb_leds"
+pins = { data = "ebb:PD3" }
+params = { count = 3, color_order = "GRBW" }
+
+# ----- The printer itself. Devices above point at these lists by position, from 0. -----
+[machine]
+seed = 1
+
+[machine.frame]
+x = [-3.0, 353.0]  # EXAMPLE: 3 mm of travel past each end of the config's range
+y = [-3.0, 353.0]
+z_top = 330.0
+
+[machine.gantry]
+corners = [[-60.0, -10.0], [410.0, 420.0]]  # [quad_gantry_level] gantry_corners
+start_heights = [30.0, 31.5, 29.0, 30.5]  # EXAMPLE: sag after the motors have been off
+start_xy = [120.0, 90.0]
+
+[machine.bed]
+min = [0.0, 0.0]
+max = [355, 355]  # the plate in catalog/voron24-350
+bowl_mm = 0.12  # EXAMPLE: how much higher the plate's corners are than its middle
+
+[machine.tap]
+trigger_mm = 1.0  # [probe] z_offset = -1.000
+# EXAMPLE: how roughly a Tap probes. Most touches repeat closely, some go astray, and the first at a
+# new point reads lower. Klipper then sometimes starts a point again, as it does on real printers.
+touch_spread_mm = 0.0012
+stray_share = 0.05
+stray_spread_mm = 0.004
+first_touch_mm = 0.003
+first_touch_spread_mm = 0.002
+
+[machine.resonance]
+hz = [55.0, 40.0]  # EXAMPLE: as in [input_shaper], so the shaper fits
+
+[machine.filament]
+material = "ABS"  # on the spool at the start; tests/run_test.py heats for it
+lag_s = 0.05  # [extruder] pressure_advance
+
+# positive_dir_high is false where the config has dir_pin: !
+
+[[machine.motors]]
+name = "stepper_x"
+drives = "a"
+positive_dir_high = false
+rotation_distance = 40.0
+
+[[machine.motors]]
+name = "stepper_y"
+drives = "b"
+positive_dir_high = false
+rotation_distance = 40.0
+
+[[machine.motors]]
+name = "stepper_z"
+drives = "z0"
+positive_dir_high = false
+rotation_distance = 40.0
+gear_ratio = 5.0
+
+[[machine.motors]]
+name = "stepper_z1"
+drives = "z1"
+positive_dir_high = true
+rotation_distance = 40.0
+gear_ratio = 5.0
+
+[[machine.motors]]
+name = "stepper_z2"
+drives = "z2"
+positive_dir_high = false
+rotation_distance = 40.0
+gear_ratio = 5.0
+
+[[machine.motors]]
+name = "stepper_z3"
+drives = "z3"
+positive_dir_high = true
+rotation_distance = 40.0
+gear_ratio = 5.0
+
+[[machine.motors]]
+name = "extruder"
+drives = "extruder"
+positive_dir_high = false
+rotation_distance = 22.6789511
+gear_ratio = 5.0
+
+[[machine.heaters]]
+name = "extruder"
+heats = "nozzle"
+power_w = 60.0  # EXAMPLE
+
+[[machine.heaters]]
+name = "heater_bed"
+heats = "bed"
+power_w = 750.0  # EXAMPLE
+
+# Thermistors get their noise at the converter, from `noise` in [[devices]].
+
+[[machine.sensors]]
+name = "extruder"
+at = "nozzle"
+
+[[machine.sensors]]
+name = "heater_bed"
+at = "bed"
+
+[[machine.sensors]]
+name = "toolhead_board"
+at = "toolhead"
+
+[[machine.sensors]]
+name = "mcu_temp"
+at = "electronics"
+noise_c = 0.1  # EXAMPLE
+
+[[machine.sensors]]
+name = "ebb_temp"  # the toolhead board's own chip
+at = "toolhead"
+noise_c = 0.1  # EXAMPLE
+
+[[machine.fans]]
+name = "fan"
+cools = "part"
+max_rps = 110.0
+
+[[machine.fans]]
+name = "hotend_fan"
+cools = "hotend"
+max_rps = 200.0
+
+[[machine.fans]]
+name = "controller_fan"
+cools = "electronics"
+max_rps = 60.0
+
+[[machine.switches]]
+name = "x_endstop"
+kind = "axis_max"
+axis = "x"
+at = 350.0  # [stepper_x] position_endstop
+
+[[machine.switches]]
+name = "y_endstop"
+kind = "axis_max"
+axis = "y"
+at = 350.0  # [stepper_y] position_endstop
+
+[[machine.switches]]
+name = "tap"
+kind = "tap"

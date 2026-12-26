@@ -1,0 +1,382 @@
+# What the parts of a Voron 2.4 are, for tools/cad/structure.py, which measures them and writes each
+# size's structure.json. Nothing here is a position: those all come from the CAD's shapes.
+#
+# `parts`, `part`, `block` and `with` are patterns on a part's path in the CAD file, without its top
+# node. An entry with `each_corner = true` stands for four, one per [[corner]], with {n}, {drive} and
+# so on filled in. What's on the toolhead is in the machine.toml beside its own assembly.
+
+toolhead = "../toolhead-stock/assembly.toml"
+source = "VoronDesign/Voron-2 Voron_2.4r2_Assembly.step (the 250 mm machine, resized by tools/cad/resize.py) and the sources of catalog/toolhead-stock; commits in catalog/sources.toml"
+
+# ---- The four Z corners: front left, rear left, rear right, front right ----
+
+[[corner]]
+n = 0
+label = "front left"
+joint = "Gantry:1/Z_Joints:1/Z Joint (1):1"
+drive = "Z Assembly:1/Z Belt Drive A (1):1"
+idler = "Z Assembly:1/Z Idlers:1/Z Idler A:3"
+belt = "Z Assembly:1/Z Belts:1/Z Belt:4"
+rail = "Frame:1/Verticals Extrusions:1/HFSB5-2020-430-LCP-RCP (3):2"
+outward = [0, -1, 0]
+
+[[corner]]
+n = 1
+label = "rear left"
+joint = "Gantry:1/Z_Joints:1/Z Joint (2):1"
+drive = "Z Assembly:1/Z Belt Drive B:2"
+idler = "Z Assembly:1/Z Idlers:1/Z Idler B:3"
+belt = "Z Assembly:1/Z Belts:1/Z Belt (1):1"
+rail = "Frame:1/Verticals Extrusions:1/HFSB5-2020-430-LCP-RCP (3)(Mirror):2"
+outward = [0, 1, 0]
+
+[[corner]]
+n = 2
+label = "rear right"
+joint = "Gantry:1/Z_Joints:1/Z Joint with Hall Effect:1"
+drive = "Z Assembly:1/Z Belt Drive A:3"
+idler = "Z Assembly:1/Z Idlers:1/Z Idler A (1):1"
+belt = "Z Assembly:1/Z Belts:1/Z Belt (3):1"
+rail = "Frame:1/Verticals Extrusions:1/HFSB5-2020-430-LCP-RCP (3):1"
+outward = [0, 1, 0]
+
+[[corner]]
+n = 3
+label = "front right"
+joint = "Gantry:1/Z_Joints:1/Z Joint:2"
+drive = "Z Assembly:1/Z Belt Drive B (1):1"
+idler = "Z Assembly:1/Z Idlers:1/Z Idler B (1):1"
+belt = "Z Assembly:1/Z Belts:1/Z Belt (2):1"
+rail = "Frame:1/Verticals Extrusions:1/HFSB5-2020-430-LCP-RCP (3)(Mirror):1"
+outward = [0, -1, 0]
+
+# ---- What moves as one piece. `nodes` are groups made by the two assembly files ----
+
+[[body]]
+id = "frame"
+label = "Frame"
+motion = { type = "fixed" }
+
+[[body]]
+id = "gantry"
+label = "Gantry"
+parent = "frame"
+motion = { type = "gantry" }
+nodes = ["gantry"]
+
+[[body]]
+id = "z0_carriage"
+label = "Z carriage, front left"
+parent = "frame"
+motion = { type = "corner", corner = "z0" }
+nodes = ["z0_carriage"]
+[[body]]
+id = "z1_carriage"
+label = "Z carriage, rear left"
+parent = "frame"
+motion = { type = "corner", corner = "z1" }
+nodes = ["z1_carriage"]
+[[body]]
+id = "z2_carriage"
+label = "Z carriage, rear right"
+parent = "frame"
+motion = { type = "corner", corner = "z2" }
+nodes = ["z2_carriage"]
+[[body]]
+id = "z3_carriage"
+label = "Z carriage, front right"
+parent = "frame"
+motion = { type = "corner", corner = "z3" }
+nodes = ["z3_carriage"]
+
+[[body]]
+id = "x_beam"
+label = "X beam"
+parent = "gantry"
+motion = { type = "slide", by = "y", axis = [0, 1, 0] }
+nodes = ["x_beam"]
+
+[[body]]
+id = "x_carriage"
+label = "X carriage, the fixed half of Tap"
+parent = "x_beam"
+motion = { type = "slide", by = "x", axis = [1, 0, 0] }
+nodes = ["x_carriage", "tap_fixed"]
+
+[[body]]
+id = "toolhead"
+label = "Toolhead, the half of Tap that lifts"
+parent = "x_carriage"
+motion = { type = "slide", by = "tap", axis = [0, 0, 1] }
+nodes = ["tap_moving", "tap_moving_x_chain_end"]
+
+# ---- Motors. Klipper's stepper_x is the B motor (left), stepper_y the A motor (right) ----
+
+[[motor]]
+id = "stepper_x"
+body = "gantry"
+parts = 'B Drive:1/NEMA17 Black'
+pulley = "b_pulley"
+[[motor]]
+id = "stepper_y"
+body = "gantry"
+parts = 'A Drive:1/NEMA17 Black'
+pulley = "a_pulley"
+[[motor]]
+each_corner = true
+id = "{motor}"
+body = "frame"
+parts = '{drive}/Z Motor Unit[^/]*/NEMA17 Stepper'
+pulley = "z{n}_motor_pulley"
+
+# ---- A and B belt wheels. An F695 pair is two flanged bearings: one wheel ----
+
+[[wheel]]
+id = "b_joint_left"
+kind = "idler"
+body = "x_beam"
+parts = 'XY Joint - Left:1/GT2 20T Idler Gates'
+axis = [0, 0, 1]
+[[wheel]]
+id = "b_front"
+kind = "bearing"
+body = "gantry"
+parts = 'Front Idler B:1/Tensioner B:1/Idler Assembly:4/F695'
+axis = [0, 0, 1]
+[[wheel]]
+id = "b_rear_left"
+kind = "bearing"
+body = "gantry"
+parts = 'B Drive:1/Idler Assembly \(3\):1/F695'
+axis = [0, 0, 1]
+[[wheel]]
+id = "b_pulley"
+kind = "pulley"
+body = "gantry"
+shaft = "stepper_x"
+parts = 'B Drive:1/GT2 20T 6mm'
+axis = [0, 0, 1]
+[[wheel]]
+id = "b_drive"
+kind = "bearing"
+body = "gantry"
+parts = 'B Drive:1/Idler Assembly \(4\):1/F695'
+axis = [0, 0, 1]
+[[wheel]]
+id = "b_rear_right"
+kind = "bearing"
+body = "gantry"
+parts = 'A Drive:1/Idler Assembly \(8\):1/F695'
+axis = [0, 0, 1]
+[[wheel]]
+id = "b_joint_right"
+kind = "bearing"
+body = "x_beam"
+parts = 'XY Joint - Right:1/Idler Assembly \(9\):1/F695'
+axis = [0, 0, 1]
+
+[[wheel]]
+id = "a_joint_right"
+kind = "idler"
+body = "x_beam"
+parts = 'XY Joint - Right:1/GT2 20T Idler Gates'
+axis = [0, 0, 1]
+[[wheel]]
+id = "a_front"
+kind = "bearing"
+body = "gantry"
+parts = 'Front Idler A:1/Tensioner A:1/Idler Assembly \(10\):1/F695'
+axis = [0, 0, 1]
+[[wheel]]
+id = "a_rear_right"
+kind = "bearing"
+body = "gantry"
+parts = 'A Drive:1/Idler Assembly \(6\):1/F695'
+axis = [0, 0, 1]
+[[wheel]]
+id = "a_pulley"
+kind = "pulley"
+body = "gantry"
+shaft = "stepper_y"
+parts = 'A Drive:1/GT2 20T 6mm'
+axis = [0, 0, 1]
+[[wheel]]
+id = "a_drive"
+kind = "bearing"
+body = "gantry"
+parts = 'A Drive:1/Idler Assembly \(7\):1/F695'
+axis = [0, 0, 1]
+[[wheel]]
+id = "a_rear_left"
+kind = "bearing"
+body = "gantry"
+parts = 'B Drive:1/Idler Assembly \(5\):1/F695'
+axis = [0, 0, 1]
+[[wheel]]
+id = "a_joint_left"
+kind = "bearing"
+body = "x_beam"
+parts = 'XY Joint - Left:1/Idler Assembly \(2\):1/F695'
+axis = [0, 0, 1]
+
+# ---- Z drives: 16T on the motor, 80T and 20T on one shaft, 20T idler at the top ----
+
+[[wheel]]
+each_corner = true
+id = "z{n}_motor_pulley"
+kind = "pulley"
+body = "frame"
+shaft = "{motor}"
+teeth = 16
+outward = true
+parts = '{drive}/Z Motor Unit[^/]*/GT2 16T'
+[[wheel]]
+each_corner = true
+id = "z{n}_big_pulley"
+kind = "pulley"
+body = "frame"
+shaft = "z{n}_drive"
+teeth = 80
+outward = true
+parts = '{drive}/Belt Drive Shaft Assembly[^/]*/GT2 80T'
+with = ['{drive}/Belt Drive Shaft Assembly[^/]*/5x60 Shaft']
+[[wheel]]
+each_corner = true
+id = "z{n}_pulley"
+kind = "pulley"
+body = "frame"
+shaft = "z{n}_drive"
+teeth = 20
+outward = true
+parts = '{drive}/Belt Drive Shaft Assembly[^/]*/GT2 20T 9mm'
+[[wheel]]
+each_corner = true
+id = "z{n}_idler"
+kind = "idler"
+body = "frame"
+teeth = 20
+outward = true
+parts = '{idler}/Z Tensioner 9mm[^/]*/GT2 20T Idler Gates 9mm'
+
+# ---- Belts. `start` only says which end to list first; the order comes from the belt's shape ----
+
+[[belt]]
+id = "b_belt"
+label = "B belt"
+body = "gantry"
+part = 'Gantry:1/B Belt:1'
+normal = [0, 0, 1]
+start = "b_joint_left"
+ends_on = "x_carriage"
+ends_at = "belt_clamp"
+[[belt]]
+id = "a_belt"
+label = "A belt"
+body = "gantry"
+part = 'Gantry:1/A Belt:1'
+normal = [0, 0, 1]
+start = "a_joint_right"
+ends_on = "x_carriage"
+ends_at = "belt_clamp"
+# The clamps are on the gantry's half of the ball joint, 14 to 50 mm above it.
+[[belt]]
+each_corner = true
+id = "z{n}_belt"
+label = "Z belt, {label}"
+body = "frame"
+part = '{belt}'
+normal = [0, 1, 0]
+start = "z{n}_pulley"
+ends_on = "gantry"
+[[belt]]
+each_corner = true
+id = "z{n}_loop"
+label = "Z drive belt, {label}"
+body = "frame"
+part = '{drive}/GT2 188mm Belt Loop'
+normal = [0, 1, 0]
+
+# ---- Linear rails and what rides on them ----
+
+[[rail]]
+each_corner = true
+id = "z{n}_rail"
+body = "frame"
+size = "MGN9"
+part = '{rail}/MGN9 - 300mm[^/]*/SOLID'
+carriage = "z{n}_block"
+rides = "z{n}_carriage"
+block = '{joint}/MGN9H'
+[[rail]]
+id = "y_rail_left"
+body = "gantry"
+size = "MGN9"
+part = 'Gantry Extrusions:1/HFSB5-2020-350 \(1\):1/MGN9[^/]*/SOLID'
+carriage = "y_block_left"
+rides = "x_beam"
+block = 'XY Joint - Left:1/MGN9H'
+[[rail]]
+id = "y_rail_right"
+body = "gantry"
+size = "MGN9"
+part = 'Gantry Extrusions:1/HFSB5-2020-350:1/MGN9[^/]*/SOLID'
+carriage = "y_block_right"
+rides = "x_beam"
+block = 'XY Joint - Right:1/MGN9H'
+[[rail]]
+id = "x_rail"
+body = "x_beam"
+size = "MGN12"
+part = 'X Axis:1/HFSB5-20-330:1/MGN12 rail[^/]*/SOLID'
+carriage = "x_block"
+rides = "x_carriage"
+block = 'X Carriage:1/MGN12H \(1\):1/'
+# ---- Cable chains, each from its first end to its second ----
+
+[[chain]]
+id = "z_chain"
+links = "chains/z_chain"
+normal = [0, 1, 0]
+from = { body = "frame", end = "frame/z_chain_end" }
+to = { body = "gantry", end = "gantry/z_chain_end" }
+[[chain]]
+id = "y_chain"
+links = "chains/y_chain"
+normal = [1, 0, 0]
+from = { body = "gantry", end = "gantry/y_chain_end" }
+to = { body = "x_beam", end = "x_beam/y_chain_end" }
+[[chain]]
+id = "x_chain"
+links = "chains/x_chain"
+normal = [0, 1, 0]
+from = { body = "x_beam", end = "x_beam/x_chain_end" }
+to = { body = "toolhead", end = "tap_moving_x_chain_end" }
+
+# ---- Fans. `stream` is the name in the printer's Klipper config ----
+
+[[fan]]
+id = "controller_fan"
+body = "frame"
+parts = 'Skirt:1/Sides:1/6020 Fan \(4\):1/6020 Impeller'
+axis = [1, 0, 0]
+max_rpm = 4200
+[[fan]]
+id = "controller_fan2"
+body = "frame"
+parts = 'Skirt:1/Sides:1/6020 Fan \(3\):1/6020 Impeller'
+axis = [1, 0, 0]
+max_rpm = 4200
+
+[[display]]
+id = "mini12864"
+body = "frame"
+part = 'Mini12864 Screen:1/COMPOUND'
+area = [1450, 1500] # the blue window
+up = [0, 0, 1]
+backlight = { stream = "fysetc_mini12864", index = 0 }
+
+[[hot]]
+stream = "heater_bed"
+part = "bed"
+body = "frame"
+parts = 'MIC6|10in Bed.*Plate|^SOLID$|^COMPOUND$'

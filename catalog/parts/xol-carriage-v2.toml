@@ -1,0 +1,64 @@
+id = "xol-carriage-v2"
+name = "Printed Xol carriage v2"
+kind = "carriage"
+made = "printed"
+source = "xol2"
+tags = ["xol-carriage"]
+about = "For Beacon, Cartographer or Klicky probes and 6 mm belts on the stock belt path."
+mass = { g = 16.1, known = "derived", how = "17.84 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill" }
+
+[cad]
+file = "xol2/Xol-Carriage v2 (assembly).step"
+skip = ["Belt", "MGN12H", "Klicky", "proble_cable"]
+origin = [0, 2.34, 49.57]
+
+[[mounts_to]]
+mount = "mgn12h"
+known = "published"
+link = "xol2:README.md#L27"
+
+[[offers]]
+mount = "xol-face"
+at = [0, -9.8, -32.87]
+known = "derived"
+how = "Nut and hole positions, and the rail block, in the project's assembly."
+
+[[offers]]
+mount = "xol-probe"
+known = "published"
+link = "xol2:README.md#L24"
+
+[[needs]]
+what = "A Beacon, Cartographer or Klicky probe"
+tag = "probe"
+known = "published"
+link = "xol2:README.md#L24"
+
+[[hardware]]
+item = "M3 square nut (DIN 562)"
+qty = 7
+known = "published"
+link = "xol2:README.md#L53"
+
+[[hardware]]
+item = "M3x8 SHCS"
+qty = 5
+known = "published"
+link = "xol2:README.md#L54"
+
+[[hardware]]
+item = "M3 large washer (DIN 9021)"
+qty = 3
+known = "published"
+link = "xol2:README.md#L55"
+
+[[hardware]]
+item = "M3x8 BHCS"
+qty = 4
+known = "published"
+link = "xol2:README.md#L56"
+
+[[notes]]
+text = "Its author says it needs more testing."
+known = "published"
+link = "xol2:README.md#L6"

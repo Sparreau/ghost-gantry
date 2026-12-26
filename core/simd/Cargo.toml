@@ -1,0 +1,15 @@
+[package]
+name = "simd"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sim-boards = { path = "../sim-boards" }
+sim-devices = { path = "../sim-devices" }
+sim-machine = { path = "../sim-machine" }
+sim-types = { path = "../sim-types" }
+toml = { version = "0.9", features = ["preserve_order"] }
+tungstenite = "0.28"

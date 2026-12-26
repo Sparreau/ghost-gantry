@@ -1,0 +1,22 @@
+id = "a4tv2-adapter-wwbmg-tap"
+name = "A4Tv2 extruder adapter for WristWatch BMG, CW2/Tap"
+kind = "extruder-adapter"
+made = "printed"
+source = "a4tv2"
+mass = { g = 8.0, known = "derived", how = "9.37 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill" }
+
+[cad]
+file = "a4tv2/[a]_wwbmg-adapter_sherpa_tap.step"
+axes = "-x y -z"
+origin = [0, 0, 6.6]
+
+[[mounts_to]]
+mount = "a4t2-seat-sherpa-tap"
+known = "derived"
+how = "File name, and placement in the A4Tv2 assembly."
+
+[[offers]]
+mount = "extruder-sherpa-mini"
+at = [0, 0, 6.6]
+known = "derived"
+how = "Placement in the A4Tv2 assembly."

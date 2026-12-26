@@ -1,0 +1,8 @@
+#!/bin/sh
+# Blocks secrets, large files and blocked file types from commits. Turn it on once per clone:
+#   git config core.hooksPath .githooks
+# The checks are in check_staged.py.
+if command -v uv >/dev/null 2>&1; then
+  exec uv run --no-project --quiet python .githooks/check_staged.py
+fi
+exec python3 .githooks/check_staged.py

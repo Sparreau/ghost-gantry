@@ -1,0 +1,32 @@
+id = "boxturtle"
+name = "BoxTurtle V1.1 filament changer"
+kind = "filament-changer"
+made = "printed"
+source = "boxturtle"
+about = "Four lanes in one box, in the style of Bambu's AMS."
+mass = { known = "guess", check = "Not needed: it doesn't ride on the toolhead." }
+
+[[mounts_to]]
+mount = "bench"
+known = "published"
+link = "boxturtle:README.md#L9"
+
+[[needs]]
+what = "A toolhead cutter or a tip-forming recipe"
+tag = "cutter"
+soft = true
+known = "guess"
+check = "Read AFC's setup guide for this toolhead."
+
+[[buys]]
+item = "BoxTurtle kit with an AFC-Lite board"
+qty = 1
+known = "published"
+link = "boxturtle:README.md#L18"
+
+[[config]]
+section = "AFC"
+action = "add"
+why = "BoxTurtle needs the AFC-Klipper add-on."
+known = "published"
+link = "boxturtle:README.md#L8"

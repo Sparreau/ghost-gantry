@@ -1,0 +1,20 @@
+Quick look only: the simulated printers run Klipper unchanged.
+
+Klipper keeps every message it sends until the board confirms it. In batch mode there's no board, so
+it keeps them all: 4.3 GB for a print of 17 million moves. This frees each one once it's written.
+`receive_seq` is -1 only in batch mode, and nothing is ever sent again there. The output is the same.
+
+--- a/klippy/chelper/serialqueue.c
++++ b/klippy/chelper/serialqueue.c
+@@ -503,6 +503,9 @@
+         sq->rtt_sample_seq = sq->send_seq;
+     sq->send_seq++;
+     sq->need_ack_bytes += len;
+-    list_add_tail(&out->node, &sq->sent_queue);
++    if (sq->receive_seq == (uint64_t)-1)
++        message_free(out);
++    else
++        list_add_tail(&out->node, &sq->sent_queue);
+     return len;
+ }
+ 

@@ -1,0 +1,19 @@
+id = "revo-voron"
+name = "E3D Revo Voron hotend"
+kind = "hotend"
+made = "bought"
+source = "none"
+tags = ["revo"]
+about = "E3D's hotend made for Voron's printheads. Its nozzle and heatbreak are one piece."
+mass = { g = 40, known = "guess", check = "Weigh it." }
+
+[[mounts_to]]
+mount = "sb-hotend"
+known = "derived"
+how = "It's the hotend in Voron's own Stealthburner assembly."
+
+[[physics]]
+what = "nozzle_mm"
+value = 0.4
+known = "derived"
+how = "nozzle_diameter in printers/voron-24/config/printer.cfg."

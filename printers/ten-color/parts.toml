@@ -1,0 +1,227 @@
+# What the simulated ten-color printer is made of. It's a design, so nothing here is `measured`.
+printer = "ten-color"
+name = "SIM ten-color"
+
+[config]
+file = "printers/ten-color/config/printer.cfg" # in this repo
+
+[size]
+model = "voron24-330-tall"
+bed = 330
+known = "guess"
+check = "Part of the design: 330 x 330 x 470."
+
+[travel]
+x = [0, 330]
+y = [0, 335]
+z = [-5, 460]
+known = "guess"
+check = "As in this repo's design config."
+
+[[part]]
+id = "frame"
+part = "voron-24-frame"
+known = "guess"
+check = "The catalog's frame is a 300 mm tall one. This printer's is 470."
+
+[[part]]
+id = "gantry"
+part = "voron-24-gantry"
+on = "frame"
+known = "guess"
+check = "Part of the design."
+
+[[part]]
+id = "idler-left"
+part = "bfi-24-front-idler-left"
+on = "gantry"
+known = "guess"
+check = "Slimmer front idlers are needed: the Crossbow's depressor needs the room."
+
+[[part]]
+id = "idler-right"
+part = "bfi-24-front-idler-right"
+on = "gantry"
+known = "guess"
+check = "As on the left."
+
+[[part]]
+id = "carriage"
+part = "xol-carriage-v2"
+on = "gantry"
+known = "guess"
+check = "Part of the design."
+
+[[part]]
+id = "body"
+part = "a4t-cowling-bambu-o2-xol"
+on = "carriage"
+known = "guess"
+check = "Part of the design."
+
+[[part]]
+id = "hotend"
+part = "bambu-style-hotend"
+on = "body"
+known = "guess"
+check = "One of several hotends the A4T takes."
+
+[[part]]
+id = "hotend-duct"
+part = "a4t-hotend-duct-bambu"
+on = "body"
+known = "guess"
+check = "Part of the design."
+
+[[part]]
+id = "hotend-fan"
+part = "fan-2510-24v"
+on = "body"
+known = "guess"
+check = "Part of the design."
+
+[[part]]
+id = "part-fan-left"
+part = "fan-4010-gdstime-12k-24v"
+on = "body"
+known = "guess"
+check = "Part of the design."
+
+[[part]]
+id = "part-fan-right"
+part = "fan-4010-gdstime-12k-24v"
+on = "body"
+known = "guess"
+check = "Part of the design."
+
+[[part]]
+id = "lights"
+part = "leds-neopixel-3"
+on = "body"
+known = "guess"
+check = "Part of the design."
+
+[[part]]
+id = "holder"
+part = "a4t-crossbow-holder-wwg2"
+on = "body"
+known = "guess"
+check = "Part of the design."
+
+[[part]]
+id = "cutter"
+part = "crossbow"
+on = "holder"
+known = "guess"
+check = "Part of the design."
+
+[[part]]
+id = "depressor"
+part = "crossbow-depressor-24"
+on = "gantry"
+known = "guess"
+check = "Part of the design."
+
+[[part]]
+id = "extruder"
+part = "wristwatch-g2"
+on = "cutter"
+known = "guess"
+check = "Part of the design."
+
+[[part]]
+id = "board-mount"
+part = "a4t-board-mount-wwg2"
+on = "extruder"
+known = "guess"
+check = "Part of the design."
+
+[[part]]
+id = "toolboard"
+part = "ebb36-v12"
+on = "board-mount"
+known = "guess"
+check = "Part of the design."
+
+[[part]]
+id = "mainboard"
+part = "octopus-v1"
+on = "frame"
+known = "guess"
+check = "One of several boards that would do."
+
+[[part]]
+id = "changer"
+part = "emu-changer"
+known = "guess"
+check = "Part of the design."
+
+[[part]]
+id = "lane0-board"
+part = "emu-slb"
+on = "changer"
+known = "guess"
+check = "Part of the design."
+
+[[part]]
+id = "lane1-board"
+part = "emu-slb"
+on = "changer"
+known = "guess"
+check = "Part of the design."
+
+[[part]]
+id = "lane2-board"
+part = "emu-slb"
+on = "changer"
+known = "guess"
+check = "Part of the design."
+
+[[part]]
+id = "lane3-board"
+part = "emu-slb"
+on = "changer"
+known = "guess"
+check = "Part of the design."
+
+[[part]]
+id = "lane4-board"
+part = "emu-slb"
+on = "changer"
+known = "guess"
+check = "Part of the design."
+
+[[part]]
+id = "lane5-board"
+part = "emu-slb"
+on = "changer"
+known = "guess"
+check = "Part of the design."
+
+[[part]]
+id = "lane6-board"
+part = "emu-slb"
+on = "changer"
+known = "guess"
+check = "Part of the design."
+
+[[part]]
+id = "lane7-board"
+part = "emu-slb"
+on = "changer"
+known = "guess"
+check = "Part of the design."
+
+[[part]]
+id = "lane8-board"
+part = "emu-slb"
+on = "changer"
+known = "guess"
+check = "Part of the design."
+
+[[part]]
+id = "lane9-board"
+part = "emu-slb"
+on = "changer"
+known = "guess"
+check = "Part of the design."

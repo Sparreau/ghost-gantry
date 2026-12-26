@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Beads bench</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1b1d20; font: 13px/1.4 system-ui, sans-serif; color: #ddd; }
+  canvas { display: block; }
+  #ui { position: fixed; left: 12px; top: 12px; background: #000a; padding: 10px 12px; border-radius: 6px; display: grid; gap: 6px; width: 260px; }
+  #ui label { display: grid; gap: 2px; }
+  #ui input, #ui select { width: 100%; }
+  .bare #ui { display: none; }
+</style>
+<div id="ui">
+  <div id="info">Loading…</div>
+  <label>Replay <input id="count" type="range" min="0" max="10000" value="10000"></label>
+  <label>Top layer <input id="top" type="range" min="0" value="0"></label>
+  <label>Bottom layer <input id="bottom" type="range" min="0" value="0"></label>
+  <label>Color by <select id="color"><option>tool</option><option>kind</option><option>temperature</option></select></label>
+  <div id="hit">Click a bead to see it.</div>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</html>

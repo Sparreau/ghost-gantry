@@ -1,0 +1,56 @@
+id = "emu-changer"
+name = "EMU filament changer"
+kind = "filament-changer"
+made = "printed"
+source = "emu"
+about = "One sealed, dry lane for each spool, each with its own motor. Any number of lanes."
+mass = { known = "guess", check = "Not needed: it doesn't ride on the toolhead." }
+
+[options]
+lanes = { min = 1, max = 12, default = 5, about = "Any number; 12 is the largest build its notes mention." }
+
+[cad]
+file = "emu/EMU Single_Lane_Base.step"
+note = "One lane base. Not placed here: catalog/emu/ has all ten lanes for the 3D view."
+
+[[mounts_to]]
+mount = "bench"
+known = "published"
+link = "emu:README.md#L108"
+
+[[offers]]
+mount = "emu-lane"
+max = 12
+known = "published"
+link = "emu:docs/software_setup/01-board-setup.md"
+
+[[needs]]
+what = "A toolhead cutter (highly recommended)"
+tag = "cutter"
+soft = true
+known = "published"
+link = "emu:docs/software_setup/02-software-setup.md#L53"
+
+[[needs]]
+what = "A CAN bus with room for one board for each lane"
+supply = "CAN"
+known = "published"
+link = "emu:README.md#L103"
+
+[[power]]
+watts = 20
+for = "5 lanes, plus 2 to 2.5 W for each further lane"
+known = "published"
+link = "emu:docs/assembly_wiring/README.md#L217"
+
+[[notes]]
+text = "A 12-lane build on a 2.4 may need a 350 W supply."
+known = "published"
+link = "emu:docs/assembly_wiring/README.md#L228"
+
+[[config]]
+section = "mmu"
+action = "add"
+why = "Happy Hare or the AFC add-on has to be installed and set up."
+known = "published"
+link = "emu:docs/README.md#L38"

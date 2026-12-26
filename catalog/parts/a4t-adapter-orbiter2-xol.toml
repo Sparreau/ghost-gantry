@@ -1,0 +1,28 @@
+id = "a4t-adapter-orbiter2-xol"
+name = "A4T extruder adapter for Orbiter 2, Xol"
+kind = "extruder-adapter"
+made = "printed"
+source = "a4t"
+about = "Fills the gap between the cowling and the extruder."
+mass = { g = 7.9, known = "derived", how = "10.06 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill" }
+
+[cad]
+file = "a4t/A4T - Orbiter - Extruder Adapter [xol-carriage].step"
+axes = "-x y -z"
+origin = [0, 0, 8.4]
+
+[[mounts_to]]
+mount = "a4t1-seat-o2-xol"
+known = "published"
+link = "a4t:README.md#L149"
+
+[[offers]]
+mount = "extruder-orbiter2"
+at = [0, 0, 8.4]
+known = "derived"
+how = "Screw holes through the adapter in CAD."
+
+[[notes]]
+text = "The A4T list gives no screw length for the Orbiter 2."
+known = "derived"
+how = "Only WristWatch BMG, Sherpa Mini and WristWatch G2 have a length in the list."

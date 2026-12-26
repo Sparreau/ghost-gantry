@@ -1,0 +1,48 @@
+id = "emu-slb"
+name = "EMU Solo Lane Board"
+kind = "board"
+made = "bought"
+source = "emu"
+about = "One lane of an EMU: motor, switches, lights, fan, humidity sensor and an output for a box heater. On the printer's CAN bus."
+mass = { known = "guess", check = "Not needed: it doesn't ride on the toolhead." }
+
+[[mounts_to]]
+mount = "emu-lane"
+known = "published"
+link = "emu:docs/software_setup/01-board-setup.md"
+
+[board]
+mcu = "STM32G0B1"
+known = "published"
+link = "emu:macros/ukam_menuconfig_templates/config.emu_slb_klipper"
+supplies = ["VIN"]
+fan_volts = ["VIN"]
+fans = ["fan1", "fan2"]
+
+[board.pins]
+extruder_step = "PB5"
+extruder_dir = "PB4"
+extruder_enable = "PB7"
+extruder_uart = "PB6"
+heater = "PB3"
+thermistor = "PB12"
+fan1 = "PA15"
+fan2 = "PA9"
+neopixel = "PA4"
+neopixel2 = "PA2"
+entry_switch = "PA1"
+exit_switch = "PA0"
+eject_button = "PB2"
+buffer = "PA3"
+i2c_a = "PB10"
+i2c_b = "PB11"
+
+[[notes]]
+text = "Pins are those of Happy Hare's and AFC's EMU templates, which agree. docs/emu.md has the links."
+known = "derived"
+how = "Compared the two projects' templates."
+
+[[notes]]
+text = "Only the last board of the chain gets the 120 ohm terminator."
+known = "published"
+link = "emu:docs/assembly_wiring/README.md"

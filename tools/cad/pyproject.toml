@@ -1,0 +1,15 @@
+[project]
+name = "gg-cad"
+version = "0.1.0"
+description = "STEP to glTF import for the digital workshop"
+requires-python = "==3.12.*"
+dependencies = [
+    "cadquery-ocp-novtk==8.0.1.1.0", # Open CASCADE for Python, without the viewer
+    "numpy==2.3.5",
+    "fast-simplification==0.2.0",
+    "manifold3d==4.0.0",
+    "scipy==1.16.3",
+]
+
+[tool.uv]
+package = false

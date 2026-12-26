@@ -1,0 +1,39 @@
+id = "sb-printhead-bambu"
+name = "Stealthburner printhead for a Bambu-style hotend (unknown design)"
+kind = "toolhead-body"
+made = "printed"
+source = "stealthburner"
+tags = ["stealthburner"]
+about = "Voron publishes no printhead for this hotend, but there are community ones. This stands in for them."
+stand_in = "Photograph the printhead with the front cover off, and find the file it was printed from."
+mass = { g = 51, known = "guess", check = "Weigh it, or name the design. Taken from Voron's Revo printhead." }
+
+[cad]
+file = "sb-printhead-dragon/Stealthburner_Printhead_Dragon.step"
+origin = [0, 14.6, 19.3]
+note = "The Dragon printhead stands in for the real one."
+
+[[mounts_to]]
+mount = "cw2-tap-face"
+known = "derived"
+how = "Lower screw holes at X 16.25 on both sides, back face 14.6 mm behind the nozzle, in Voron's assembly."
+
+[[offers]]
+mount = "sb-hotend"
+known = "guess"
+check = "Which printed printhead is it? Photograph the front half with the cover off."
+
+[[offers]]
+mount = "sb-extruder"
+at = [0, 0, 0]
+known = "derived"
+how = "Placement in Voron's Stealthburner assembly."
+
+[[offers]]
+mount = "sb-front"
+at = [0, 0, 0]
+known = "derived"
+how = "Placement in Voron's Stealthburner assembly."
+
+[points]
+nozzle = { at = [0, -14.6, -19.3], known = "derived", how = "Nozzle tip at Z 0 and screws at Z 19.3 in Voron's Stealthburner assembly. The Bambu-style printhead is taken to put the nozzle in the same place" }

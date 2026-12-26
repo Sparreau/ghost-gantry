@@ -1,0 +1,1044 @@
+{
+ "about": "Lane i is changer.lanes[i] in simd's frames. With `fed` mm of filament fed since the start (what `left` has gone down by), the gear has turned fed / radius, and the spool fed / the radius its winding has then, both about `axis` through `center`. The rollers touch the spool, so they turn the other way, by the ratio of the radii. `filament` is where it goes in before the gear and comes out after it. The gear's radius is its rotation_distance / 2 pi: where its teeth bite. `hub_radius` is a guess.",
+ "model": "emu-ten-lanes.glb",
+ "units": "mm, CAD axes: X right, Y back, Z up",
+ "lane_pitch": 92.3,
+ "lanes": [
+  {
+   "group": "lane0",
+   "gear": {
+    "part": "Drive Gear",
+    "center": [
+     39.25,
+     137.89,
+     70.15
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius": 3.62
+   },
+   "spool": {
+    "part": "RenderSpool",
+    "center": [
+     35.2,
+     109.19,
+     207.33
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius": 100.0,
+    "hub_radius": 50.0,
+    "width": 66.5
+   },
+   "rollers": [
+    {
+     "part": "[a]_Rim_Roller_EMU_x2",
+     "center": [
+      10.2,
+      44.23,
+      91.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 36.6
+    },
+    {
+     "part": "[a]_Rim_Roller_EMU_x2",
+     "center": [
+      60.2,
+      44.23,
+      91.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 36.6
+    },
+    {
+     "part": "[a]_Idler_Roller_x2",
+     "center": [
+      60.2,
+      172.73,
+      107.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 22.5
+    },
+    {
+     "part": "[a]_Idler_Roller_x2",
+     "center": [
+      10.2,
+      172.73,
+      107.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 22.5
+    }
+   ],
+   "filament": [
+    [
+     35.2,
+     99.47,
+     65.53
+    ],
+    [
+     35.17,
+     181.61,
+     75.41
+    ]
+   ]
+  },
+  {
+   "group": "lane1",
+   "gear": {
+    "part": "Drive Gear",
+    "center": [
+     131.45,
+     137.89,
+     70.15
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius": 3.62
+   },
+   "spool": {
+    "part": "RenderSpool",
+    "center": [
+     127.4,
+     109.19,
+     207.33
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius": 100.0,
+    "hub_radius": 50.0,
+    "width": 66.5
+   },
+   "rollers": [
+    {
+     "part": "[a]_Rim_Roller_EMU_x2",
+     "center": [
+      102.4,
+      44.23,
+      91.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 36.6
+    },
+    {
+     "part": "[a]_Idler_Roller_x2",
+     "center": [
+      102.4,
+      172.73,
+      107.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 22.5
+    },
+    {
+     "part": "[a]_Rim_Roller_EMU_x2",
+     "center": [
+      152.4,
+      44.23,
+      91.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 36.6
+    },
+    {
+     "part": "[a]_Idler_Roller_x2",
+     "center": [
+      152.4,
+      172.73,
+      107.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 22.5
+    }
+   ],
+   "filament": [
+    [
+     127.4,
+     99.47,
+     65.53
+    ],
+    [
+     127.37,
+     181.61,
+     75.41
+    ]
+   ]
+  },
+  {
+   "group": "lane2",
+   "gear": {
+    "part": "Drive Gear",
+    "center": [
+     223.75,
+     137.89,
+     70.15
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius": 3.62
+   },
+   "spool": {
+    "part": "RenderSpool",
+    "center": [
+     219.7,
+     109.19,
+     207.33
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius": 100.0,
+    "hub_radius": 50.0,
+    "width": 66.5
+   },
+   "rollers": [
+    {
+     "part": "[a]_Rim_Roller_EMU_x2",
+     "center": [
+      194.7,
+      44.23,
+      91.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 36.6
+    },
+    {
+     "part": "[a]_Idler_Roller_x2",
+     "center": [
+      194.7,
+      172.73,
+      107.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 22.5
+    },
+    {
+     "part": "[a]_Rim_Roller_EMU_x2",
+     "center": [
+      244.7,
+      44.23,
+      91.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 36.6
+    },
+    {
+     "part": "[a]_Idler_Roller_x2",
+     "center": [
+      244.7,
+      172.73,
+      107.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 22.5
+    }
+   ],
+   "filament": [
+    [
+     219.7,
+     99.47,
+     65.53
+    ],
+    [
+     219.67,
+     181.61,
+     75.41
+    ]
+   ]
+  },
+  {
+   "group": "lane3",
+   "gear": {
+    "part": "Drive Gear",
+    "center": [
+     316.05,
+     137.89,
+     70.15
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius": 3.62
+   },
+   "spool": {
+    "part": "RenderSpool",
+    "center": [
+     312.0,
+     109.19,
+     207.33
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius": 100.0,
+    "hub_radius": 50.0,
+    "width": 66.5
+   },
+   "rollers": [
+    {
+     "part": "[a]_Rim_Roller_EMU_x2",
+     "center": [
+      287.0,
+      44.23,
+      91.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 36.6
+    },
+    {
+     "part": "[a]_Idler_Roller_x2",
+     "center": [
+      287.0,
+      172.73,
+      107.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 22.5
+    },
+    {
+     "part": "[a]_Rim_Roller_EMU_x2",
+     "center": [
+      337.0,
+      44.23,
+      91.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 36.6
+    },
+    {
+     "part": "[a]_Idler_Roller_x2",
+     "center": [
+      337.0,
+      172.73,
+      107.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 22.5
+    }
+   ],
+   "filament": [
+    [
+     312.0,
+     99.47,
+     65.53
+    ],
+    [
+     311.97,
+     181.61,
+     75.41
+    ]
+   ]
+  },
+  {
+   "group": "lane4",
+   "gear": {
+    "part": "Drive Gear",
+    "center": [
+     408.35,
+     137.89,
+     70.15
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius": 3.62
+   },
+   "spool": {
+    "part": "RenderSpool",
+    "center": [
+     404.3,
+     109.19,
+     207.33
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius": 100.0,
+    "hub_radius": 50.0,
+    "width": 66.5
+   },
+   "rollers": [
+    {
+     "part": "[a]_Rim_Roller_EMU_x2",
+     "center": [
+      379.3,
+      44.23,
+      91.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 36.6
+    },
+    {
+     "part": "[a]_Idler_Roller_x2",
+     "center": [
+      379.3,
+      172.73,
+      107.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 22.5
+    },
+    {
+     "part": "[a]_Rim_Roller_EMU_x2",
+     "center": [
+      429.3,
+      44.23,
+      91.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 36.6
+    },
+    {
+     "part": "[a]_Idler_Roller_x2",
+     "center": [
+      429.3,
+      172.73,
+      107.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 22.5
+    }
+   ],
+   "filament": [
+    [
+     404.3,
+     99.47,
+     65.53
+    ],
+    [
+     404.27,
+     181.61,
+     75.41
+    ]
+   ]
+  },
+  {
+   "group": "lane5",
+   "gear": {
+    "part": "Drive Gear",
+    "center": [
+     500.65,
+     137.89,
+     70.15
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius": 3.62
+   },
+   "spool": {
+    "part": "RenderSpool",
+    "center": [
+     496.6,
+     109.19,
+     207.33
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius": 100.0,
+    "hub_radius": 50.0,
+    "width": 66.5
+   },
+   "rollers": [
+    {
+     "part": "[a]_Rim_Roller_EMU_x2",
+     "center": [
+      471.6,
+      44.23,
+      91.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 36.6
+    },
+    {
+     "part": "[a]_Idler_Roller_x2",
+     "center": [
+      471.6,
+      172.73,
+      107.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 22.5
+    },
+    {
+     "part": "[a]_Rim_Roller_EMU_x2",
+     "center": [
+      521.6,
+      44.23,
+      91.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 36.6
+    },
+    {
+     "part": "[a]_Idler_Roller_x2",
+     "center": [
+      521.6,
+      172.73,
+      107.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 22.5
+    }
+   ],
+   "filament": [
+    [
+     496.6,
+     99.47,
+     65.53
+    ],
+    [
+     496.57,
+     181.61,
+     75.41
+    ]
+   ]
+  },
+  {
+   "group": "lane6",
+   "gear": {
+    "part": "Drive Gear",
+    "center": [
+     592.95,
+     137.89,
+     70.15
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius": 3.62
+   },
+   "spool": {
+    "part": "RenderSpool",
+    "center": [
+     588.9,
+     109.19,
+     207.33
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius": 100.0,
+    "hub_radius": 50.0,
+    "width": 66.5
+   },
+   "rollers": [
+    {
+     "part": "[a]_Rim_Roller_EMU_x2",
+     "center": [
+      563.9,
+      44.23,
+      91.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 36.6
+    },
+    {
+     "part": "[a]_Idler_Roller_x2",
+     "center": [
+      563.9,
+      172.73,
+      107.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 22.5
+    },
+    {
+     "part": "[a]_Rim_Roller_EMU_x2",
+     "center": [
+      613.9,
+      44.23,
+      91.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 36.6
+    },
+    {
+     "part": "[a]_Idler_Roller_x2",
+     "center": [
+      613.9,
+      172.73,
+      107.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 22.5
+    }
+   ],
+   "filament": [
+    [
+     588.9,
+     99.47,
+     65.53
+    ],
+    [
+     588.87,
+     181.61,
+     75.41
+    ]
+   ]
+  },
+  {
+   "group": "lane7",
+   "gear": {
+    "part": "Drive Gear",
+    "center": [
+     685.25,
+     137.89,
+     70.15
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius": 3.62
+   },
+   "spool": {
+    "part": "RenderSpool",
+    "center": [
+     681.2,
+     109.19,
+     207.33
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius": 100.0,
+    "hub_radius": 50.0,
+    "width": 66.5
+   },
+   "rollers": [
+    {
+     "part": "[a]_Rim_Roller_EMU_x2",
+     "center": [
+      656.2,
+      44.23,
+      91.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 36.6
+    },
+    {
+     "part": "[a]_Idler_Roller_x2",
+     "center": [
+      656.2,
+      172.73,
+      107.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 22.5
+    },
+    {
+     "part": "[a]_Rim_Roller_EMU_x2",
+     "center": [
+      706.2,
+      44.23,
+      91.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 36.6
+    },
+    {
+     "part": "[a]_Idler_Roller_x2",
+     "center": [
+      706.2,
+      172.73,
+      107.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 22.5
+    }
+   ],
+   "filament": [
+    [
+     681.2,
+     99.47,
+     65.53
+    ],
+    [
+     681.17,
+     181.61,
+     75.41
+    ]
+   ]
+  },
+  {
+   "group": "lane8",
+   "gear": {
+    "part": "Drive Gear",
+    "center": [
+     777.55,
+     137.89,
+     70.15
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius": 3.62
+   },
+   "spool": {
+    "part": "RenderSpool",
+    "center": [
+     773.5,
+     109.19,
+     207.33
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius": 100.0,
+    "hub_radius": 50.0,
+    "width": 66.5
+   },
+   "rollers": [
+    {
+     "part": "[a]_Rim_Roller_EMU_x2",
+     "center": [
+      748.5,
+      44.23,
+      91.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 36.6
+    },
+    {
+     "part": "[a]_Idler_Roller_x2",
+     "center": [
+      748.5,
+      172.73,
+      107.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 22.5
+    },
+    {
+     "part": "[a]_Rim_Roller_EMU_x2",
+     "center": [
+      798.5,
+      44.23,
+      91.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 36.6
+    },
+    {
+     "part": "[a]_Idler_Roller_x2",
+     "center": [
+      798.5,
+      172.73,
+      107.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 22.5
+    }
+   ],
+   "filament": [
+    [
+     773.5,
+     99.47,
+     65.53
+    ],
+    [
+     773.47,
+     181.61,
+     75.41
+    ]
+   ]
+  },
+  {
+   "group": "lane9",
+   "gear": {
+    "part": "Drive Gear",
+    "center": [
+     869.55,
+     137.89,
+     70.15
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius": 3.62
+   },
+   "spool": {
+    "part": "RenderSpool",
+    "center": [
+     865.5,
+     109.19,
+     207.33
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "radius": 100.0,
+    "hub_radius": 50.0,
+    "width": 66.5
+   },
+   "rollers": [
+    {
+     "part": "[a]_Idler_Roller_x2",
+     "center": [
+      840.5,
+      172.73,
+      107.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 22.5
+    },
+    {
+     "part": "[a]_Rim_Roller_EMU_x2",
+     "center": [
+      840.5,
+      44.23,
+      91.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 36.6
+    },
+    {
+     "part": "[a]_Rim_Roller_EMU_x2",
+     "center": [
+      890.5,
+      44.23,
+      91.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 36.6
+    },
+    {
+     "part": "[a]_Idler_Roller_x2",
+     "center": [
+      890.5,
+      172.73,
+      107.12
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "radius": 22.5
+    }
+   ],
+   "filament": [
+    [
+     865.5,
+     99.47,
+     65.53
+    ],
+    [
+     865.47,
+     181.61,
+     75.41
+    ]
+   ]
+  }
+ ],
+ "tubes": {
+  "known": "guess",
+  "lane": 280.0,
+  "shared": 950.0,
+  "gears_to_nozzle": 94.7
+ }
+}

@@ -1,0 +1,59 @@
+# The same A4T toolhead, but keeping Voron's front idlers, to show where they get in the way.
+base = "../parts.toml"
+name = "SIM voron-24, A4T with stock front idlers"
+remove = ["printhead", "hotend", "cover", "hotend-fan", "part-fan", "lights", "extruder", "toolboard"]
+
+[[part]]
+id = "body"
+part = "a4t-cowling-bambu-o2-tap"
+on = "carriage"
+
+[[part]]
+id = "hotend"
+part = "bambu-style-hotend"
+on = "body"
+
+[[part]]
+id = "hotend-duct"
+part = "a4t-hotend-duct-bambu"
+on = "body"
+
+[[part]]
+id = "hotend-fan"
+part = "fan-2510-24v"
+on = "body"
+
+[[part]]
+id = "part-fan-left"
+part = "fan-4010-gdstime-12k-24v"
+on = "body"
+
+[[part]]
+id = "part-fan-right"
+part = "fan-4010-gdstime-12k-24v"
+on = "body"
+
+[[part]]
+id = "lights"
+part = "leds-neopixel-3"
+on = "body"
+
+[[part]]
+id = "adapter"
+part = "a4t-adapter-wwg2-tap"
+on = "body"
+
+[[part]]
+id = "extruder"
+part = "wristwatch-g2"
+on = "adapter"
+
+[[part]]
+id = "board-mount"
+part = "a4t-board-mount-wwg2"
+on = "extruder"
+
+[[part]]
+id = "toolboard"
+part = "ebb36-v12"
+on = "board-mount"

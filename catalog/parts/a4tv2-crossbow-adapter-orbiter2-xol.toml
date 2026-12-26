@@ -1,0 +1,25 @@
+id = "a4tv2-crossbow-adapter-orbiter2-xol"
+name = "A4Tv2 Crossbow adapter for Orbiter 2, Xol"
+kind = "extruder-adapter"
+made = "printed"
+source = "a4tv2"
+tags = ["crossbow-adapter"]
+about = "Holds the Crossbow cutter under the extruder. The project publishes this for the Xol carriage only."
+mass = { g = 6.7, known = "derived", how = "7.63 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill" }
+
+[cad]
+file = "a4tv2/[a]_orbiter-crossbow-adapter_o2_xol.step"
+axes = "-x y -z"
+origin = [0, 0, 8.8]
+
+[[mounts_to]]
+mount = "a4t2-seat-o2-xol"
+known = "derived"
+how = "At commit 25490ae every Crossbow adapter file in CAD/extruder_adapters ends in _xol; none ends in _tap."
+
+[[offers]]
+mount = "cutter-crossbow"
+at = [0, 0, 0]
+required = true
+known = "derived"
+how = "Placement in the A4Tv2 assembly."

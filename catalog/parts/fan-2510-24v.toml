@@ -1,0 +1,14 @@
+id = "fan-2510-24v"
+name = "25 x 10 mm axial fan, 24 V"
+kind = "fan"
+made = "bought"
+source = "none"
+volts = "VIN"
+role = "hotend_fan"
+about = "For a board that only gives its fans the supply voltage. Pick one with airflow close to the Delta's 4.3 CFM."
+mass = { g = 7, known = "guess", check = "Read the fan's datasheet." }
+
+[[mounts_to]]
+mount = "fan-2510"
+known = "guess"
+check = "Measure the thickness first: A4T warns that GDStime 2510 fans measure about 10.4 mm."

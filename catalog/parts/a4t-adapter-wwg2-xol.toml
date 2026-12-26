@@ -1,0 +1,35 @@
+id = "a4t-adapter-wwg2-xol"
+name = "A4T extruder adapter for WristWatch G2, Xol"
+kind = "extruder-adapter"
+made = "printed"
+source = "a4t"
+about = "Fills the gap between the cowling and the extruder."
+mass = { g = 8.0, known = "derived", how = "10.23 cm3 in CAD, printed in ASA with 1.6 mm walls and 40% infill" }
+
+[cad]
+file = "a4t/A4T - WWG2 - Extruder Adapter [xol-carriage].step"
+axes = "-x y -z"
+origin = [0, 0, 8.4]
+
+[[mounts_to]]
+mount = "a4t1-seat-o2-xol"
+known = "published"
+link = "a4t:README.md#L149"
+
+[[offers]]
+mount = "extruder-orbiter2"
+at = [0, 0, 8.4]
+known = "derived"
+how = "Screw holes through the adapter in CAD."
+
+[[hardware]]
+item = "M3x20 SHCS or BHCS"
+qty = 1
+known = "published"
+link = "a4t:README.md#L73"
+
+[[hardware]]
+item = "M3x16 SHCS or BHCS"
+qty = 1
+known = "published"
+link = "a4t:README.md#L73"

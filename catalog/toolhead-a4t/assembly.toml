@@ -1,0 +1,233 @@
+# An A4T toolhead on a Tap, with a WristWatch G2 extruder, which takes its motor and gears from a Galileo 2,
+# and an EBB36 behind the motor. The parts are those of printers/voron-24/what-if/a4t-g2.toml; their places
+# come from the parts catalog's joints.
+#
+# Axes and origin are toolhead-stock's, so this .glb swaps in for toolhead-stock.glb as it is: Tap is in
+# the same place in both. Its nozzle is 0.60 mm behind the origin and 1.81 above it, so 2.30 mm higher
+# than a Stealthburner's.
+#
+# From the cowling's own shapes, not from a published assembly (see NOTES.md): the hotend fan,
+# the two blowers, the lights and the screws.
+
+name = "toolhead-a4t"
+
+[[include]]
+file = "../toolhead-stock/assembly.toml"
+groups = ["tap_fixed", "tap_moving/tap"]
+
+# ---- Cowling, hotend and lights ----
+
+[[use]]
+source = "a4t"
+file = "A4T Cowling - Bambulab - G2-Orbiter spacing [cw2-tap].step"
+group = "tap_moving/a4t"
+rotate = [[1, 0, 0], [0, 0, 1], [0, -1, 0]]
+move = [-0.02, -31.25, 45.31]
+drop = ["Support_*"]
+finish = { "." = "printed_accent" }
+
+[[use]]
+source = "a4t"
+file = "A4T HE Duct - Bambulab.step"
+group = "tap_moving/a4t"
+rotate = [[1, 0, 0], [0, 0, 1], [0, -1, 0]]
+move = [-0.02, -31.25, 45.31]
+finish = { "." = "printed_main" }
+
+[[use]]
+source = "made"
+file = "bambu-hotend"
+group = "tap_moving/hotend"
+move = [-0.02, 0.6, 1.81]
+finish = { "Heat sink" = "aluminum_black", "Heat break" = "steel", "Heater" = "silicone", "Nozzle" = "steel" }
+note = "Stand-in: a plain Bambu-style hotend"
+
+# Its hole for the fan is a 24 mm circle centered on X -0.02, Z 34.31; the fan sits against the
+# inside of the front wall at Y -27.65, and the duct starts 0.24 mm behind it.
+[[use]]
+source = "a4tv2"
+file = "A4Tv2_assembly/A4Tv2_assembly.step"
+group = "tap_moving/a4t"
+pick = ["fans <1>/Hotend_Fan <1>/HEF_high <1>/2510 Fan"]
+move = [-0.02, 0.6, 56.81]
+finish = { "." = "plastic_black" }
+rename = { "impeller" = "2510 hotend fan impeller", "frame" = "2510 hotend fan frame" }
+carve = { "2510 Fan" = { name = "impeller", axis = "y", center = [-0.02, 34.31], radius = 11.8, between = [-27.7, -19.6] } }
+
+# The cowling's two pockets are 40 x 40 x 10 mm, turned 10 degrees, with their inlet holes 4.1 mm off
+# center in opposite ways: two of the same blower, inlets out, blowing down.
+[[use]]
+source = "made"
+file = "blower-4010"
+group = "tap_moving/a4t/right"
+tag = "right"
+rotate = [[0.17365, 0, 0.98481], [0.98481, 0, -0.17365], [0, 1, 0]]
+move = [20.07, -8.55, 40.51]
+finish = { "." = "plastic_black" }
+note = "Stand-in drawn from the size of a 4010 blower"
+
+[[use]]
+source = "made"
+file = "blower-4010"
+group = "tap_moving/a4t/left"
+tag = "left"
+rotate = [[0.17365, 0, -0.98481], [-0.98481, 0, -0.17365], [0, 1, 0]]
+move = [-20.11, -8.55, 40.51]
+finish = { "." = "plastic_black" }
+note = "Stand-in drawn from the size of a 4010 blower"
+
+# The logo's light, as A4Tv2 has it: its carrier is the same part as A4T's.
+[[use]]
+source = "a4tv2"
+file = "A4Tv2_assembly/A4Tv2_assembly.step"
+group = "tap_moving/a4t/logo_light"
+pick = ["LED_high <1>/LED_Carrier", "LED_high <1>/rgbw_led_pcb"]
+move = [-0.02, 1.0, 68.3]
+finish = { "LED_Carrier" = "printed_main", "rgbw_led_pcb" = "pcb" }
+
+[[use]]
+source = "made"
+file = "plate 10x11.4x2.9"
+group = "tap_moving/a4t/logo_light"
+rotate = [[1, 0, 0], [0, 0, -1], [0, 1, 0]]
+move = [-0.02, -27.3, 55.1]
+finish = { "." = "printed_clear" }
+rename = { "." = "LED diffuser" }
+note = "Stand-in: A4T's diffuser isn't among the files here"
+
+# The nozzle's two lights, in the slots of the cowling's legs: board against the slot's face, middle
+# between its sides, up to its end.
+[[use]]
+source = "a4tv2"
+file = "A4Tv2_assembly/A4Tv2_assembly.step"
+group = "tap_moving/a4t/nozzle_light_right"
+tag = "right"
+pick = ["LED_high <1>/rgbw_led_pcb"]
+rotate = [[-0.26742, 0.25000, -0.93058], [-0.32345, -0.93301, -0.15770], [-0.90767, 0.25882, 0.33037]]
+move = [7.811, -50.028, 22.412]
+finish = { "." = "pcb" }
+
+[[use]]
+source = "a4tv2"
+file = "A4Tv2_assembly/A4Tv2_assembly.step"
+group = "tap_moving/a4t/nozzle_light_left"
+tag = "left"
+pick = ["LED_high <1>/rgbw_led_pcb"]
+rotate = [[0.26742, -0.25000, -0.93058], [-0.32345, -0.93301, 0.15770], [-0.90767, 0.25882, -0.33037]]
+move = [-32.670, -45.822, 13.601]
+finish = { "." = "pcb" }
+
+# Two M3x50 through the front into Tap's lower inserts, two M3x8 into its upper ones.
+[[use]]
+source = "made"
+file = "M3x50 BHCS"
+tag = "right"
+group = "tap_moving/a4t"
+rotate = [[1, 0, 0], [0, 0, -1], [0, 1, 0]]
+move = [16.23, -27.95, 18.81]
+finish = { "." = "steel_black" }
+[[use]]
+source = "made"
+file = "M3x50 BHCS"
+tag = "left"
+group = "tap_moving/a4t"
+rotate = [[1, 0, 0], [0, 0, -1], [0, 1, 0]]
+move = [-16.27, -27.95, 18.81]
+finish = { "." = "steel_black" }
+[[use]]
+source = "made"
+file = "M3x8 SHCS"
+tag = "right"
+group = "tap_moving/a4t"
+rotate = [[1, 0, 0], [0, 0, -1], [0, 1, 0]]
+move = [16.18, 20.25, 70.48]
+finish = { "." = "steel_black" }
+[[use]]
+source = "made"
+file = "M3x8 SHCS"
+tag = "left"
+group = "tap_moving/a4t"
+rotate = [[1, 0, 0], [0, 0, -1], [0, 1, 0]]
+move = [-16.22, 20.25, 70.48]
+finish = { "." = "steel_black" }
+
+# ---- Extruder ----
+
+[[use]]
+source = "a4t"
+file = "A4T - WWG2 - Extruder Adapter [cw2-tap].step"
+group = "tap_moving/extruder"
+rotate = [[-1, 0, 0], [0, 1, 0], [0, 0, -1]]
+move = [-0.02, 0.6, 76.21]
+finish = { "." = "printed_main" }
+
+[[use]] # up through the cowling's roof and the adapter
+source = "made"
+file = "M3x16 SHCS"
+group = "tap_moving/extruder"
+rotate = [[1, 0, 0], [0, -1, 0], [0, 0, -1]]
+move = [17.48, 0.6, 66.21]
+finish = { "." = "steel_black" }
+[[use]]
+source = "made"
+file = "M3x20 SHCS"
+group = "tap_moving/extruder"
+rotate = [[1, 0, 0], [0, -1, 0], [0, 0, -1]]
+move = [-19.52, 0.6, 66.21]
+finish = { "." = "steel_black" }
+
+[[use]]
+source = "wwg2"
+group = "tap_moving/extruder"
+move = [94.29, 8.64, 95.21]
+pick = [
+    "Wristwatch G2:1/Front_Body:1/Front_Body_HS:1",
+    "Wristwatch G2:1/Tension_Arm:1",
+    "Wristwatch G2:1/Rear_Plate:1",
+    "Wristwatch G2:1/Hardware:1",
+    "Wristwatch G2:1/Galileo Module:1",
+]
+drop = ["*MJF Adjusted*"] # the same planet gears again, for printing them
+[use.finish]
+"Front_Body|Rear_Plate" = "printed_accent"
+"Tension_Arm" = "printed_main"
+"LDO" = "electronics"
+"Ring Gear|Carrier|Gear|Shaft" = "steel"
+
+# ---- Board ----
+
+[[use]]
+source = "wwg2"
+group = "tap_moving/electronics"
+move = [94.29, 8.64, 95.21]
+pick = ["Wristwatch G2:1/EBB36/SHT36 Mount:1"]
+finish = { "Standoffs" = "aluminum_black", "SOLID" = "printed_main" }
+rename = { "SOLID" = "EBB36 mount" }
+
+# On its mount's two bosses, plugs facing away from the motor. The CAD's board is 0.6 mm thick and a
+# real one 1.6, so it's 0.5 mm off the bosses: its pins then stop where real ones do. BTT's file has
+# standoffs for hanging the board on a motor, which this mount replaces.
+[[use]]
+source = "ebb"
+group = "tap_moving/electronics"
+merge = "EBB36 CAN V1.1"
+drop = ["*CP1/*", "*CP2/*"]
+rotate = [[-1, 0, 0], [0, 0, 1], [0, 1, 0]]
+move = [17.56, 50.34, 79.66]
+note = "V1.2 looks the same: only a pin changed"
+[[use]]
+source = "made"
+file = "M3x8 BHCS"
+group = "tap_moving/electronics"
+tag = "left"
+rotate = [[1, 0, 0], [0, 0, 1], [0, -1, 0]]
+move = [-30.08, 50.34, 97.62]
+finish = { "." = "steel_black" }
+[[use]]
+source = "made"
+file = "M3x8 BHCS"
+group = "tap_moving/electronics"
+tag = "right"
+rotate = [[1, 0, 0], [0, 0, 1], [0, -1, 0]]
+move = [13.76, 50.34, 97.62]
+finish = { "." = "steel_black" }
