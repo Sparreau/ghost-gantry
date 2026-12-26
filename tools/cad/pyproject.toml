@@ -1,7 +1,7 @@
 [project]
 name = "gg-cad"
 version = "0.1.0"
-description = "STEP to glTF import for the digital workshop"
+description = "STEP to glTF import for Ghost Gantry"
 requires-python = "==3.12.*"
 dependencies = [
     "cadquery-ocp-novtk==8.0.1.1.0", # Open CASCADE for Python, without the viewer

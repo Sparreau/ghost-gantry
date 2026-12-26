@@ -1,5 +1,5 @@
 // Hardware SPI, played out bit by bit on its pins so devices see the same signals as with
-// software SPI. Hardware I2C and SDIO are refused: no printer in the fleet uses them yet.
+// software SPI. Hardware I2C and SDIO are refused: no printer here uses them yet.
 
 #include "autoconf.h" // CONFIG_CLOCK_FREQ
 #include "board.h" // dw_spi_lookup

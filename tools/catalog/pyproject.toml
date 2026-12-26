@@ -1,7 +1,7 @@
 [project]
 name = "gg-catalog"
 version = "0.1.0"
-description = "Parts catalog: checks, rules, collision and what-if builds for the digital workshop"
+description = "Parts catalog: checks, rules, collision and what-if builds for Ghost Gantry"
 requires-python = "==3.12.*"
 dependencies = [
     "cadquery-ocp-novtk==8.0.1.1.0", # Open CASCADE: reads STEP files (same version as tools/cad)
