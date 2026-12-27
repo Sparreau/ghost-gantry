@@ -380,7 +380,17 @@ select(int nfds, fd_set *in, fd_set *out, fd_set *err, struct timeval *timeout)
 {
     if (!nfds && timeout && sleep_here(timeout->tv_sec * SECOND + timeout->tv_usec * 1000))
         return 0;
+#ifdef SYS_select
     return syscall(SYS_select, nfds, in, out, err, timeout);
+#else // arm64 has only this one. As select() does in Linux, it leaves the time that was left
+    struct timespec ts = { 0 };
+    if (timeout)
+        ts = (struct timespec){ timeout->tv_sec + timeout->tv_usec / 1000000, timeout->tv_usec % 1000000 * 1000 };
+    int ret = syscall(SYS_pselect6, nfds, in, out, err, timeout ? &ts : NULL, NULL);
+    if (timeout)
+        *timeout = (struct timeval){ ts.tv_sec, ts.tv_nsec / 1000 };
+    return ret;
+#endif
 }
 
 // And from version 3.11
@@ -461,8 +471,10 @@ from_klipper(void *caller)
     return answer;
 }
 
-// The first one has another structure, from before 2002
-#define REAL(name) ({ static void *f; f ? f : (f = dlvsym(RTLD_NEXT, name, "GLIBC_2.3.2")); })
+// On x86 there are two, and the first has another structure, from before 2002. arm64 has one, with
+// another version
+#define REAL(name) ({ static void *f; \
+    f ? f : (f = dlvsym(RTLD_NEXT, name, "GLIBC_2.3.2") ?: dlsym(RTLD_NEXT, name)); })
 
 // Each board has a second thread, which waits here for messages and handles them in Python
 int

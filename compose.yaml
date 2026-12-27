@@ -18,7 +18,6 @@ x-build: &build
     MOONRAKER_COMMIT: 16e530eb663218faa6ccd97ffb0583f1880e2983
 
 x-every: &every
-  platform: linux/amd64
   init: true
   cap_drop: [ALL]
   security_opt: ["no-new-privileges:true"]
@@ -61,7 +60,6 @@ services:
 
   # Only when asked: `get-models.cmd`
   models:
-    platform: linux/amd64
     profiles: [models]
     image: ghost-gantry-models
     build: { <<: *build, target: models }
