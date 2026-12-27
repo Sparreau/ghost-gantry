@@ -135,6 +135,20 @@ takes `sudo`.
 While the models are made, Docker may warn of "orphan containers". Those are the printers: ignore it, as the flag it
 suggests would remove them.
 
+## Update
+
+Let a print finish first: an update ends it. Then get the new version, the same way that you got this one:
+
+- **With Git:** run `git pull` in the project's folder. If you've changed a config here, run `git stash` before it and
+  `git stash pop` after it, which puts your changes back.
+- **From the ZIP:** download it again and unpack it into a new folder. From the old one, copy `local` (the 3D models),
+  `.env` if you made one, and any printers of your own in `printers/`. If you changed a config that came with the
+  project, copy your changes too.
+
+Then run `start.cmd`. It rebuilds what changed, so it can take a few minutes. Your G-code files and quick looks are in
+Docker, not in the folder, so they stay. If the page then says that a printer has no 3D models, run `get-models.cmd`
+again: it only makes what's missing.
+
 ## Your own config
 
 `printers/voron-24/config/` holds the config that's used: Voron's own for a 2.4 with an Octopus, set up for a 350 mm
