@@ -120,9 +120,10 @@ WORKDIR /w/core
 RUN --mount=type=cache,target=/usr/local/cargo/registry --mount=type=cache,target=/target \
     CARGO_TARGET_DIR=/target CARGO_BUILD_JOBS=4 cargo build --release --locked -p simd \
     && mkdir -p /out/lib && cp /target/release/simd /out/simd.bin \
-    && for l in ld-linux-x86-64.so.2 libc.so.6 libm.so.6 libgcc_s.so.1 libdl.so.2 libpthread.so.0 librt.so.1; do \
-         cp -L /lib/x86_64-linux-gnu/$l /out/lib/ || exit 1; done \
-    && printf '#!/bin/sh\nexec /opt/simd/lib/ld-linux-x86-64.so.2 --library-path /opt/simd/lib /opt/simd/simd.bin "$@"\n' > /out/simd \
+    && from=/lib/$(uname -m)-linux-gnu && loader=$(basename "$from"/ld-linux-*.so.*) \
+    && for l in "$loader" libc.so.6 libm.so.6 libgcc_s.so.1 libdl.so.2 libpthread.so.0 librt.so.1; do \
+         cp -L "$from/$l" /out/lib/ || exit 1; done \
+    && printf '#!/bin/sh\nexec /opt/simd/lib/%s --library-path /opt/simd/lib /opt/simd/simd.bin "$@"\n' "$loader" > /out/simd \
     && chmod 755 /out/simd
 
 # The boards' firmware: Klipper's own code, as libraries that `simd` loads
@@ -235,7 +236,13 @@ WORKDIR /w
 ENV DW_LOCAL=/w/local UV_FROZEN=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never PYTHONUNBUFFERED=1
 COPY tools/cad/pyproject.toml tools/cad/uv.lock tools/cad/
 COPY tools/catalog/pyproject.toml tools/catalog/uv.lock tools/catalog/
-RUN uv sync --no-cache --project tools/cad && uv sync --no-cache --project tools/catalog --no-dev
+# python-fcl is on PyPI for x86 only, as far as Linux goes. For arm64 it's built here, from the same version's source
+RUN uv sync --no-cache --project tools/cad \
+    && if [ "$(uname -m)" = x86_64 ]; then uv sync --no-cache --project tools/catalog --no-dev; else \
+         apt-get update && apt-get install -y --no-install-recommends git g++ libfcl-dev && rm -rf /var/lib/apt/lists/* \
+         && uv sync --no-cache --project tools/catalog --no-dev --no-install-package python-fcl \
+         && uv pip install --no-cache --no-deps --python tools/catalog/.venv/bin/python \
+              "python-fcl @ git+https://github.com/BerkeleyAutomation/python-fcl@f7d55f1470a3a69868ad7c5c538b37d89f3b1ad8"; fi
 ENV UV_NO_SYNC=1 UV_OFFLINE=1
 RUN cd tools/cad && uv run python -c 'import OCP.STEPControl, manifold3d, fast_simplification' \
     && cd ../catalog && uv run python -c 'import OCP.Bnd, fcl, rtree, trimesh'

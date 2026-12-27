@@ -247,7 +247,11 @@ def stop_page(page: dict) -> bool:
                                stdin=subprocess.DEVNULL, text=True, errors="replace").stdout  # fmt: skip
     else:
         file = Path(f"/proc/{pid}/cmdline")
-        found = file.read_text().replace("\0", " ") if file.exists() else ""
+        if file.exists():
+            found = file.read_text().replace("\0", " ")
+        else:  # macOS has no /proc
+            found = subprocess.run(["ps", "-ww", "-o", "command=", "-p", str(pid)], capture_output=True,
+                                   stdin=subprocess.DEVNULL, text=True, errors="replace").stdout  # fmt: skip
     if page["command"].lower() not in found.lower():
         return False
     if os.name == "nt":

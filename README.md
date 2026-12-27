@@ -61,7 +61,7 @@ So you can try a `printer.cfg`, a macro or a whole print, and see what happens, 
 | | |
 |---|---|
 | [Docker Desktop](https://www.docker.com/products/docker-desktop), or Docker Engine on Linux | Running, with about 15 GB of free disk. It's the only thing to install |
-| Windows 10 or 11, or Linux | Tried on Windows 11 and Ubuntu 26.10. Linux has its own commands, [below](#linux-and-macos). macOS may work with them too, but nobody has tried |
+| Windows 10 or 11, Linux or macOS | Tried on Windows 11, Ubuntu 26.10 and macOS 27 on Apple silicon. Linux and macOS have their own commands, [below](#linux-and-macos) |
 | Chrome or Edge, and a graphics card | The page needs WebGPU. It was built on an RTX 4070, and also tried on an Intel Arc A770; smaller cards can choose a lower quality |
 
 ## Start
@@ -106,8 +106,12 @@ nothing: choose it on the page and click **Start**. For its models, run this in 
 
 ### Linux and macOS
 
-Nobody has tried macOS yet. On Linux, Docker Engine is enough, but it needs its Compose and Buildx plugins, which many
-distributions package separately. On Ubuntu, with Ubuntu's own Docker:
+On macOS, it was tried on Apple silicon with [Colima](https://github.com/abiosoft/colima), given 8 processors and 10 GB of
+memory. Docker Desktop should do as well, but nobody has tried it there, nor a Mac with an Intel processor. On Apple
+silicon everything is built for arm64, so nothing has to be emulated.
+
+On Linux, Docker Engine is enough, but it needs its Compose and Buildx plugins, which many distributions package
+separately. On Ubuntu, with Ubuntu's own Docker:
 
 ```
 sudo apt install docker.io docker-compose-v2 docker-buildx
@@ -184,8 +188,8 @@ network or a real printer. Nothing in this project holds a real printer's addres
 
 ## Change the project itself
 
-For this you need more than Docker: [Git for Windows](https://git-scm.com/download/win), whose Bash runs the build
-scripts, [Node.js](https://nodejs.org) 24 or later, and [uv](https://docs.astral.sh/uv/), which gets Python too. Then
+For this you need more than Docker: on Windows, [Git for Windows](https://git-scm.com/download/win), whose Bash runs the
+build scripts, [Node.js](https://nodejs.org) 24 or later, and [uv](https://docs.astral.sh/uv/), which gets Python too. Then
 each printer and the page can run on their own, beside the app. [host/README.md](host/README.md) says how:
 
 ```powershell
@@ -200,7 +204,7 @@ bash firmware/build.sh
 bash tools/rust.sh cargo test --release --workspace
 ```
 
-Run these in Git Bash. The second builds the boards' firmware, which the simulator's tests need. The page's are in `web/mock` (`npm ci`, then `npm test`), the catalog's in `tools/catalog`
+On Windows, run these in Git Bash. The second builds the boards' firmware, which the simulator's tests need. The page's are in `web/mock` (`npm ci`, then `npm test`), the catalog's in `tools/catalog`
 (`uv run pytest`). `uv run --no-project python tests/run_test.py voron-24` prints a cube from start to end.
 `uv run --no-project python tests/test_build_files.py` compares a printer's config with its
 `build.toml`, pin by pin.
