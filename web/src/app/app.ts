@@ -31,7 +31,7 @@ import { Readings } from './readings';
 import { Compare, type CompareView } from '../compare/index.ts';
 import { ComparePanel } from '../compare/panel';
 import { NoModels } from '../model/load';
-import { NOTHING, PRINTERS, diskTrouble, fileStart, jobInfo, printFile, restartKlipper, startCommand, stopPrint, whatItDoes, type Doing, type JobInfo, type SimPrinter } from './printers';
+import { NOTHING, PRINTERS, diskTrouble, fileStart, jobInfo, modelsCommand, printFile, restartKlipper, startCommand, stopPrint, whatItDoes, type Doing, type JobInfo, type SimPrinter } from './printers';
 import { offMiddle, VIEWS, viewsOf, type View } from './views';
 import { Ui, type Look } from '../ui/ui';
 import { Sound } from '../sound/sound';
@@ -338,7 +338,7 @@ export async function start(onProgress: (text: string) => void = () => {}) {
     sayParts();
     if (fitted) void picture(fitted).catch(noPicture);
   };
-  const noPicture = (e: unknown) => { console.error(e); ui.say(e instanceof NoModels && picturedOf !== which ? `SIM ${which.id} has no 3D models on this PC yet, so this is still SIM ${picturedOf.id}. To make them: .\\get-models.cmd ${which.id}` : `The picture couldn't change: ${e instanceof Error ? e.message : e}`); };
+  const noPicture = (e: unknown) => { console.error(e); ui.say(e instanceof NoModels && picturedOf !== which ? `SIM ${which.id} has no 3D models on this PC yet, so this is still SIM ${picturedOf.id}. To make them: ${modelsCommand(which.id)}` : `The picture couldn't change: ${e instanceof Error ? e.message : e}`); };
   const loadBuilds = (p: SimPrinter) => {
     builds = null;
     void Builds.load(p.id).catch((e) => { console.warn('No parts catalog:', e); return null; }).then((b) => { if (p === which) { builds = b; followParts(); } });

@@ -73,7 +73,8 @@ COPY --from=build /opt/klipper /opt/klipper
 COPY --from=build /opt/klippy-env /opt/klippy-env
 COPY --from=build /opt/moonraker /opt/moonraker
 COPY --from=build /opt/moonraker-env /opt/moonraker-env
-COPY host/entrypoint.sh host/batch.sh /usr/local/bin/
+# Git on Windows doesn't record that a script can be run, and Docker on Linux goes by that
+COPY --chmod=755 host/entrypoint.sh host/batch.sh /usr/local/bin/
 ENV HOME=/home/dw PYTHONUNBUFFERED=1
 WORKDIR /home/dw
 ENTRYPOINT ["entrypoint.sh"]
@@ -172,7 +173,11 @@ ENTRYPOINT ["python3", "-u", "/srv/run.py"]
 FROM node:24-bookworm-slim AS page
 WORKDIR /w/web
 COPY web/package.json web/package-lock.json ./
-RUN npm ci --no-audit --no-fund
+# When the download of a platform's own package fails, npm leaves it out and says that all went well. So load
+# them here: otherwise Docker keeps the broken install, and every later build fails too
+RUN for try in 1 2 3; do npm ci --no-audit --no-fund \
+      && node --input-type=module -e "import 'rolldown'; import 'lightningcss'" && npx tsc --version && exit 0; \
+    done; exit 1
 COPY web ./
 # `--mode server`: everything at the page's own address (src/app/printers.ts)
 RUN npx tsc --noEmit && npx vite build --mode server --outDir /page
@@ -210,7 +215,7 @@ RUN node --version && rm -rf /opt/moonraker /opt/moonraker-env
 COPY --from=simd /out /opt/simd
 COPY --from=firmware /out /srv/firmware/out
 COPY firmware/quicklook /srv/firmware/quicklook
-COPY host/batch.sh /srv/firmware/quicklook/
+COPY --chmod=755 host/batch.sh /srv/firmware/quicklook/
 COPY web/server /srv/web/server
 COPY --from=prepared /w/printers /srv/printers
 COPY --from=prepared /prepared /srv/prepared

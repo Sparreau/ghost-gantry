@@ -64,7 +64,8 @@ COPY --from=build /opt/klipper /opt/klipper
 COPY --from=build /opt/klippy-env /opt/klippy-env
 COPY --from=build /opt/moonraker /opt/moonraker
 COPY --from=build /opt/moonraker-env /opt/moonraker-env
-COPY entrypoint.sh batch.sh /usr/local/bin/
+# Git on Windows doesn't record that a script can be run, and Docker on Linux goes by that
+COPY --chmod=755 entrypoint.sh batch.sh /usr/local/bin/
 ENV HOME=/home/dw PYTHONUNBUFFERED=1
 WORKDIR /home/dw
 ENTRYPOINT ["entrypoint.sh"]

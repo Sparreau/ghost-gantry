@@ -49,6 +49,10 @@ export const startCommand = (p: SimPrinter): string | (() => Promise<void>) => I
   if (!r.ok) throw new Error((await r.json().catch(() => null))?.error?.message ?? `The app answered ${r.status}`);
 } : `uv run --no-project python host/workshop.py start ${p.id}`;
 
+/** What makes a printer's 3D models, in the project folder: get-models.cmd is for Windows only. */
+export const modelsCommand = (id: string, windows = /Windows/.test(navigator.userAgent)): string => windows ? `.\\get-models.cmd ${id}`
+  : `docker compose build models && docker compose run --rm models ${id}`;
+
 /** Making a quick look of the largest file takes about this much for a while: the file and Klipper's moves. */
 const ROOM = 2e9;
 /** In the app, whether its disk is too full to go on. */
