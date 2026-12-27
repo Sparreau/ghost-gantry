@@ -25,6 +25,14 @@ mkdir -p local
   for p in $(printers); do printf '  %s:\n  %s-state:\n' "$p" "$p"; done
 } > local/printers.yaml
 if [ "${1:-}" = --list ]; then exit; fi
+# Docker Desktop brings Compose and Buildx. A Linux distribution's Docker often leaves them out
+missing() { echo "$1" >&2; exit 1; }
+command -v docker >/dev/null || missing "This needs Docker. See \"Linux and macOS\" in README.md."
+docker compose version >/dev/null 2>&1 || missing "Docker's Compose plugin is missing. On Ubuntu: sudo apt install docker-compose-v2"
+docker buildx version >/dev/null 2>&1 || missing "Docker's Buildx plugin is missing. On Ubuntu: sudo apt install docker-buildx"
+docker info >/dev/null 2>&1 || missing "Docker isn't running, or your user may not use it. \"docker info\" says which."
+# Docker on Linux would make these itself, but as root
+mkdir -p local/models local/catalog
 # Without this, Docker calls an image new each time, and starts the printers again: that ends a print
 export BUILDX_NO_DEFAULT_ATTESTATIONS=1
 docker compose -f compose.yaml -f local/printers.yaml up -d --build --wait --remove-orphans

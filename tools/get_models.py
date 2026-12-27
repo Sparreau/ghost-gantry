@@ -85,10 +85,11 @@ def main() -> None:
             raise SystemExit(f"tools/cad/step2glb.py didn't make {name}")
         print(f"{name}: {time.monotonic() - started:.0f} s")
     run("uv", "run", "python", "workshop.py", "--all", "--quiet", cwd=ROOT / "tools" / "catalog")
-    print("\nDone. Reload the page, or run start.cmd.")
+    print("\nDone. Reload the page, or start Ghost Gantry.")
     for name in names():
         if any(not (LOCAL / "models" / m["file"]).exists() for m in Printer.load(name).models):
-            print(f"The models of SIM {name}: .\\get-models.cmd {name}")
+            print(f"The models of SIM {name}: .\\get-models.cmd {name}"
+                  f" (Linux and macOS: docker compose run --rm models {name})")
 
 
 if __name__ == "__main__":

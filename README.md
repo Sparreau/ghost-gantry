@@ -60,9 +60,9 @@ So you can try a `printer.cfg`, a macro or a whole print, and see what happens, 
 
 | | |
 |---|---|
-| [Docker Desktop](https://www.docker.com/products/docker-desktop) | Running, with about 15 GB of free disk. It's the only thing to install |
-| Windows 10 or 11 | Only tried on Windows 11. Everything runs in Docker, so Linux and macOS may work with the commands [below](#linux-and-macos), but nobody has tried |
-| Chrome or Edge, and a graphics card | The page needs WebGPU. It was built on an RTX 4070; smaller cards can choose a lower quality |
+| [Docker Desktop](https://www.docker.com/products/docker-desktop), or Docker Engine on Linux | Running, with about 15 GB of free disk. It's the only thing to install |
+| Windows 10 or 11, or Linux | Tried on Windows 11 and Ubuntu 26.10. Linux has its own commands, [below](#linux-and-macos). macOS may work with them too, but nobody has tried |
+| Chrome or Edge, and a graphics card | The page needs WebGPU. It was built on an RTX 4070, and also tried on an Intel Arc A770; smaller cards can choose a lower quality |
 
 ## Start
 
@@ -106,13 +106,30 @@ nothing: choose it on the page and click **Start**. For its models, run this in 
 
 ### Linux and macOS
 
-Nobody has tried these yet. In a terminal, in the project's folder:
+Nobody has tried macOS yet. On Linux, Docker Engine is enough, but it needs its Compose and Buildx plugins, which many
+distributions package separately. On Ubuntu, with Ubuntu's own Docker:
+
+```
+sudo apt install docker.io docker-compose-v2 docker-buildx
+```
+
+Your user has to be allowed to use Docker. If `docker info` says "permission denied", run `sudo usermod -aG docker $USER`,
+then log out and in again. That gives your user as much power over this PC as root has.
+
+Then, in a terminal, in the project's folder:
 
 ```
 sh start.sh                                 # start, then open http://127.0.0.1:28000
-docker compose build models && docker compose run --rm models
+docker compose build models && docker compose run --rm models    # the 3D models, as get-models.cmd does
 docker compose down --remove-orphans        # stop
 ```
+
+Wherever this page says `start.cmd`, run `sh start.sh`. For another printer's models, put its name at the end:
+`docker compose run --rm models ten-color`. On Linux, the CAD and models in `local/` belong to root, so deleting them
+takes `sudo`.
+
+While the models are made, Docker may warn of "orphan containers". Those are the printers: ignore it, as the flag it
+suggests would remove them.
 
 ## Your own config
 
@@ -141,6 +158,8 @@ other folder in a file called `.env` in this project's folder:
 ```
 DW_CONFIGS=C:/my-configs
 ```
+
+On Linux and macOS, that's a path such as `/home/me/my-configs`.
 
 `my-voron` then gets the `.cfg` files in `C:/my-configs/my-voron/config/`. They're only read, never changed. A printer
 with a `config/` of its own uses that one. Git ignores `.env`, so it stays on this PC.
