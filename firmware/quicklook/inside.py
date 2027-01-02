@@ -19,7 +19,7 @@ import threading
 from pathlib import Path
 from typing import BinaryIO
 
-from shared import clean_name, dictionary_args, look_command, machine_sha256, ready_config, write_index
+from shared import result_name, clean_name, dictionary_args, look_command, machine_sha256, ready_config, write_index
 
 RESULTS = Path("/files/quicklook")
 SCRATCH = Path("/scratch")  # uploads, and over 1 GB more for a large file
@@ -42,6 +42,7 @@ def make(printer: str, gcode: Path) -> tuple[str, dict | None]:
         sha256 = sha256_of(f)
     name = clean_name(gcode.name, sha256)
     out = RESULTS / printer
+    name = result_name(out, name)
     out.mkdir(parents=True, exist_ok=True)
 
     shutil.rmtree(WORK, ignore_errors=True)

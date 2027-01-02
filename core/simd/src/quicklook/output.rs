@@ -72,8 +72,8 @@ impl Output {
         self.put(2, &r.at[3].to_le_bytes())?;
         self.put(3, &r.file.to_le_bytes())?;
         self.put(4, &r.beads.to_le_bytes())?;
-        for i in 0..3 {
-            self.put(5 + i, &(r.at[i] as f32).to_le_bytes())?;
+        for (i, &coordinate) in r.at[..3].iter().enumerate() {
+            self.put(5 + i, &(coordinate as f32).to_le_bytes())?;
         }
         Ok(())
     }

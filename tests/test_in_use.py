@@ -70,7 +70,9 @@ def stack(monkeypatch):
     (HERE, "paused", "is paused while printing cube.gcode"),
     (HERE, "slow", "is too busy to say whether it's printing"),
     (ELSEWHERE, "standby", "is running"),
-    (ELSEWHERE, "gone", "is running"),
+    (ELSEWHERE, "gone", "is unable to confirm whether it's printing"),
+    (HERE, "gone", "is unable to confirm whether it's printing"),
+    (HERE, "unknown", "is unable to confirm whether it's printing"),
     (ELSEWHERE, "printing", "is printing cube.gcode"),
 ])  # fmt: skip
 def test_up_refuses_and_says_what_is_running(stack, folder, state, says):
@@ -85,7 +87,7 @@ def test_up_refuses_and_says_what_is_running(stack, folder, state, says):
 
 @pytest.mark.parametrize("folder, state, klipper", [
     (None, "gone", ""), (HERE, "standby", "ready"), (HERE, "complete", "ready"),
-    (HERE, "gone", ""), (HERE, "printing", "shutdown"),
+    (HERE, "printing", "shutdown"),
 ])  # fmt: skip
 def test_up_goes_ahead_when_nothing_is_lost(stack, folder, state, klipper):
     s = stack(folder, state, klipper)
@@ -147,7 +149,7 @@ def test_run_test_leaves_a_busy_printer_alone(stack, monkeypatch, capsys):
 
 
 def test_a_slow_answer_is_told_from_none():
-    """Nothing listening means nothing to lose; silence doesn't."""
+    """A timeout and a refused connection both leave the job unconfirmed."""
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         s.listen()

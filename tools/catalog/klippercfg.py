@@ -54,7 +54,9 @@ def _strip(line: str) -> str:
     return re.split(r"[#;]", line, maxsplit=1)[0].rstrip()
 
 
-def _parse(name: str, folder: Path, cfg: Config) -> None:
+def _parse(name: str, folder: Path, cfg: Config, parents: tuple[str, ...] = ()) -> None:
+    if name in parents:
+        raise ValueError(f"Recursive Klipper include: {' -> '.join((*parents, name))}")
     lines = (folder / name).read_text(encoding="utf-8").splitlines()
     cfg.files[name] = lines
     section: Section | None = None
@@ -70,9 +72,13 @@ def _parse(name: str, folder: Path, cfg: Config) -> None:
             option = None
             if title.startswith("include "):
                 section = None
-                for path in sorted(folder.glob(title[8:].strip())):
-                    if path.name not in cfg.files:
-                        _parse(path.name, folder, cfg)
+                pattern = title[8:].strip()
+                if Path(pattern).is_absolute():
+                    raise ValueError(f"Include outside the config folder: {pattern}")
+                matches = sorted((folder / name).parent.glob(pattern))
+                for path in matches:
+                    relative = path.resolve().relative_to(folder.resolve()).as_posix()
+                    _parse(relative, folder, cfg, (*parents, name))
                 continue
             section = cfg.sections.setdefault(title, Section(title, name, n, n))
             continue

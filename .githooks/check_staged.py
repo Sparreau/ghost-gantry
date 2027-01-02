@@ -25,7 +25,7 @@ ROOT = Path(
 
 # Per project: file types that must never be committed. CAD and the 3D
 # models made from it have licenses of their own.
-BLOCKED_SUFFIXES = {".gcode", ".bgcode", ".mkv", ".img", ".step", ".stp", ".stl", ".3mf"}
+BLOCKED_SUFFIXES = {".gcode", ".bgcode", ".gco", ".g", ".log", ".glb", ".mkv", ".img", ".step", ".stp", ".stl", ".3mf"}
 # Per project: tracked files allowed over MAX_BYTES (lock files, generated specs).
 SIZE_OK: set[str] = {
     f"web/public/room/{name}"
@@ -97,7 +97,7 @@ def staged_sizes(paths: list[str]) -> dict[str, int]:
 def file_problems(path: str, size: int) -> list[str]:
     name = Path(path).name.lower()
     suffix = Path(path).suffix.lower()
-    if suffix in BLOCKED_SUFFIXES:
+    if suffix in BLOCKED_SUFFIXES and path not in SIZE_OK:
         return [f"{path}: a {suffix} file; this project never commits those"]
     if name in SECRET_NAMES or name.endswith("-secrets.json"):
         return [f"{path}: a secrets file"]

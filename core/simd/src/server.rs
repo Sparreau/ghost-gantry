@@ -23,9 +23,9 @@ const BEAD_MAGIC: u32 = 0x4441_4542; // "BEAD"
 const BEADS_PER_MESSAGE: usize = 32_000;
 /// Left out of a frame when they're as they were in the one before. `mixes` and `changer` come from
 /// machines with a filament changer.
-const ONLY_CHANGES: [&str; 14] = [
+const ONLY_CHANGES: [&str; 15] = [
     "temps", "targets", "fans", "leds", "displays", "tools", "print", "plate", "mixes", "changer",
-    "pace", "faults", "drivers", "tones",
+    "simulation", "pace", "faults", "drivers", "tones",
 ];
 
 pub fn serve(listener: TcpListener, hub: Arc<Hub>, commands: Sender<Command>) {
@@ -172,7 +172,8 @@ impl Page {
     }
 
     fn carry_out(&self, message: Value) -> Answer {
-        if message["do"] == "stop" {
+        if message["do"] == "stop"
+            && !self.hub.after(None).last().is_some_and(|m| m.simulation["paused"] == true) {
             let klipper = self.hub.moonraker.as_ref();
             klipper.ok_or("The simulator isn't connected to Klipper.")?.emergency_stop()?;
             return Ok(Map::new());
@@ -196,7 +197,7 @@ impl Page {
     fn send_news(&mut self) -> Result<(), Error> {
         let news = self.hub.after(self.sent);
         let Some(newest) = news.last() else { return Ok(()) };
-        if newest.t() < self.next {
+        if newest.t() < self.next && newest.simulation["paused"] != true {
             return Ok(());
         }
         // Beads first, so a page always has every bead that a frame counts

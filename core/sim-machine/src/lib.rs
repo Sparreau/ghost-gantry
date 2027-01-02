@@ -6,6 +6,7 @@ mod beads;
 mod bed;
 mod changer;
 mod color;
+mod collision;
 pub mod config;
 mod filament;
 mod hands;
@@ -546,6 +547,9 @@ impl Machine {
             tool,
         };
         self.layers.tick([x, y, spot.z], flow, DT, &self.bed);
+        if let Some(event) = self.layers.contacts.event.take() {
+            self.report(now, event);
+        }
 
         if self.snag.is_some() {
             self.struggle(now, asked);

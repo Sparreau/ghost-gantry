@@ -78,7 +78,28 @@ publish, and not all of them allow others to pass it on. Double-click **`get-mod
 download (about 390 MB), from whom and under which license, asks you, and makes the models. That takes about 30 minutes
 after the download. Then reload the page.
 
-Everything else works without the models: Mainsail, printing and quick looks.
+Without the models or WebGPU, the page still lets you choose and start a simulator, open Mainsail to
+print, change simulation settings and make a quick look. To view the print in 3D you need both.
+
+### Run faster and check for collisions
+
+Use **Simulation speed** on the printer panel to run at 1×, 2×, 4×, 8×, 12× or 16×. The adjacent
+number shows the speed the PC achieved over the last three seconds. It can be lower on demanding
+prints. This changes simulated time for everyone watching this printer. Playback controls on the
+bottom bar still let you rewind and watch in slow motion independently.
+
+**On collision** applies to the live simulator, including when the page is closed.
+
+- **Warn** (default) shows the latest incident and keeps going. In the 3D view, choose **Inspect**
+  to replay the contact while it is still in history.
+- **Pause** freezes the simulator at the next frame. Choose **Resume simulation** to continue.
+  The print stays paused across browser reloads.
+- **Fail** requests an emergency stop from simulated Klipper. Restart Klipper before printing again.
+
+Checks cover strikes against the bed or frame, approximate toolhead clearance above deposited plastic,
+and sustained extrusion over an existing line at the same height. The head dimensions are estimates.
+Intentional overlap can trigger alerts, and small contacts can be missed. A quick look records problems
+without stopping. The settings reset when the simulator process restarts.
 
 **`stop.cmd`** stops it all. Your G-code files and quick looks are kept.
 

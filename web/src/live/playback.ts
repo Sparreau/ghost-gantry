@@ -32,6 +32,14 @@ export class Playback {
   private readonly history: () => Past | null;
   /** This PC's clock less the simulator's, for the frames that arrived quickest. */
   private offset = NaN;
+  private rate = 1;
+
+  /** Real seconds to machine seconds. Replay has its own independent rate. */
+  setRate(rate: number): void {
+    if (rate === this.rate || !(rate > 0 && Number.isFinite(rate))) return;
+    this.rate = rate;
+    this.offset = NaN; this.late = 0; this.lastFrame = -Infinity;
+  }
   private interval = 1 / 60;
   private late = 0;
   private lastFrame = -Infinity;
@@ -43,6 +51,7 @@ export class Playback {
 
   /** Another simulator run: forget its clock. */
   reset(): void {
+    this.rate = 1;
     this.offset = NaN; this.late = 0; this.lastFrame = this.lastArrival = -Infinity; this.started = false;
     this.mode = 'live'; this.playing = true; this.speed = 1;
   }
@@ -50,7 +59,7 @@ export class Playback {
   /** A frame for simulated time `t` arrived now. `now` is this PC's clock in seconds. */
   arrived(t: number, now: number): void {
     if (!(t > this.lastFrame)) return;
-    const o = now - t;
+    const o = now * this.rate - t;
     if (this.lastFrame > -Infinity) {
       const gap = t - this.lastFrame;
       if (gap < 1) this.interval += (gap - this.interval) * 0.1;
@@ -79,18 +88,19 @@ export class Playback {
     if (this.mode === 'live') {
       // Caught up with what was missed, but no frame has come as it happened yet, so there's no clock to go by.
       if (Number.isNaN(this.offset)) { this.t = h.newest; this.step = 0; return this.t; }
-      let goal = now - this.offset - this.delay;
+      const realStep = dt * this.rate;
+      let goal = now * this.rate - this.offset - this.delay;
       if (goal > h.newest + 0.25) {
         // Frames stopped: the simulator paused. When they start again its clock is behind by the
         // length of the pause, so line up afresh.
-        this.offset = now - h.newest; this.late = 0;
+        this.offset = now * this.rate - h.newest; this.late = 0;
         goal = h.newest;
       }
-      const error = goal - (this.t + dt);
+      const error = goal - (this.t + realStep);
       if (!this.started || Math.abs(error) > 0.5) { this.t = goal; this.started = true; }
-      else this.t += dt * Math.min(1.1, Math.max(0.9, 1 + error * 3)); // too small a change to see
+      else this.t += realStep * Math.min(1.1, Math.max(0.9, 1 + error * 3)); // too small a change to see
       this.t = Math.min(this.t, h.newest);
-      if (this.t < before && before - this.t < 0.5) this.t = before; // live never runs backward
+      if (this.t < before && before <= h.newest) this.t = before; // live never runs backward
     } else {
       if (this.playing) this.t += dt * this.speed;
       if (this.t >= h.newest) {

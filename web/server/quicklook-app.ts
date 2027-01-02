@@ -8,7 +8,8 @@ import { quickLook } from './quicklook.ts';
 const inside = '/srv/firmware/quicklook/inside.py';
 const printers = (JSON.parse(readFileSync('/srv/prepared/printers.json', 'utf8')) as { id: string }[]).map((p) => p.id);
 // One that was under way when the app stopped won't be finished. This also empties /scratch.
-spawnSync('python3', [inside, '--clean', ...printers], { stdio: 'inherit' });
+const cleanup = spawnSync('python3', [inside, '--clean', ...printers], { stdio: 'inherit' });
+if (cleanup.status !== 0) throw cleanup.error ?? new Error("Quick Look startup cleanup failed");
 const quick = quickLook({ root: '/srv', local: '/files', uploads: '/scratch/uploads', printers, allowed: () => true, command: (printer, file) => ['python3', [inside, printer, file]] });
 const server = createServer((req, res) => {
   if (req.url === '/health') { res.end('ok'); return; }

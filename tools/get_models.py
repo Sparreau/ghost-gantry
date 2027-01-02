@@ -12,6 +12,8 @@ which git ignores.
 """
 
 import argparse
+import json
+import struct
 import subprocess
 import sys
 import time
@@ -45,6 +47,18 @@ def run(*command: str, cwd: Path = ROOT) -> None:
         raise SystemExit(f"This failed: {' '.join(command)}")
 
 
+def complete(path: Path) -> bool:
+    try:
+        with path.open("rb") as f:
+            magic, version, size, n, kind = struct.unpack("<4sIII4s", f.read(20))
+            if (magic, version, size, kind) != (b"glTF", 2, path.stat().st_size, b"JSON") or n > size - 20:
+                return False
+            doc = json.loads(f.read(n))
+            return isinstance(doc, dict) and bool(doc.get("nodes"))
+    except (OSError, ValueError, struct.error):
+        return False
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("printer", nargs="?", choices=names(), default=DEFAULT)
@@ -73,7 +87,7 @@ def main() -> None:
     if ids := sorted(needed - own.keys()):
         run("uv", "run", "python", "fetch.py", *ids, cwd=ROOT / "tools" / "catalog")
     for number, (name, assembly, frame) in enumerate(models, 1):
-        if (LOCAL / "models" / name).exists():
+        if complete(LOCAL / "models" / name):
             print(f"{name} is already here")
             continue
         started = time.monotonic()
@@ -81,13 +95,13 @@ def main() -> None:
         extra = ("--frame", f"catalog/{frame}") if frame else ()
         run("uv", "run", "--project", "tools/cad", "python", "-I", "tools/cad/step2glb.py",
             "--assembly", f"catalog/{assembly}", *extra)  # fmt: skip
-        if not (LOCAL / "models" / name).exists():
+        if not complete(LOCAL / "models" / name):
             raise SystemExit(f"tools/cad/step2glb.py didn't make {name}")
         print(f"{name}: {time.monotonic() - started:.0f} s")
     run("uv", "run", "python", "workshop.py", "--all", "--quiet", cwd=ROOT / "tools" / "catalog")
     print("\nDone. Reload the page, or start Ghost Gantry.")
     for name in names():
-        if any(not (LOCAL / "models" / m["file"]).exists() for m in Printer.load(name).models):
+        if any(not complete(LOCAL / "models" / m["file"]) for m in Printer.load(name).models):
             print(f"The models of SIM {name}: .\\get-models.cmd {name}"
                   f" (Linux and macOS: docker compose run --rm models {name})")
 

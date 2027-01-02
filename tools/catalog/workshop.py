@@ -250,7 +250,9 @@ def main() -> None:
     args = ap.parse_args()
     cat = catalog.load()
     if args.all:
-        files = sorted([*paths.PRINTERS.glob("*/parts.toml"), *paths.PRINTERS.glob("*/what-if/*.toml")])
+        files = sorted(path for name in paths.printers.names()
+                       for pattern in ("parts.toml", "what-if/*.toml")
+                       for path in paths.printers.folder(name).glob(pattern))
         if args.samples:
             files += sorted([paths.MODDED / "parts.toml", *paths.MODDED.glob("what-if/*.toml")])
     elif args.printer:

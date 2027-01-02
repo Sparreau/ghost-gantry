@@ -7,7 +7,7 @@ use std::io::{Read, Write};
 use std::net::{SocketAddr, TcpStream};
 use std::sync::mpsc::{channel, Receiver};
 use std::sync::{Arc, Mutex};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 const EVERY: Duration = Duration::from_millis(250);
 const TIMEOUT: Duration = Duration::from_secs(5);
@@ -18,9 +18,20 @@ pub struct Klipper {
     pub print: Option<Value>,
     /// `printer.cfg` as Klipper read it: sections of options, all text. None until it's ready.
     pub settings: Option<Arc<Value>>,
+    /// Start of the status request. A stalled poll mustn't grant permission to change parts.
+    checked: Option<Instant>,
 }
 
 impl Klipper {
+    pub fn confirmed_idle(&self) -> bool {
+        self.settings.is_some()
+            && self.checked.is_some_and(|t| t.elapsed() <= EVERY * 4) // GUESS: allow three missed polls
+            && matches!(
+                self.print.as_ref().and_then(|p| p["state"].as_str()),
+                Some("standby" | "complete" | "cancelled" | "error")
+            )
+    }
+
     /// Also while a print is paused.
     pub fn is_printing(&self) -> bool {
         let state = self.print.as_ref().and_then(|p| p["state"].as_str());
@@ -61,6 +72,7 @@ impl Moonraker {
             let mut follower = Follower::new();
             loop {
                 // Nobody answers until Moonraker and Klipper have started
+                let checked = Instant::now();
                 let answer = request(address, "GET", &path).unwrap_or_default();
                 let status = &answer["result"]["status"];
                 // Klipper reads its config once each time it starts
@@ -71,6 +83,7 @@ impl Moonraker {
                 }
                 let mut klipper =
                     if status.is_object() { read(status, &heaters) } else { Klipper::default() };
+                klipper.checked = Some(checked);
                 klipper.settings = settings.clone();
                 *latest.lock().unwrap() = Arc::new(klipper);
                 // The other end only goes away when the program ends
@@ -151,7 +164,7 @@ fn read(status: &Value, heaters: &[String]) -> Klipper {
         })
     };
     let targets = heaters.iter().filter_map(target).collect();
-    Klipper { targets, print: Some(print), settings: None }
+    Klipper { targets, print: Some(print), settings: None, checked: None }
 }
 
 fn request(address: SocketAddr, method: &str, path: &str) -> Result<Value, String> {
@@ -213,6 +226,23 @@ mod tests {
         assert!(!read(&down, &[]).is_printing());
         let print = read(&down, &[]).print.unwrap();
         assert_eq!(print, json!({"state": "shutdown", "message": "why"}));
+    }
+
+    #[test]
+    fn disruptive_changes_require_a_recent_idle_answer() {
+        let mut k = Klipper {
+            settings: Some(Arc::new(json!({}))),
+            checked: Some(Instant::now()),
+            ..Klipper::default()
+        };
+        assert!(!k.confirmed_idle());
+        k.print = Some(json!({"state": "paused"}));
+        assert!(!k.confirmed_idle());
+        k.print = Some(json!({"state": "standby"}));
+        assert!(k.confirmed_idle());
+        k.checked = Some(Instant::now() - EVERY * 8);
+        assert!(!k.confirmed_idle());
+        assert!(!Klipper::default().confirmed_idle());
     }
 
     /// A stand-in for Moonraker that gives each of these answers once.

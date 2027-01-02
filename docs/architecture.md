@@ -56,9 +56,10 @@ serial ports and CAN buses. Neither needs extra rights, or CAN support in Linux'
   board or device has the earliest next event. No sleeping, no locks held across the baton.
 - A board's tick count is computed from `Ns` and its clock speed (180 MHz F446, 64 MHz G0B1).
   Reading the clock inside a busy-wait advances that board by a small step so loops end.
-- Simulated time follows real time. If the program or Klipper stalls, simulated time pauses, makes
-  up for at most 250 ms by running faster, then continues at normal speed; it never jumps ahead.
-  Falling behind is measured and reported.
+- Simulated time follows real time at the requested rate (1× by default). If the program or Klipper
+  stalls, simulated time pauses, makes up for at most 250 ms by running faster, then continues at
+  the requested rate. A live rate change or a resume reanchors the wall clock at the current
+  simulated instant, so time spent inspecting a collision never becomes work to catch up on.
 - Pin changes and steps are stamped with the time the firmware scheduled them for, not the time
   the PC got round to it.
 - Inputs are pulled: when firmware reads a pin or ADC at time `t`, the machine is asked for its
@@ -274,6 +275,10 @@ reads, and lists every mismatch.
   `off_color_mm3` (how much came out off color) and `trouble` (a sentence, or null).
 - `parts`, if `controls` has `swap_part`: the slots whose part isn't the real printer's,
   `{"extruder": "orbiter-2", "sensor-before": null}`. `null`: nothing there now. `{}`: as it really is.
+- `simulation`, when listed in `controls`, holds the requested `rate`, collision `mode`, `paused`
+  and the latest `incident` on this plate, or `null`. An incident carries its `id`, `t` in simulated
+  seconds, `action`, `text`, `plate` and machine `event`. A contact includes the bead number and
+  `xyz_um` of the nozzle, in micrometres.
 - `pace`, optional: simulated seconds per real second over the last 3 s, two decimals. When the PC can't
   keep up it falls under 1, and the page says "Running at 0.6×". Missing means 1.
 - `faults`, if `controls` has `fault`: what can be broken on this printer,
@@ -282,7 +287,7 @@ reads, and lists every mismatch.
   "microsteps": 32, "trouble": null}}`. Amps RMS as its registers are set; `trouble` is a sentence.
 - `tones`, only if the build has a beeper: what each plays, in hertz, or 0: `{"beeper": 1760.0}`. A beep
   shorter than the time between two frames can be missed.
-- `temps`, `targets`, `fans`, `leds`, `displays`, `tones`, `tools`, `mixes`, `changer`, `parts`, `pace`,
+- `temps`, `targets`, `fans`, `leds`, `displays`, `tones`, `tools`, `mixes`, `changer`, `parts`, `simulation`, `pace`,
   `faults`, `drivers`, `print` and `plate` may be left out when they haven't changed since the last frame on this
   connection. The first frame has everything.
 - `track`, optional but wanted: positions between frames, for smooth slow motion. At 300 mm/s and
@@ -322,7 +327,7 @@ has to notice.
 Commands: `stop` (the emergency stop button), `load_filament` (`tool`, `material`, `color` "#rrggbb",
 `diameter`), `unload_filament` (`tool`), `swap_part` (`slot`, `part`), `change_plate` (`plate_type`),
 `clear_bed`, `device` (`name`, `command`: passed to that device's `control`, such as the display's knob),
-`fault` (`name`, `on`). A command that would be unsafe or impossible is refused with a reason a
+`fault` (`name`, `on`) and `simulation` (below). A command that would be unsafe or impossible is refused with a reason a
 person can read.
 
 `swap_part`: `slot` is an `id` in the printer's `parts.toml`, `part` an id in `catalog/parts/`. The slot
@@ -332,7 +337,18 @@ Klipper has that don't match the new parts: `{"section": "extruder", "option": "
 "action": "set", "now": "46.9", "needs": "4.69", "why": "...", "known": "published"}`. `option` is
 `null` for a whole section, `action` and `known` are as in the catalog, and `now`, `needs` and `known`
 may be `null`. `notes` names the values that are guesses or missing. The simulator doesn't change Klipper's
-config.
+config. When Moonraker is configured, swaps require a recent idle status and a loaded
+configuration. A failed or stalled poll cannot authorize a swap.
+
+**Live controls** apply to the whole running simulator. Send one change at a time, for example
+`{"do":"simulation","id":1,"rate":8}` (1 to 16) or `{"do":"simulation","id":2,"mode":"pause"}`.
+The default `warn` records the collision and continues. With `pause` the scheduler stops after
+the current 16 ms frame, including the shared host clock. The server still handles page connections.
+The only commands available then are emergency stop and `{"do":"simulation","id":3,"resume":7}`,
+where 7 is the example incident ID. A stale ID cannot release a later pause. With `fail` the simulator
+asks Moonraker to stop Klipper, advancing the clock while it handles shutdown. If no host is configured
+or the request fails, the simulator exits with an error. Quick looks collect events without applying
+a live policy. See [contact geometry](../core/sim-machine/README.md#contacts).
 
 **Replay is the page's job.** The page keeps the last few minutes itself, and pauses, slows and
 rewinds its own copy; the simulator never stops for it.
@@ -366,6 +382,9 @@ neither is the print's config. `core/simd/src/line_types.rs` works it out:
   against its G-code, by place alone.
 
 ## Quick look (`local/quicklook/<printer>/<name>.dwql`)
+
+Repeated file names get numbered suffixes so earlier results survive. Rebuilding the index skips
+damaged headers and logs their file names.
 
 A whole print in minutes, to scrub through before printing it. `firmware/quicklook/quicklook.py` makes
 it: Klipper's batch mode works out every step, and `simd quicklook` drives the same machine model
@@ -441,8 +460,8 @@ speeds are the same for either. It has no fans, lights, displays or bed temperat
 |---|---|
 | `GET /local/...`, `GET /catalog/...` | Files, whole or one range of bytes (206; 416 if it can't be had). Nothing outside the allowed folders, links included |
 | `POST /quicklook/start?printer=<name>` | Makes one from the G-code in the body, up to 1 GB; `X-File-Name` is its name. 409 if the page is already making one |
-| `GET /quicklook/job` | The last one asked for: `printer`, `file`, `stage`, `name` once it can be opened, `text` if it failed |
-| `POST /quicklook/cancel` | Stops it. Its containers, volume, upload and half-made folder go |
+| `GET /quicklook/job?id=<id>` | The job accepted by `start`, with its `id`, `printer`, `file`, `stage`, `name` when available and `text` on failure. Omit `id` for the most recent job |
+| `POST /quicklook/cancel?id=<id>` | Stops the active job only if the ID matches. A stale or missing ID returns 409 |
 | `GET /quicklook/older?printer=&name=` | A sentence if that printer's config, or its description, has changed since it was made |
 
 It runs `quicklook.py` through `web/server/quicklook_run.py`, which prints `making <name>` when the work starts and
@@ -520,7 +539,7 @@ with its filament as far as the tip has come (`tubes`, written by `emu/make_lane
   (`src/app/batches.ts`): `uv` and `uv1.x` hold the print position, `color.xyz` the smooth normal,
   `uv1.y` and `color.w` a packed color and finish. Read or write them only through `src/materials/`. The
   table in `src/model/voron.ts` turns material and part names into finishes.
-- **The room is baked** with Blender into `public/room/` (LFS), one light map per lamp, so lamp color
+- **The room is baked** with Blender into `public/room/` (regular Git files), one light map per lamp, so lamp color
   and brightness can change live. To rebuild: `node tools/room/fetch.mjs`, then the command at the
   top of `tools/room/build.py` (about 9 minutes; it holds the graphics card, so take `local/gpu.lock`).
   Its photographed textures and tools are Poly Haven's, CC0.

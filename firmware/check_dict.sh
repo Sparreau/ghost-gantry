@@ -17,5 +17,5 @@ MSYS_NO_PATHCONV=1 exec docker run --rm --name "gg-fw-check-$commit-$chip-$$" \
     cd /tmp/klipper && git -c advice.detachedHead=false checkout -q "$0"
     cp "/firmware/configs/$2.config" .config && make olddefconfig >/dev/null
     make -j6 >/tmp/make.log 2>&1 || { tail -20 /tmp/make.log; exit 1; }
-    python3 /firmware/compare_dict.py out/klipper.dict "/firmware/out/$0-$1.dict"
+    python3 /firmware/compare_dict.py out/klipper.dict "/firmware/out/$0-$2.dict"
   ' "$commit" "$chip" "$config"

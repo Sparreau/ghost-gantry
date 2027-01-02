@@ -46,6 +46,13 @@ impl Pace {
         Pace { speed, start: real_ns(), offset: 0, stats: PaceStats::default() }
     }
 
+    /// Anchor the new slope at the current virtual instant. Elapsed wall time, including
+    /// an inspection pause, must never be replayed at the new rate.
+    pub fn rebase(&mut self, now: Ns, speed: Speed) {
+        self.speed = speed;
+        self.offset = now as i64 - self.scaled(real_ns() - self.start);
+    }
+
     /// Everything up to simulated time `now` is done, and the next thing happens at `due`.
     /// Returns the time that everything may now run up to.
     pub fn allow(&mut self, now: Ns, due: Ns) -> Ns {

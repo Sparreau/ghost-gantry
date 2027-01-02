@@ -513,7 +513,7 @@ impl Parts {
             };
             *taken.entry((on.as_str(), free.place())).or_default() += 1;
         }
-        for (part, conflict, hit) in self.conflicts(build, "blocks") {
+        if let Some((part, conflict, hit)) = self.conflicts(build, "blocks").next() {
             return Err(format!("The {} doesn't work with the {}: {}", part.name, hit.name, conflict.why));
         }
         let boards = || build.iter().map(|p| self.part(p)).filter(|p| p.kind == "board");
@@ -596,8 +596,8 @@ impl Parts {
         if let (Some(new), Some(old)) = (of_kind(build, "extruder"), of_kind(&self.real, "extruder")) {
             let drive = |p: &Part| (p.text("extruder", "rotation_distance"), p.text("extruder", "gear_ratio"));
             // The same gears feed as they always did, whatever the case around them.
-            if new.id != old.id && (drive(&new) != drive(&old) || drive(&new).0.is_none()) {
-                let (Some(turn), gears) = drive(&new) else {
+            if new.id != old.id && (drive(new) != drive(old) || drive(new).0.is_none()) {
+                let (Some(turn), gears) = drive(new) else {
                     return Err(format!(
                         "The catalog doesn't say how far the {} feeds for a turn of its motor \
                          (rotation_distance), so the simulator can't run it.",

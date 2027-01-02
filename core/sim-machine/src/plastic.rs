@@ -301,6 +301,7 @@ pub struct Layers {
     cfg: BeadConfig,
     map: HeightMap,
     store: BeadStore,
+    pub(crate) contacts: crate::collision::Contacts,
     last: P3,
     /// Plastic out since the last sample.
     pending: f64,
@@ -372,6 +373,7 @@ impl Layers {
             cfg,
             map,
             store: BeadStore::new(),
+            contacts: Default::default(),
             last: start,
             pending: 0.0,
             section: 0.0,
@@ -440,6 +442,7 @@ impl Layers {
         self.section = 0.0;
         self.store.clear();
         self.map.clear();
+        self.contacts = Default::default();
         (self.travel, self.loose_end, self.slide) = (None, None, None);
         self.on_print = false;
         self.sagged.clear();
@@ -498,6 +501,7 @@ impl Layers {
             t.path += d;
         }
         self.still_s = 0.0;
+        self.contacts.sweep(&self.map, &self.store, self.last, p, d, self.pending / d > STRING_MM2);
         self.sample(p, d, bed);
         self.last = p;
     }
@@ -881,6 +885,7 @@ impl Layers {
                 [start[2], end[2]] = s.asked.map(f64::from);
             }
             let number = self.store.len() as u32;
+            self.contacts.add(&bead, number);
             self.map.paint(start, end, bead.width_um as f64 * 1e-3, number, self.layer);
         }
         self.store.push(bead);
@@ -1115,7 +1120,7 @@ impl Layers {
         self.begin_travel(top);
         self.map.paint(top, top, width, self.store.len() as u32, self.layer);
         self.total.in_beads += volume;
-        self.store.push(Bead {
+        let bead = Bead {
             start: single(top),
             end: single(top),
             width_um: thousandths(width, 1e3),
@@ -1123,7 +1128,9 @@ impl Layers {
             temp_c10: thousandths(self.temp_c, 10.0),
             tool: self.tool,
             kind: kind::PURGE,
-        });
+        };
+        self.contacts.add(&bead, self.store.len() as u32);
+        self.store.push(bead);
     }
 
     /// Ends the open bead: the nozzle has stopped.
@@ -1220,7 +1227,7 @@ mod tests {
             println!(
                 "{name}: {:.0} ns a bead without the effects ({few} beads), {:.0} with ({many})",
                 ns(plain, few),
-                ns(real, few),
+                ns(real, many),
             );
         }
     }

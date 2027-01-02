@@ -10,13 +10,14 @@ export const LOCAL = process.env.DW_LOCAL ?? join(resolve(here, git), '..', 'loc
 
 const STALE = 20 * 60_000;
 
-/** Whether nobody holds this lock anymore: the program that made it has ended, or it's 20 minutes old.
+/** Whether nobody holds this lock anymore: the owner exited, or an anonymous lock expired.
  * A lock written by hand has no process number, so only its age counts. */
 function leftBehind(file: string): boolean {
   try {
-    if (Date.now() - statSync(file).mtimeMs > STALE) return true;
+    const old = Date.now() - statSync(file).mtimeMs > STALE;
     const pid = Number(/ (\d+) \S+Z\n$/.exec(readFileSync(file, 'utf8'))?.[1]);
-    if (pid) process.kill(pid, 0);    // signal 0 only asks whether it's there
+    if (!pid) return old;
+    process.kill(pid, 0);    // signal 0 only asks whether it's there
     return false;
   } catch (e) {
     return (e as NodeJS.ErrnoException).code === 'ESRCH';
@@ -30,8 +31,12 @@ export async function gpuLock(who: string): Promise<() => void> {
   for (let told = false; ; ) {
     if (leftBehind(file)) rmSync(file, { force: true });
     try {
-      writeFileSync(file, `${who} ${process.pid} ${new Date().toISOString()}\n`, { flag: 'wx' });
-      return () => rmSync(file, { force: true });
+      const token = `${who} ${process.pid} ${new Date().toISOString()}\n`;
+      writeFileSync(file, token, { flag: 'wx' });
+      return () => {
+        try { if (readFileSync(file, 'utf8') === token) rmSync(file, { force: true }); }
+        catch (e) { if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e; }
+      };
     } catch (e) {
       if ((e as NodeJS.ErrnoException).code !== 'EEXIST') throw e;
     }

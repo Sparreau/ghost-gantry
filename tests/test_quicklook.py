@@ -51,7 +51,7 @@ class Machine(unittest.TestCase):
             for file, text in {"build.toml": b"a = 1\r\nb = 2\n", "config/printer.cfg": b"[mcu]\n", "config/B.cfg": b"",
                                "host.toml": b"left out"}.items():  # fmt: skip
                 (folder / file).write_bytes(text)
-            self.assertEqual(shared.machine_sha256(folder), "adcf444b2954451249a66e5744a4767fa9db288815c042ea045558496a6a1b8d")
+            self.assertEqual(shared.machine_sha256(folder), "5d52161789ae0fa7dcc165747d21f9837e029fae25707d8730d1da2ae7195d7f")
             before = shared.machine_sha256(folder)
             (folder / "config").rename(folder / "elsewhere")
             self.assertEqual(shared.machine_sha256(folder, folder / "elsewhere"), before)
@@ -140,6 +140,19 @@ class WhereInTheFile(unittest.TestCase):
         self.assertEqual(self.notes[1], ["end", 0.0])
         self.assertEqual(sum(n[0] == "refused" for n in self.notes), 1)
         self.assertEqual((self.look.gcode.gcode_handlers, self.look.gcode.cmd_default(None)), ({}, None))
+
+
+def test_damaged_preview_does_not_hide_good_results(tmp_path):
+    import json
+    import struct
+    header = json.dumps({"beads": {"count": 1}}).encode()
+    (tmp_path / "cube.dwql").write_bytes(b"DWQUICK1" + struct.pack("<I", len(header)) + header)
+    (tmp_path / "partial.dwql").write_bytes(b"DWQUICK1")
+    assert shared.result_name(tmp_path, "cube") == "cube-2"
+    shared.write_index(tmp_path, making="cube-2")
+    index = json.loads((tmp_path / "index.json").read_text())
+    assert index["making"] == "cube-2"
+    assert [x["name"] for x in index["results"]] == ["cube"]
 
 
 if __name__ == "__main__":

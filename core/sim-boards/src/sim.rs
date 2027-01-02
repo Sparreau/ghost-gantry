@@ -386,6 +386,15 @@ impl Sim {
         Stats { now: s.now, real, pace, work: self.work, turns: s.turns }
     }
 
+    /// Change pacing between runs, after releasing the conductor's lock.
+    pub fn set_rate(&mut self, rate: f64) {
+        assert!(rate.is_finite() && rate > 0.0);
+        self.speed = Speed::Real(rate);
+        if let Some(pace) = &mut self.pace {
+            pace.rebase(self.core.lock().now, self.speed);
+        }
+    }
+
     /// Use the devices and the machine between runs.
     pub fn with_bus<R>(&self, f: impl FnOnce(Ns, &mut Bus) -> R) -> R {
         let mut s = self.core.lock();

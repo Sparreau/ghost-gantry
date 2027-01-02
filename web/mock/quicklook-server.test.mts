@@ -39,6 +39,7 @@ const ask = (method: string, path: string, body = '', headers: Record<string, st
 });
 const start = (printer: string, name: string, body = 'G28', headers = {}) => ask('POST', `/start?printer=${encodeURIComponent(printer)}`, body, { 'x-file-name': encodeURIComponent(name), ...headers });
 const job = async () => (await ask('GET', '/job')).body as Job;
+const cancel = async () => ask('POST', `/cancel?id=${(await job()).id}`);
 const until = async (stage: string) => { for (const end = Date.now() + 8000; ; ) { const j = await job(); if (j?.stage === stage) return j; if (Date.now() > end) assert.fail(`waited 8 s for ${stage}, it's ${j?.stage}: ${j?.text}`); await new Promise((r) => setTimeout(r, 30)); } };
 const uploads = () => (existsSync(join(local, 'run/quicklook-page')) ? readdirSync(join(local, 'run/quicklook-page')) : []);
 const finish = (printer: string) => writeFileSync(join(local, 'quicklook', printer, 'finish'), '');
@@ -72,16 +73,17 @@ test('it can be canceled at any stage, even if the program doesn\u2019t listen',
   for (const text of ['G28', 'deaf']) {
     await start('voron-24', 'a.gcode', text); await until('working');
     const pid = Number(readFileSync(join(local, 'quicklook/voron-24/pid'), 'utf8'));
-    assert.equal((await ask('POST', '/cancel')).status, 200);
+    assert.equal((await ask('POST', '/cancel?id=stale')).status, 409);
+    assert.equal((await cancel()).status, 200);
     assert.equal((await until('canceled')).text, null); assert.deepEqual(uploads(), []);
     await new Promise((ok) => setTimeout(ok, 100)); assert.throws(() => process.kill(pid, 0), `${text}: the program is gone`);
   }
   // While the file is still on its way.
   const r = request({ port, host: '127.0.0.1', path: '/start?printer=voron-24', method: 'POST', headers: { host: `127.0.0.1:${port}`, origin: `http://127.0.0.1:${port}`, 'content-length': '1000' } }), gone = new Promise((ok) => r.on('error', ok));
-  r.write('G28'); await until('receiving'); await ask('POST', '/cancel'); await gone; await until('canceled'); assert.deepEqual(uploads(), []);
+  r.write('G28'); await until('receiving'); await cancel(); await gone; await until('canceled'); assert.deepEqual(uploads(), []);
   const n = ran.length; assert.equal((await start('voron-24', 'b.gcode')).status, 202, 'and the next can start'); assert.equal(ran.length, n + 1);
-  await until('working'); await ask('POST', '/cancel'); await until('canceled');
-  assert.equal((await ask('POST', '/cancel')).status, 200, 'canceling nothing is fine');
+  await until('working'); await cancel(); await until('canceled');
+  assert.equal((await cancel()).status, 200, 'canceling nothing is fine');
 });
 
 test('a failure gives its reason', async () => {
@@ -129,7 +131,7 @@ test('only a page of this server, on this PC', async () => {
 test('a printer\u2019s description has one number, the same as in Python', async () => {
   const folder = join(local, 'printers', 'voron-24'); mkdirSync(join(folder, 'config'), { recursive: true });   // tests/test_quicklook.py has the same files
   for (const [name, text] of Object.entries({ 'build.toml': 'a = 1\r\nb = 2\n', 'config/printer.cfg': '[mcu]\n', 'config/B.cfg': '', 'host.toml': 'left out' })) writeFileSync(join(folder, name), text);
-  const now = 'adcf444b2954451249a66e5744a4767fa9db288815c042ea045558496a6a1b8d'; assert.equal(machineSha256(folder), now);
+  const now = '5d52161789ae0fa7dcc165747d21f9837e029fae25707d8730d1da2ae7195d7f'; assert.equal(machineSha256(folder), now);
   const elsewhere = join(local, 'elsewhere'); cpSync(join(folder, 'config'), elsewhere, { recursive: true });
   assert.equal(machineSha256(folder, elsewhere), now, 'wherever its config is');
   const results = [['same', now], ['other', 'f'.repeat(64)]].map(([name, machine_sha256]) => ({ name, made: { machine_sha256 } }));
