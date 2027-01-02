@@ -98,6 +98,7 @@ bottom bar still let you rewind and watch in slow motion independently.
 
 Checks cover strikes against the bed or frame, approximate toolhead clearance above deposited plastic,
 and sustained extrusion over an existing line at the same height. The head dimensions are estimates.
+Plastic that drops from a parked nozzle while filament loads is not counted.
 Intentional overlap can trigger alerts, and small contacts can be missed. A quick look records problems
 without stopping. The settings reset when the simulator process restarts.
 

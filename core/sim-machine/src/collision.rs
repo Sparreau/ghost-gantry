@@ -3,7 +3,7 @@
 use crate::beads::{Bead, BeadStore};
 use crate::bed::{HeightMap, NONE};
 use crate::EventKind;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 type Point = [f64; 3];
 const CELL: f64 = 8.0;
@@ -21,6 +21,8 @@ struct Tile {
 pub(crate) struct Contacts {
     // Only consulted below the highest deposited surface. Most moves are above it.
     tiles: HashMap<[i32; 2], Tile>,
+    /// Blobs that fell from the nozzle. It pushes them aside, so they're never struck.
+    loose: HashSet<u32>,
     highest: f64,
     radius: f64,
     overlap: f64,
@@ -60,6 +62,15 @@ impl Contacts {
                 ids.push(number);
             }
         }
+    }
+
+    /// Blob `number` fell from the nozzle instead of being pressed onto what's below.
+    pub fn add_loose(&mut self, number: u32) {
+        self.loose.insert(number);
+    }
+
+    pub fn is_loose(&self, number: u32) -> bool {
+        self.loose.contains(&number)
     }
 
     fn strike(&self, store: &BeadStore, p: Point) -> Option<(&'static str, u32)> {
@@ -111,9 +122,9 @@ impl Contacts {
         None
     }
 
-    fn occupied(map: &HeightMap, store: &BeadStore, p: Point) -> Option<u32> {
+    fn occupied(&self, map: &HeightMap, store: &BeadStore, p: Point) -> Option<u32> {
         for number in map.beads(p[0], p[1]) {
-            if number == NONE {
+            if number == NONE || self.is_loose(number) {
                 continue;
             }
             let b = store.get(number as usize)?;
@@ -143,7 +154,7 @@ impl Contacts {
             let p = std::array::from_fn(|j| a[j] + (b[j] - a[j]) * i as f64 / steps as f64);
             let ds = length / steps as f64;
             let same = if printing {
-                Self::occupied(map, store, p)
+                self.occupied(map, store, p)
             } else {
                 None
             };

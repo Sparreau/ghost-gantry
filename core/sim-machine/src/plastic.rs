@@ -1108,6 +1108,9 @@ impl Layers {
             self.drop = volume;
             return;
         }
+        let number = self.store.len() as u32;
+        // What falls lies loose, and so does what lands on a heap of it.
+        let loose = gap > ball || self.contacts.is_loose(self.map.beads(x, y)[0]);
         let mut height = ball.min(gap.max(0.05));
         let mut width = (volume / (FRAC_PI_4 * height)).sqrt();
         if width > MAX_WIDTH_MM.max(ball) {
@@ -1118,7 +1121,7 @@ impl Layers {
         // It fills the gap under the nozzle, or drops, or climbs: always resting on what's below.
         let top = [x, y, if gap.is_finite() { z - gap + height } else { z }];
         self.begin_travel(top);
-        self.map.paint(top, top, width, self.store.len() as u32, self.layer);
+        self.map.paint(top, top, width, number, self.layer);
         self.total.in_beads += volume;
         let bead = Bead {
             start: single(top),
@@ -1129,7 +1132,10 @@ impl Layers {
             tool: self.tool,
             kind: kind::PURGE,
         };
-        self.contacts.add(&bead, self.store.len() as u32);
+        match loose {
+            true => self.contacts.add_loose(number),
+            false => self.contacts.add(&bead, number),
+        }
         self.store.push(bead);
     }
 
@@ -1186,6 +1192,44 @@ mod tests {
             let flow = Flow { mm3: mm2 * length / n as f64, ..HOT };
             l.tick(between(from, to, i as f64 / n as f64), flow, TICK_S, bed);
         }
+    }
+
+    /// Stands still while this much plastic comes out.
+    fn push_out(l: &mut Layers, bed: &Bed, at: P3, mm3: f64) {
+        for _ in 0..1000 {
+            l.tick(at, Flow { mm3: mm3 / 1000.0, ..HOT }, TICK_S, bed);
+        }
+        l.rest(bed);
+    }
+
+    fn struck(l: &mut Layers) -> Option<&'static str> {
+        l.contacts.event.take().map(|e| match e {
+            crate::EventKind::Contact { part, .. } => part,
+            _ => unreachable!(),
+        })
+    }
+
+    #[test]
+    fn plastic_that_fell_is_not_struck() {
+        // Loading at the park spot, as `printers/ten-color` does before a print.
+        let (mut l, bed) = layers(true);
+        let park = [165.0, 5.0, 20.0];
+        l.jump(park);
+        push_out(&mut l, &bed, park, 300.0);
+        assert!(l.count() > 1, "it falls in several lumps");
+        let low = [165.0, 5.0, 0.4];
+        go(&mut l, &bed, park, low, 0.0);
+        assert_eq!(struck(&mut l), None);
+        go(&mut l, &bed, low, [200.0, 5.0, 0.4], 0.2);
+        assert_eq!(struck(&mut l), None);
+
+        // A lump squeezed out right under the nozzle stays where it is, and is in the way.
+        let (mut l, bed) = layers(true);
+        let near = [165.0, 5.0, 1.0];
+        l.jump(near);
+        push_out(&mut l, &bed, near, 20.0);
+        go(&mut l, &bed, near, [165.0, 5.0, 0.4], 0.0);
+        assert_eq!(struck(&mut l), Some("nozzle struck the print"));
     }
 
     /// Six layers of 5 mm lines, on 200 mm of the plate. With `gaps`, every second layer has a gap
