@@ -14,15 +14,15 @@ mkdir -p local
   echo "# Written by start.sh: see compose.yaml"
   echo "services:"
   for p in $(printers); do
-    echo "  $p:"
+    printf '  "%s":\n' "$p"
     echo "    extends: { file: compose.yaml, service: printer }"
     echo "    profiles: !reset []"
     echo "    hostname: SIM-$p"
-    echo "    environment: { DW_PRINTER: $p }"
+    echo "    environment: { DW_PRINTER: \"$p\" }"
     echo "    volumes: [\"$p:/home/dw/printer_data\", \"$p-state:/data\"]"
   done
   echo "volumes:"
-  for p in $(printers); do printf '  %s:\n  %s-state:\n' "$p" "$p"; done
+  for p in $(printers); do printf '  "%s":\n  "%s-state":\n' "$p" "$p"; done
 } > local/printers.yaml
 if [ "${1:-}" = --list ]; then exit; fi
 # Docker Desktop brings Compose and Buildx. A Linux distribution's Docker often leaves them out

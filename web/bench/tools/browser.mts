@@ -8,7 +8,8 @@ import { fileURLToPath } from 'node:url';
 import puppeteer, { type Browser, type Page } from 'puppeteer-core';
 import { createServer } from 'vite';
 
-export const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+export const CHROME = process.env.CHROME ?? (process.platform === 'linux' ? '/usr/bin/google-chrome'
+  : process.platform === 'darwin' ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' : 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe');
 export { LOCAL, gpuLock } from './local.mts';
 
 export function gpuMemoryMiB(): number {
@@ -38,6 +39,7 @@ export async function open(o: { headed?: boolean; vsync?: boolean; width?: numbe
       defaultViewport: { width, height, deviceScaleFactor: 1 },
       protocolTimeout: 600_000,
       args: [
+        ...(process.platform === 'linux' ? ['--enable-gpu', '--enable-unsafe-webgpu', '--enable-features=Vulkan'] : []),
         '--no-first-run', '--no-default-browser-check', '--mute-audio',
         '--enable-webgpu-developer-features', '--force_high_performance_gpu',
         `--window-size=${width},${height}`, '--force-device-scale-factor=1',
@@ -77,7 +79,7 @@ export async function ready(page: Page, url: string): Promise<void> {
   await page.goto(url, { waitUntil: 'load' });
   await page.waitForFunction('window.bench && window.bench.ready', { timeout: 120_000 });
   const a = await page.evaluate(() => window.bench.adapter);
-  if (!/nvidia/i.test(a.vendor) || !/4070/.test(a.description)) {
+  if (process.env.GG_REQUIRE_4070 && (!/nvidia/i.test(a.vendor) || !/4070/.test(a.description))) {
     throw new Error(`not the RTX 4070: ${JSON.stringify(a)}`);
   }
 }

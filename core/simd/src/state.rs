@@ -40,6 +40,7 @@ pub struct Moment {
     klipper: Arc<Klipper>,
     /// Simulated seconds per real second lately.
     pace: f64,
+    pub simulation: Arc<Value>,
 }
 
 impl Moment {
@@ -60,6 +61,7 @@ impl Moment {
         f.insert("faults".into(), (*self.faults).clone());
         f.insert("tools".into(), (*self.tools).clone());
         f.insert("pace".into(), json!(self.pace));
+        f.insert("simulation".into(), (*self.simulation).clone());
         if let Some(parts) = &self.parts {
             f.insert("parts".into(), (**parts).clone());
         }
@@ -158,6 +160,12 @@ pub struct Publisher {
     /// Slots whose part isn't the real printer's.
     parts: Option<Arc<Value>>,
     pace: Pace,
+    pub rate: f64,
+    pub paused: bool,
+    pub fail: bool,
+    policy: String,
+    incident: Option<Value>,
+    count: u64,
 }
 
 /// How fast simulated time has been passing.
@@ -325,7 +333,7 @@ impl Publisher {
             (m.names(), introduce(&about.printer, &about.build, structure, &m))
         };
         let mut controls =
-            vec!["load_filament", "unload_filament", "change_plate", "clear_bed", "device", "fault"];
+            vec!["load_filament", "unload_filament", "change_plate", "clear_bed", "device", "fault", "simulation"];
         if moonraker.is_some() {
             controls.insert(0, "stop");
         }
@@ -356,6 +364,7 @@ impl Publisher {
         let pace = Pace::default();
         Ok(Publisher {
             hub, machine, commands, about, number, displays, drivers, tools, plate, lines, parts, pace,
+            rate: 1.0, paused: false, fail: false, policy: "warn".into(), incident: None, count: 0,
         })
     }
 
@@ -363,6 +372,22 @@ impl Publisher {
     pub fn follow_file(&mut self, news: Receiver<News>) {
         let (types, done) = (LineTypes::default(), (0, 0));
         self.lines = Some(Lines { news, types, done, reported: true });
+    }
+
+    fn collision(&mut self, e: &Event, plate: u32) {
+        if self.paused || self.fail || !matches!(e.kind,
+            EventKind::Contact { .. } | EventKind::Crashed { .. } |
+            EventKind::HitBed | EventKind::HitFrame { .. }
+        ) {
+            return;
+        }
+        self.count += 1;
+        self.incident = Some(json!({
+            "id": self.count, "t": e.t, "text": describe(e, &self.hub.names),
+            "action": self.policy, "event": e.kind, "plate": plate,
+        }));
+        self.paused = self.policy == "pause";
+        self.fail = self.policy == "fail";
     }
 
     /// Call this every `FRAME_NS`, and nothing else may call `Machine::snapshot`.
@@ -375,11 +400,15 @@ impl Publisher {
             }
             (snapshot, m.beads().snapshot(), m.take_events(), json!(m.faults()))
         };
+        if snapshot.pose.plate != self.plate {
+            self.incident = None;
+        }
         for e in events {
             eprintln!("simd: at {:.3} s {}", e.t, describe(&e, &self.hub.names));
+            self.collision(&e, snapshot.pose.plate);
         }
         self.note_tools(&snapshot);
-        if self.number % DISPLAY_EVERY == 0 {
+        if self.number.is_multiple_of(DISPLAY_EVERY) {
             let displays = statuses(bus, &self.about.displays);
             if displays != *self.displays {
                 self.displays = Arc::new(displays);
@@ -403,10 +432,16 @@ impl Publisher {
             parts: self.parts.clone(),
             klipper,
             pace: self.pace.at(Instant::now(), t),
+            simulation: Arc::new(json!({"rate": self.rate, "mode": self.policy, "paused": self.paused,
+                "incident": self.incident})),
         });
         self.number += 1;
         self.keep(moment);
         // Last, so that a frame and its beads are always from the same plate
+        self.commands_at(t, bus);
+    }
+
+    pub fn commands_at(&mut self, t: Ns, bus: &mut Bus) {
         while let Ok(c) = self.commands.try_recv() {
             // The page may have left before its answer came
             let answer = self.command(t, bus, &c.message);
@@ -416,7 +451,7 @@ impl Publisher {
 
     fn keep(&self, moment: Arc<Moment>) {
         let mut kept = self.hub.kept.lock().unwrap();
-        if moment.number % HISTORY_EVERY == 0 {
+        if moment.number.is_multiple_of(HISTORY_EVERY) {
             let light = Moment {
                 number: moment.number,
                 snapshot: Snapshot { track: Vec::new(), ..moment.snapshot.clone() },
@@ -430,6 +465,7 @@ impl Publisher {
                 parts: moment.parts.clone(),
                 klipper: moment.klipper.clone(),
                 pace: moment.pace,
+                simulation: moment.simulation.clone(),
             };
             let oldest = moment.t().saturating_sub(HISTORY_S * 1_000_000_000);
             while kept.history.front().is_some_and(|m| m.t() < oldest) {
@@ -459,6 +495,37 @@ impl Publisher {
     }
 
     fn command(&mut self, t: Ns, bus: &mut Bus, c: &Value) -> Answer {
+        if c["do"] == "simulation" {
+            if self.paused {
+                if c["resume"].as_u64() != Some(self.count) {
+                    return Err("Resume the current collision before changing settings.".into());
+                }
+                self.paused = false;
+                self.pace = Pace::default();
+            } else if let Some(mode) = c["mode"].as_str() {
+                if !matches!(mode, "warn" | "pause" | "fail") {
+                    return Err("Choose warn, pause or fail.".into());
+                }
+                self.policy = mode.into();
+            } else if let Some(rate) = c["rate"].as_f64() {
+                if !(1.0..=16.0).contains(&rate) {
+                    return Err("Choose a simulation speed from 1× to 16×.".into());
+                }
+                self.rate = rate;
+                self.pace = Pace::default();
+            } else {
+                return Err("No active collision to resume or setting to change.".into());
+            }
+            return Ok(Map::new());
+        }
+        if c["do"] == "stop" && self.paused {
+            self.paused = false;
+            self.fail = true;
+            return Ok(Map::new());
+        }
+        if self.paused {
+            return Err("Simulation paused at a collision.".into());
+        }
         if c["do"] == "swap_part" {
             return self.swap_part(t, c);
         }
@@ -474,6 +541,9 @@ impl Publisher {
         let klipper = self.hub.moonraker.as_ref().map(Moonraker::latest).unwrap_or_default();
         if klipper.is_printing() {
             return Err("A print is running. Let it finish or cancel it first.".into());
+        }
+        if self.hub.moonraker.is_some() && !klipper.confirmed_idle() {
+            return Err("Waiting for Klipper to confirm the printer is idle.".into());
         }
         let settings = klipper.settings.as_deref();
         let swapped = parts.swap(&mut self.machine.lock(), t, slot, part, settings)?;
@@ -535,6 +605,10 @@ pub fn describe(e: &Event, names: &Names) -> String {
     let motor = |id: u16| names.motors.get(id as usize).map_or("a motor", |n| n);
     match e.kind {
         EventKind::HitFrame { axis } => format!("the toolhead hit the end of {axis}"),
+        EventKind::Contact { part, bead, xyz_um } => {
+            let [x, y, z] = xyz_um.map(|v| v as f64 / 1000.0);
+            format!("{part} at X{x:.2} Y{y:.2} Z{z:.2} mm (bead {bead})")
+        }
         EventKind::HitBed => "the nozzle was driven into the bed".into(),
         EventKind::ExtruderSlipping => "the extruder is grinding the filament".into(),
         EventKind::FilamentRanOut => "the filament ran out".into(),
@@ -585,6 +659,35 @@ mod tests {
         for n in frames {
             p.publish(n * FRAME_NS, bus);
         }
+    }
+
+    #[test]
+    fn simulation_controls_and_collision_actions() {
+        let (mut p, mut bus, _send) = printer();
+        let hit = Event { t: 1.0, kind: EventKind::HitBed };
+        let command = |p: &mut Publisher, bus: &mut Bus, mut c: Value| {
+            c["do"] = "simulation".into();
+            p.command(0, bus, &c)
+        };
+        for c in [json!({"mode":"other"}), json!({"rate":0}), json!({"rate":17}), json!({"resume":1})] {
+            assert!(command(&mut p, &mut bus, c).is_err());
+        }
+        command(&mut p, &mut bus, json!({"rate":8})).unwrap();
+        assert_eq!(p.rate, 8.0);
+        p.collision(&hit, 0);
+        assert!(!p.paused && !p.fail);
+        assert_eq!(p.incident.as_ref().unwrap()["action"], "warn");
+        command(&mut p, &mut bus, json!({"mode":"pause"})).unwrap();
+        p.collision(&hit, 0);
+        p.collision(&hit, 0);
+        assert!(p.paused && !p.fail);
+        assert!(command(&mut p, &mut bus, json!({"resume":1})).is_err());
+        assert!(command(&mut p, &mut bus, json!({"rate":1})).is_err());
+        command(&mut p, &mut bus, json!({"resume":2})).unwrap();
+        assert!(!p.paused);
+        command(&mut p, &mut bus, json!({"mode":"fail"})).unwrap();
+        p.collision(&hit, 0);
+        assert!(!p.paused && p.fail);
     }
 
     #[test]

@@ -6,6 +6,7 @@ the triangles in local/catalog/mesh/ because reading the whole 2.4 takes minutes
 
 import hashlib
 import json
+import os
 import re
 import struct
 from functools import cache
@@ -21,6 +22,9 @@ from travel import Solid
 DEVIATION = 0.02  # mm: how far a mesh may be from the CAD surface
 DEVIATION_LARGE = 0.05  # for the frame and gantry
 STORE = paths.OUT / "mesh"
+# Docker can own local/catalog on Linux. Keep the native cache outside that mount.
+if not os.access(next(p for p in (STORE, *STORE.parents) if p.exists()), os.W_OK):
+    STORE = paths.LOCAL / "native-cache" / "mesh"
 
 
 @cache

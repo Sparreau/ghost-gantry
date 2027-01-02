@@ -123,7 +123,11 @@ export class PartsPanel {
   private about(r: Result): HTMLElement[] {
     const out: HTMLElement[] = [], real = !r.build.trial;
     const part = (title: string, open: boolean, ...what: (Node | string)[]) => el('details', { open }, el('summary', { textContent: title }), ...what);
-    out.push(el('div', { className: `verdict w${real ? 0 : worst(r)}` }, el('p', { textContent: r.verdict.text }), ...known(r.verdict.known)), this.act, this.say);
+    const verdict = r.clearance ? r.verdict.text : r.verdict.text.replace(/^Goes together\./, 'Passed the fit rules.');
+    out.push(el('div', { className: `verdict w${real ? 0 : worst(r)}` },
+      el('p', { textContent: verdict }),
+      r.clearance ? null : el('p', { textContent: 'Clearance not checked. The fit rules do not test the full range of motion.' }),
+      ...known(r.verdict.known)), this.act, this.say);
 
     if (!real) out.push(el('p', { className: 'sum', textContent: [comes(r), counts(r)].filter(Boolean).join(' ') }));
 

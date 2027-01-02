@@ -90,12 +90,20 @@ export interface Frame {
   drivers?: Record<string, Driver>;
   /** Simulated seconds per real second lately. Under 1: the PC can't keep up. */
   pace?: number;
+  simulation?: Simulation;
   beads?: number;
   plate?: number;
   laying?: Laying | null;
   /** Only while a print is off the bed. */
   moved?: Moved;
   track?: Track;
+}
+
+export interface Simulation {
+  rate: number;
+  mode: 'warn' | 'pause' | 'fail';
+  paused: boolean;
+  incident: null | { id: number; t: number; text: string; action: Simulation['mode']; plate: number };
 }
 
 /** A print that came off the bed. Beads from number `from` on, and the start of `laying`, are turned about the

@@ -196,7 +196,8 @@ class RealConfigWithoutBoards(unittest.TestCase):
             if state == "error":
                 return state, message
             log = sim.docker("exec", STACK.host, "cat", f"{sim.DATA}/logs/klippy.log")
-            if b"mcu 'EBBCan': Starting CAN connect" in log:
+            if any(f"mcu '{name}': Starting CAN connect".encode() in log for name in PRINTER.boards(
+                    prepared / "build.toml" if PRINTER.design else PRINTER.build_file())):
                 return "connecting", ""
             time.sleep(1)
         self.fail("Klipper neither failed nor started connecting")

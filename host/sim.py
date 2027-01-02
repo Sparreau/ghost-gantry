@@ -290,14 +290,17 @@ class Moonraker:
             status = self.call("GET", path, timeout=20)["status"]
         except TooSlow:  # On a busy PC. A print may well be running
             return "too busy to say whether it's printing"
-        except ApiError:  # Klipper or Moonraker isn't there
-            return ""
+        except (ApiError, KeyError, TypeError):
+            return "unable to confirm whether it's printing"
         stats = status.get("print_stats", {})
         # After a shutdown the print is over, whatever it said last
-        if status["webhooks"]["state"] != "ready" or stats.get("state") not in ("printing", "paused"):
+        state = status.get("webhooks", {}).get("state")
+        if state == "shutdown" or (state == "ready" and stats.get("state") in ("standby", "complete", "cancelled", "error")):
             return ""
+        if state != "ready" or stats.get("state") not in ("printing", "paused"):
+            return "unable to confirm whether it's printing"
         paused = "paused while " if stats["state"] == "paused" else ""
-        return f"{paused}printing {stats['filename']}"
+        return f"{paused}printing {stats.get('filename', 'an unknown file')}"
 
     def state(self) -> tuple[str, str]:
         try:

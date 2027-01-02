@@ -3,6 +3,7 @@ shared meshes, one primitive per material, plain float32 positions and normals."
 
 import json
 import struct
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -90,13 +91,23 @@ class Glb:
         text += b" " * (-len(text) % 4)
         total = 12 + 8 + len(text) + (8 + self.size if self.size else 0)
         path.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
+            part = Path(stream.name)
+        try:
+            self._write(part, text, total)
+            part.chmod(0o644)
+            part.replace(path)
+        finally:
+            part.unlink(missing_ok=True)
+        return total
+
+    def _write(self, path: Path, text: bytes, total: int) -> None:
         with path.open("wb") as f:
             f.write(struct.pack("<4sII", b"glTF", 2, total))
             f.write(struct.pack("<I4s", len(text), b"JSON") + text)
             if self.size:
                 f.write(struct.pack("<I4s", self.size, b"BIN\0"))
                 f.writelines(self.chunks)
-        return total
 
 
 def quaternion(r: np.ndarray) -> np.ndarray:

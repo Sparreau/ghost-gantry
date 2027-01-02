@@ -246,6 +246,23 @@ What comes out, from `tests/soft.rs`:
   under 0.04 mm, except on leaning walls. A sagging bridge is 2 to 8 straight beads. A line in the air beside another hangs
   from that one, and sags less.
 
+## Contacts
+
+Each completed line or blob goes into a grid of XY tiles as well as the height map. Each tile
+records its highest point, so a move above a print can skip the search. A sweep samples the nozzle
+path, compares the top and bottom of nearby beads with three concentric shapes, and reports the
+first contact until the head clears the material. Open space under a bridge remains open. The
+shapes approximate the nozzle, heater block and lower toolhead. All dimensions and tolerances
+in [collision.rs](src/collision.rs) are **GUESS** values, shared across printer builds.
+
+For extrusion, the height map identifies nearby lines. Tracking the length of a same-height
+overlap near a line's center avoids reporting most seams, crossing infill and adjacent walls.
+Plastic that falls from a nozzle standing still above the plate, as when filament loads at a park
+spot, lies loose: neither it nor what piles up on it counts as a contact. A lump pressed out right
+under the nozzle does.
+Brief overlaps, stationary extrusion, fine threads and unfinished beads can escape detection.
+Contacts are diagnostic. They do not push plastic aside or damage the head.
+
 ## Not modeled
 
 Warping, layers bonding, overhangs that curl up, ringing on Z, more than one extruder motor. When a print

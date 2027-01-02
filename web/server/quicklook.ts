@@ -2,9 +2,9 @@
 // time, for the printers it's given, and only for this page. It runs inside Vite, and in the app as a
 // service of its own (quicklook-app.ts).
 //
-//   GET  /quicklook/job                                  the last one asked for, or null
+//   GET  /quicklook/job?id=<id>                          omit id for the latest job
 //   POST /quicklook/start?printer=voron-24              the file, with its name in `X-File-Name`
-//   POST /quicklook/cancel
+//   POST /quicklook/cancel?id=<id>
 //   GET  /quicklook/older?printer=voron-24&name=cube    how a result is out of date, in sentences
 //
 // Nothing from the page is used as it comes. The printer is one of ours or it's refused; the file is written
@@ -18,6 +18,7 @@ import { pipeline } from 'node:stream/promises';
 
 export type Stage = 'receiving' | 'preparing' | 'working' | 'done' | 'failed' | 'canceled';
 export interface Job {
+  id: string;
   printer: string;
   /** The G-code file's name. */
   file: string;
@@ -73,7 +74,7 @@ export function fromThisPage(req: Pick<IncomingMessage, 'headers' | 'method'> & 
 
 /** One number for the whole description of a simulated printer. firmware/quicklook/shared.py's
  * `machine_sha256` writes the same one into a result; web/mock/quicklook.test.mts holds them together. */
-const MACHINE = ['build.toml', 'machine.toml', 'overrides.cfg', 'changer.config', 'config'];
+const MACHINE = ['host.toml', 'build.toml', 'machine.toml', 'overrides.cfg', 'changer.config', 'config'];
 export function machineSha256(folder: string, config = join(folder, 'config')): string {
   const at = (name: string) => name.startsWith('config') ? join(config, name.slice('config'.length)) : join(folder, name);
   const files = (name: string): string[] => { const s = statSync(at(name), { throwIfNoEntry: false }); return !s ? [] : s.isDirectory() ? readdirSync(at(name)).flatMap((f) => files(`${name}/${f}`)) : [name]; };
@@ -87,6 +88,7 @@ export function quickLook(options: QuickLookOptions) {
   const command = options.command ?? ((printer, file) => ['uv', ['run', '--no-project', 'python', join(options.root, 'web', 'server', 'quicklook_run.py'), printer, file]] as [string, string[]]);
   let job: Job | null = null, child: ChildProcess | null = null, stop: (() => void) | null = null;
 
+  const previous = new Map<string, Job>();
   const index = (printer: string) => join(options.local, 'quicklook', printer, 'index.json');
   const results = (printer: string) => JSON.parse(readFileSync(index(printer), 'utf8'));
 
@@ -127,7 +129,11 @@ export function quickLook(options: QuickLookOptions) {
 
   async function start(req: IncomingMessage, printer: string): Promise<Job> {
     let said = ''; try { said = decodeURIComponent(String(req.headers['x-file-name'] ?? '')); } catch { /* unnamed */ }
-    const mine: Job = (job = { printer, file: basename(said.replaceAll('\\', '/')).slice(0, 200) || 'print', stage: 'receiving', name: null, text: null });
+    if (job) {
+      previous.set(job.id, job);
+      if (previous.size > 16) previous.delete(previous.keys().next().value!);
+    }
+    const mine: Job = (job = { id: randomUUID(), printer, file: basename(said.replaceAll('\\', '/')).slice(0, 200) || 'print', stage: 'receiving', name: null, text: null });
     const folder = join(options.uploads ?? join(options.local, 'run', 'quicklook-page'), randomUUID()), hash = createHash('sha256');
     stop = () => { mine.stage = 'canceled'; req.destroy(); };
     try {
@@ -174,8 +180,13 @@ export function quickLook(options: QuickLookOptions) {
         const url = new URL(req.url ?? '/', 'http://127.0.0.1'), what = `${req.method} ${url.pathname}`;
         if (!(options.allowed ?? fromThisPage)(req)) return refuse(403, 'Only the workshop\u2019s own page on this PC can do that.');
         const printer = known.find((p) => p === url.searchParams.get('printer'));
-        if (what === 'GET /job') return say(200, job);
-        if (what === 'POST /cancel') { if (busy()) stop?.(); return say(200, job); }
+        const id = url.searchParams.get('id');
+        if (what === 'GET /job') return say(200, !id || job?.id === id ? job : previous.get(id) ?? null);
+        if (what === 'POST /cancel') {
+          if (!id || job?.id !== id) return refuse(409, 'That job is no longer current.');
+          if (busy()) stop?.();
+          return say(200, job);
+        }
         if (what === 'GET /older') {
           const name = url.searchParams.get('name') ?? '', found = printer && RESULT.test(name) ? older(printer, name) : null;
           return found ? say(200, found) : refuse(404, 'There is no such quick look.');

@@ -147,7 +147,8 @@ test('switching to another printer stops the job, never touches the other one, a
       hands.leave(); link.close(); const other = await b.open(d);
       await job; const steps = [...a.said];
       assert.ok(!steps.includes('load_filament ABS') && !steps.includes('swap_part a4t-g2'));
-      assert.deepEqual(steps.slice(-3), ['M106 S0', 'M104 S255', 'M140 S100']);
+      if (where === 'heating') assert.ok(!steps.includes('M140 S100'), 'the bed was never changed');
+      else assert.deepEqual(steps.slice(-3), ['M106 S0', 'M104 S255', 'M140 S100']);
       assert.deepEqual(b.said, []); assert.equal(other.hands.busy, null); assert.equal(other.hands.refused, null); assert.equal(other.hands.halfway, null);
       const back = await a.open(d); await until('it says where it stopped', () => back.hands.halfway);
       assert.match(back.hands.halfway!, where === 'heating' ? /switched to another printer\. Changing the parts stopped while heating the nozzle to 255°\.$/ : /stopped while waiting for the \w+( \w+)? to cool\. The ABS is still out\.$/);
@@ -168,6 +169,10 @@ test('a page closed halfway is told by the next one, which puts the heaters back
     assert.deepEqual(p.said, ['M106 S0', 'M104 S0', 'M140 S60']);
     // Someone else's temperature stays, and a restarted simulator has nothing halfway.
     p.said.length = 0; p.m.targets.extruder = 200; d.write('a', note); await next.hands.welcome(); assert.deepEqual(p.said, ['M106 S0']); assert.equal(p.m.targets.extruder, 200);
+    // A second window changed only the bed while the nozzle was still ours.
+    p.said.length = 0; p.m.targets.extruder = 255; p.m.targets.heater_bed = 45;
+    d.write('a', note); await next.hands.welcome();
+    assert.deepEqual(p.said, ['M106 S0', 'M104 S0']); assert.equal(p.m.targets.heater_bed, 45);
     d.write('a', { ...note, session: 'an earlier run' }); await next.hands.welcome(); assert.equal(next.hands.halfway, null); assert.equal(d.notes.size, 0);
   } finally { p.close(); }
 });

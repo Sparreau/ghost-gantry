@@ -30,11 +30,11 @@ exit /b %result%
 
 :printer
 if exist printers\leave-out.txt for /f "usebackq" %%l in ("printers\leave-out.txt") do if "%%l"=="%~1" exit /b 0
-if %2==volumes (echo   %~1:& echo   %~1-state:& exit /b 0)
-echo   %~1:
+if %2==volumes (echo   "%~1":& echo   "%~1-state":& exit /b 0)
+echo   "%~1":
 echo     extends: { file: compose.yaml, service: printer }
 echo     profiles: !reset []
 echo     hostname: SIM-%~1
-echo     environment: { DW_PRINTER: %~1 }
+echo     environment: { DW_PRINTER: "%~1" }
 echo     volumes: ["%~1:/home/dw/printer_data", "%~1-state:/data"]
 exit /b 0

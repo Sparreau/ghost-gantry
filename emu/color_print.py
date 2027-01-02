@@ -161,7 +161,8 @@ def run(args, folder: Path) -> dict:
     state = State(printer.ports["simd"], ("changer",))
     state.start()
     begin, found = time.time(), {}
-    moonraker.upload("colors.gcode", text.encode(), start=True)
+    if not moonraker.upload("colors.gcode", text.encode(), start=True).get("print_started"):
+        raise RuntimeError("The simulated printer did not start the color print.")
     end = begin + args.timeout * 60
     status = "timed out"
     while time.time() < end:
@@ -176,6 +177,8 @@ def run(args, folder: Path) -> dict:
         if status not in ("printing", "standby") or now["mmu"]["is_paused"]:
             status = f"paused: {now['mmu']['reason_for_pause']}" if now["mmu"]["is_paused"] else status
             break
+    else:
+        status = "timed out"
     if not status.startswith("stopped"):
         found |= marks(moonraker, begin - 1)
     used = {0}
@@ -235,7 +238,7 @@ def main() -> int:
         print(json.dumps(c))
     print(json.dumps(result, indent=1))
     print(folder)
-    return 0 if result["changes_done"] == result["changes_planned"] else 1
+    return 0 if result["status"] == "complete" and result["changes_done"] == result["changes_planned"] else 1
 
 
 if __name__ == "__main__":

@@ -11,13 +11,14 @@ import json
 import re
 import shutil
 import struct
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 LONGEST_NAME = 80
 RESERVED = re.compile(r"(con|prn|aux|nul|com\d|lpt\d)(\..*)?", re.IGNORECASE)
 # What describes a simulated printer, in printers/<name>. web/server/quicklook.ts has the same list
-MACHINE = ("build.toml", "machine.toml", "overrides.cfg", "changer.config", "config")
+MACHINE = ("host.toml", "build.toml", "machine.toml", "overrides.cfg", "changer.config", "config")
 
 
 def clean_name(file_name: str, sha256: str) -> str:
@@ -44,16 +45,38 @@ def machine_sha256(folder: Path, config: Path | None = None) -> str:
     return total.hexdigest()
 
 
+def result_name(folder: Path, stem: str) -> str:
+    """Keep earlier previews, including a different configuration of the same G-code."""
+    name, revision = stem, 1
+    while (folder / f"{name}.dwql").exists():
+        revision += 1
+        name = f"{stem}-{revision}"
+    return name
+
+
+def entry_of(path: Path) -> dict:
+    size = path.stat().st_size
+    with path.open("rb") as f:
+        if f.read(8) != b"DWQUICK1":
+            raise ValueError("unknown format")
+        length = struct.unpack("<I", f.read(4))[0]
+        if length > size - 12 or length > 64 * 1024 * 1024:
+            raise ValueError("invalid header length")
+        header = json.loads(f.read(length))
+    if not isinstance(header, dict) or not isinstance(header.get("beads"), dict):
+        raise ValueError("invalid preview header")
+    return {"name": path.stem, "file": path.name, "bytes": size,
+            **{k: header.get(k) for k in ("t", "beads", "made")}}
+
+
 def write_index(folder: Path, making: str | None = None, failed: dict | None = None) -> None:
     """List the results for the page, which can't look in the folder itself."""
     results = []
     for path in sorted(folder.glob("*.dwql")):
-        with path.open("rb") as f:
-            if f.read(8) != b"DWQUICK1":
-                continue
-            header = json.loads(f.read(struct.unpack("<I", f.read(4))[0]))
-        entry = {"name": path.stem, "file": path.name, "bytes": path.stat().st_size}
-        results.append({**entry, **{k: header.get(k) for k in ("t", "beads", "made")}})
+        try:
+            results.append(entry_of(path))
+        except (OSError, ValueError, struct.error, RecursionError) as e:
+            print(f"Skipping damaged preview {path.name}: {e}", file=sys.stderr)
     index = {"results": results, "making": making, "failed": failed}
     part = folder / "index.json.tmp"
     part.write_text(json.dumps(index))

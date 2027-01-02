@@ -32,7 +32,7 @@ test('the lock is taken once, waited for and let go', async () => {
   }
 });
 
-test('a lock is left behind when its program has ended or it is 20 minutes old', async () => {
+test('only an abandoned or expired anonymous lock can be reclaimed', async () => {
   const folder = mkdtempSync(join(tmpdir(), 'gg-lock-'));
   process.env.DW_LOCAL = folder;
   const file = join(folder, 'gpu.lock');
@@ -50,6 +50,7 @@ test('a lock is left behind when its program has ended or it is 20 minutes old',
       return got;
     };
     const now = new Date().toISOString();
+    assert.equal(await free(`a test ${process.pid} ${now}\n`, 21), false, 'a long measurement is still running');
     const ended = spawnSync(process.execPath, ['-e', '']).pid;
     assert.equal(await free(`a test ${ended} ${now}\n`), true, 'its program has ended');
     assert.equal(await free(`a test ${process.pid} ${now}\n`), false, 'its program is running');

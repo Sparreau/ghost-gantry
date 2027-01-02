@@ -189,11 +189,13 @@ export class Hands {
   private async tidy(note: Note) {
     if (note.tidy) return;
     const now = await heaters(this.printer), back: string[] = [];
-    if (!now.printing && note.job === 'parts') back.push('M106 S0');
+    if (!now.printing && note.job === 'parts' && (now.fan === 1 || (now.fan === undefined && note.before.fan === undefined))) {
+      back.push(`M106 S${Math.round((note.before.fan ?? 0) * 255)}`);
+    }
     if (!now.printing && now.extruder === note.nozzle) {
       back.push(`M104 S${note.before.extruder}`);
-      if (note.job !== 'filament') back.push(`M140 S${note.before.heater_bed}`);
     }
+    if (!now.printing && note.job !== 'filament' && now.heater_bed === 0) back.push(`M140 S${note.before.heater_bed}`);
     if (back.length) await gcode(this.printer, back.join('\n'));
     note.tidy = true;
     if (this.desk.read(this.printer.id)) this.desk.write(this.printer.id, note);

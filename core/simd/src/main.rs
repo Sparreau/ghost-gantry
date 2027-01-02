@@ -165,6 +165,7 @@ fn publish(
         if let Some(lines) = lines {
             p.follow_file(lines);
         }
+        p.rate = args.speed;
         p.publish(t, bus); // so the first page to connect finds a frame
         Ok::<_, std::io::Error>(p)
     });
@@ -204,21 +205,66 @@ fn main() -> ExitCode {
     eprintln!("simd: {} is running", build.printer.name);
     let end = args.seconds.map_or(Ns::MAX, |s| s * SECOND);
     let mut before = sim.stats();
+    let mut rate = args.speed;
+    let mut shutdown: Option<std::thread::JoinHandle<Result<(), String>>> = None;
+    let mut expected_wall = 0.0;
+    let mut last_time = before.now;
+    let mut report_at = args.report * SECOND;
     while before.now < end {
-        sim.run((before.now + args.report * SECOND).min(end), FRAME_NS, |t, bus| {
+        sim.run(report_at.min(end), FRAME_NS, |t, bus| {
+            if shutdown.as_ref().is_some_and(|job| job.is_finished()) {
+                return false;
+            }
             if let Some(p) = &mut publisher {
                 p.publish(t, bus);
+                return p.rate == rate && !p.paused && !p.fail;
             }
             true
         });
+        if shutdown.as_ref().is_some_and(|job| job.is_finished()) {
+            let result = shutdown.take().unwrap().join();
+            if !matches!(result, Ok(Ok(()))) {
+                eprintln!("simd: failed to stop Klipper, ending simulation: {result:?}");
+                return ExitCode::FAILURE;
+            }
+        }
         let s = sim.stats();
-        report(&before, &s, args.speed);
-        before = s;
+        expected_wall += (s.now - last_time) as f64 * 1e-9 / rate;
+        last_time = s.now;
+        if s.now >= report_at || s.now >= end {
+            report(&before, &s, expected_wall);
+            report_at = s.now.saturating_add(args.report * SECOND);
+            before = s;
+        }
+        if let Some(p) = &mut publisher {
+            let paused = p.paused;
+            let start = std::time::Instant::now();
+            while p.paused {
+                std::thread::sleep(std::time::Duration::from_millis(10));
+                sim.with_bus(|t, bus| p.commands_at(t, bus));
+            }
+            if paused {
+                expected_wall += start.elapsed().as_secs_f64();
+            }
+            if p.fail {
+                p.fail = false;
+                eprintln!("simd: simulation failed on collision");
+                let Some(host) = p.hub.moonraker.clone() else { return ExitCode::FAILURE };
+                // Klipper must see time advance while it handles the shutdown.
+                if shutdown.is_none() {
+                    shutdown = Some(std::thread::spawn(move || host.emergency_stop()));
+                }
+            }
+            if paused || rate != p.rate {
+                rate = p.rate;
+                sim.set_rate(rate);
+            }
+        }
     }
     ExitCode::SUCCESS
 }
 
-fn report(before: &Stats, s: &Stats, speed: f64) {
+fn report(before: &Stats, s: &Stats, expected_wall: f64) {
     let ms = |now: Ns, before: Ns| (now - before) as f64 * 1e-6;
     let real = (s.real - before.real).as_secs_f64() * 1e3;
     let (w, b) = (&s.work, &before.work);
@@ -228,7 +274,7 @@ fn report(before: &Stats, s: &Stats, speed: f64) {
          waiting for Klipper {:.1}% | {} pauses: {:.1} ms working, {:.1} ms woken late, \
          {:.1} ms for Klipper, longest ever {:.1} ms",
         s.now as f64 * 1e-9,
-        s.real.as_secs_f64() - s.now as f64 * 1e-9 / speed,
+        s.real.as_secs_f64() - expected_wall,
         100.0 * active / real,
         // They take turns, so both count
         ms(s.now, before.now) / (active + klipper),

@@ -20,6 +20,8 @@ pub enum EventKind {
     HitFrame { axis: char },
     /// The nozzle was driven into the bed past the end of Tap's travel.
     HitBed,
+    /// A point on the nozzle path, in micrometers, and the deposited bead it met.
+    Contact { part: &'static str, bead: u32, xyz_um: [i32; 3] },
     /// The gears are grinding the filament: cold or blocked nozzle, tangled spool, or too much
     /// flow.
     ExtruderSlipping,

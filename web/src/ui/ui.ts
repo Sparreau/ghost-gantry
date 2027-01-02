@@ -1,5 +1,6 @@
 // The page's controls: quiet, out of the way of the picture, and always clear that this is a
 // simulation.
+import { SimulationPanel, type SimCommand } from './simulation';
 import type { Quality } from '../render/live';
 import type { Part } from '../model/types';
 import type { EnclosureState } from '../app/enclosure';
@@ -46,6 +47,8 @@ export interface UiHooks {
   /** 0 to 1 over the kept history. */
   seek(share: number): void;
   setSpeed(speed: number): void;
+  simulation(args: SimCommand): void;
+  inspect(t: number): void;
   nudge(seconds: number): void;
   colorBy(mode: ColorMode): void;
   /** Gives the simulator a build's parts, or only shows them. */
@@ -157,16 +160,18 @@ export class Ui {
   private when = el('span', { className: 'when' });
   private liveButton = el('button', { type: 'button', className: 'live', textContent: 'Live', title: 'Back to what the printer is doing now' });
   private speed = el('select', { 'aria-label': 'Playback speed', title: 'Playback speed' });
+  readonly simulation: SimulationPanel;
   private reverse = el('button', { type: 'button', className: 'round', title: 'Play backward' }, icon('reverse'));
   private transport: HTMLElement;
   private dragging = false;
 
   constructor(root: HTMLElement, private hooks: UiHooks, start: UiStart) {
     this.choose = el('select', { 'aria-label': 'Simulated printer', onchange: () => hooks.choosePrinter(this.choose.value) }, ...hooks.printers.map((p) => el('option', { value: p.id, textContent: `SIM ${p.id}`, selected: p.id === start.printer })));
+    this.simulation = new SimulationPanel(hooks.simulation, hooks.inspect);
     this.stopButton.onclick = () => this.askStop();
     const machine = el('section', { className: 'machine', 'aria-label': 'Simulated printer' },
       el('div', { className: 'who' }, el('span', { className: 'badge', textContent: 'SIMULATOR' }), this.link),
-      this.choose, this.unreal, this.broken, this.halfway, this.status);
+      this.choose, this.unreal, this.broken, this.halfway, this.status, this.simulation.root);
     this.controls = new ControlsPanel({ ...hooks.hands, close: () => this.openControls(false) });
     this.parts = new PartsPanel({ fit: hooks.fit, giveUp: hooks.giveUp, look: hooks.look, close: () => this.openParts(false) });
     this.quick = new QuickPanel({ ...hooks.quick, close: () => this.openQuick(false) });
@@ -192,7 +197,7 @@ export class Ui {
       const b = el('button', { type: 'button', textContent: text, title, onclick: () => { hooks.enclosure(id); this.markEnclosure(id); } });
       this.boxButtons.set(id, b); box.append(b);
     }
-    this.slide = el('input', { type: 'range', min: '0', max: '1', step: '0.005', value: '0', id: 'explode', oninput: () => hooks.explode(Number(this.slide.value)) });
+    this.slide = el('input', { type: 'range', min: '0', max: '1', step: '0.005', value: '0', id: 'explode', 'aria-label': 'Take apart', oninput: () => hooks.explode(Number(this.slide.value)) });
     const explode = el('label', { className: 'slider', htmlFor: 'explode' }, el('span', { textContent: 'Take apart' }), this.slide);
     const { shoot } = this; shoot.onclick = () => hooks.takePhoto();
     const dock = el('div', { className: 'dock' }, this.transport, el('div', { className: 'line' }, views, box, explode, this.speaker(start.sound), shoot));
@@ -250,11 +255,11 @@ export class Ui {
     return box;
   }
   private settings: HTMLDetailsElement;
-  private ask = el('dialog', { className: 'ask' });
+  private ask = el('dialog', { className: 'ask', 'aria-labelledby': 'question' });
 
   /** Asks before something is started or stopped. */
   private confirm(title: string, text: string, yes: string, go: () => void, other?: { text: string; go: () => void }) {
-    this.ask.replaceChildren(el('h2', { textContent: title }), el('p', { textContent: text }), el('div', { className: 'actions' },
+    this.ask.replaceChildren(el('h2', { id: 'question', textContent: title }), el('p', { textContent: text }), el('div', { className: 'actions' },
       el('button', { type: 'button', textContent: 'Cancel', onclick: () => this.ask.close() }),
       other ? el('button', { type: 'button', textContent: other.text, onclick: () => { this.ask.close(); other.go(); } }) : null,
       el('button', { type: 'button', className: 'primary', textContent: yes, onclick: () => { this.ask.close(); go(); } })));
@@ -316,6 +321,7 @@ export class Ui {
   showQuicks(s: QuickState) { this.quick.update(s); }
   /** In place of the link, while a quick look is shown. */
   showQuickLook(status: 'connecting' | 'live' | 'offline', known: boolean) {
+    this.simulation.update();
     this.link.className = `link ${status === 'connecting' ? 'wait' : 'quick'}`; this.link.title = ''; put(this.link, status === 'connecting' ? 'Opening' : 'Quick look');
     this.offline.hidden = true; delete this.offline.dataset.command;
     this.transport.hidden = !known; this.status.hidden = false; this.told = true;
@@ -351,13 +357,14 @@ export class Ui {
   }
   private noteTimer = 0;
 
-  showPrinter(p: SimPrinter) { this.told = false; this.choose.value = p.id; this.mainsail.href = p.mainsail; document.title = `SIM ${p.id}`; }
+  showPrinter(p: SimPrinter) { delete this.offline.dataset.command; this.told = false; this.choose.value = p.id; this.mainsail.href = p.mainsail; document.title = `SIM ${p.id}`; }
   showLook(l: Look) { this.colors.main.value = l.main; this.colors.accent.value = l.accent; this.colors.frame.value = l.frame; }
 
   /** The link to the simulator. `command` starts one, and is shown while there's none. */
   showLink(status: 'connecting' | 'live' | 'offline', known: boolean, name: string, start: string | (() => Promise<void>)) {
     // While there's none, the page keeps trying every few seconds. Saying so each time would flicker.
     this.modeOf(false);
+    if (status !== 'live') this.simulation.update();
     const on = status === 'live', waiting = status === 'connecting' && this.offline.hidden;
     this.link.className = `link ${on ? 'on' : waiting ? 'wait' : 'off'}`;
     put(this.link, on ? 'Running' : waiting ? 'Connecting' : 'Not running');
@@ -368,8 +375,9 @@ export class Ui {
     const command = typeof start === 'string' ? start : 'button';
     const code = el('code', { textContent: command });
     const copy = el('button', { type: 'button', textContent: 'Copy', onclick: () => { void navigator.clipboard.writeText(command).then(() => { copy.textContent = 'Copied'; setTimeout(() => { copy.textContent = 'Copy'; }, 1500); }); } });
-    if (this.offline.dataset.command === command + known) return;
-    this.offline.dataset.command = command + known;
+    const key = JSON.stringify([name, command, known]);
+    if (this.offline.dataset.command === key) return;
+    this.offline.dataset.command = key;
     if (typeof start !== 'string') {
       const go = el('button', { type: 'button', textContent: 'Start', onclick: () => { go.disabled = true; go.textContent = 'Starting'; start().catch((e) => this.say(e.message)).finally(() => setTimeout(() => { go.disabled = false; go.textContent = 'Start'; }, 8000)); } });
       this.offline.replaceChildren(el('strong', { textContent: known ? `SIM ${name} stopped` : `SIM ${name} isn't running` }),

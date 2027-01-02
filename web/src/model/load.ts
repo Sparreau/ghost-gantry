@@ -22,7 +22,7 @@ export class NoModels extends Error {
 
 /** Fails with `NoModels` if any of these isn't in local/models. Asks for no contents. */
 export async function needModels(files: string[]) {
-  const there = await Promise.all(files.map(async (f) => { const r = await fetch(`/local/models/${f}`, { method: 'HEAD' }); return r.status !== 404; }));
+  const there = await Promise.all(files.map(async (f) => { const r = await fetch(`/local/models/${f}`, { method: 'HEAD' }); if (!r.ok && r.status !== 404) throw new Error(`Cannot check ${f} (HTTP ${r.status})`); return r.ok; }));
   const missing = files.filter((_, i) => !there[i]);
   if (missing.length) throw new NoModels(missing);
 }

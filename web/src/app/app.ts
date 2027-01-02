@@ -31,7 +31,7 @@ import { Readings } from './readings';
 import { Compare, type CompareView } from '../compare/index.ts';
 import { ComparePanel } from '../compare/panel';
 import { NoModels } from '../model/load';
-import { NOTHING, PRINTERS, diskTrouble, fileStart, jobInfo, modelsCommand, printFile, restartKlipper, startCommand, stopPrint, whatItDoes, type Doing, type JobInfo, type SimPrinter } from './printers';
+import { NOTHING, PRINTERS, diskTrouble, fileStart, jobInfo, modelsCommand, printFile, printerUrl, restartKlipper, startCommand, stopPrint, whatItDoes, type Doing, type JobInfo, type SimPrinter } from './printers';
 import { offMiddle, VIEWS, viewsOf, type View } from './views';
 import { Ui, type Look } from '../ui/ui';
 import { Sound } from '../sound/sound';
@@ -386,7 +386,8 @@ export async function start(onProgress: (text: string) => void = () => {}) {
   };
   let didBefore = '';
   const sayControls = () => {
-    if (quick) return;   // the link is closed, and these are about the simulator
+    if (quick) { ui.simulation.update(); return; }
+    ui.simulation.update(link.status === 'live' ? link.simulation : undefined, link.pace);
     // With nothing loaded, the spool that was taken out still stands there.
     const filament = hands.loaded?.[1] ?? Object.values(link.loaded)[0]; if (filament && !printer.changer && room.spool.setColor(filament.color)) live.disturb(true);
     const did = [hands.busy, hands.waiting, hands.refused?.why].join(); if (did !== didBefore) { didBefore = did; sayParts(); }
@@ -411,7 +412,7 @@ export async function start(onProgress: (text: string) => void = () => {}) {
     else { if (compare.view !== 'off') compared = compare.view; compare.view = 'off'; }
   };
   // ----- Quick looks -----
-  let quicks: { all: QuickIndex | null; job: Pick<QuickJob, 'file' | 'stage' | 'name' | 'text'> | null; sent: number; failed: string | null; open: boolean } = { all: null, job: null, sent: 0, failed: null, open: false };
+  let quicks: { all: QuickIndex | null; job: Pick<QuickJob, 'file' | 'stage' | 'name' | 'text'> & { id?: string } | null; sent: number; failed: string | null; open: boolean } = { all: null, job: null, sent: 0, failed: null, open: false };
   const sayQuicks = () => ui.showQuicks({ ...quicks, shown: quick?.info ?? null });
   const lookFor = async () => {
     const p = which, [all, job] = await Promise.all([quickLooks(p.id).catch(() => null), quickLookJob().catch(() => null)]);
@@ -444,11 +445,11 @@ export async function start(onProgress: (text: string) => void = () => {}) {
   /** Stops the one that's being made. If that's the one on screen, there's nothing left to look at. */
   const cancelQuick = async () => {
     const half = quick && (quick.info.making || !quick.history) ? quick : null;
-    try { await cancelQuickLook(); if (half && quick === half) { connect(PRINTERS.find((p) => p.id === which.id)!); quicks.failed = 'The quick look was canceled.'; } }
+    try { await cancelQuickLook(quicks.job?.id); if (half && quick === half) { connect(PRINTERS.find((p) => p.id === which.id)!); quicks.failed = 'The quick look was canceled.'; } }
     catch (e) { ui.say(e instanceof Error ? e.message : String(e)); }
     quicks.job = null; sayQuicks();
   };
-  let sending = false;
+  let sending = false, uploading = false;
   const makeQuick = async (f: File) => {
     const p = which; quicks.failed = null; quicks.sent = 0; sending = true; quicks.job = { file: f.name, stage: 'receiving', name: null, text: null }; sayQuicks();
     try {
@@ -482,7 +483,12 @@ export async function start(onProgress: (text: string) => void = () => {}) {
   const guard = (what: Promise<unknown>) => { what.catch((e) => ui.say(e instanceof Error ? e.message : String(e))); };
   const ui: Ui = new Ui(document.querySelector('#ui')!, {
     views,
-    printers: PRINTERS, choosePrinter: (id) => connect(PRINTERS.find((p) => p.id === id)!),
+    printers: PRINTERS, choosePrinter: (id) => {
+      ui.showPrinter(which);
+      if (id === which.id || !PRINTERS.some((p) => p.id === id)) return;
+      if (uploading || sending) { ui.say('Finish sending the file before switching printers.'); return; }
+      location.assign(printerUrl(location.href, id));
+    },
     goTo: (id) => goTo(id),
     explode: (k) => { takeApart(view.scope, k); },
     enclosure: (s) => { box0 = s; enclosure.set(s, !!view.tipped); },
@@ -508,6 +514,18 @@ export async function start(onProgress: (text: string) => void = () => {}) {
     },
     goLive: () => source().playback.live(),
     seek: (k) => { const b = source().playback, p = b.state; b.seek(p.oldest + k * (p.newest - p.oldest)); },
+    simulation: (args) => {
+      if (quick || link.status !== 'live') return;
+      const mine = link;
+      guard(mine.do('simulation', args).then(() => {
+        if (mine === link && !quick && ('rate' in args || 'resume' in args)) mine.playback.live();
+      }));
+    },
+    inspect: (t) => {
+      if (quick) return;
+      if (t < link.playback.state.oldest) { ui.say('That collision is outside the replay history.'); return; }
+      link.playback.seek(t); link.playback.pause(); goTo('toolhead');
+    },
     setSpeed: (s) => { const b = source().playback; b.setSpeed(s); b.play(); },
     nudge: (s) => source().playback.nudge(s),
     colorBy: (m) => { print.colorBy(m); live.disturb(true); sayLegend(); },
@@ -522,12 +540,21 @@ export async function start(onProgress: (text: string) => void = () => {}) {
     dismiss: () => hands.dismiss(),
     look: (id) => { void picture(id).catch(noPicture); if (builds?.model(id, which.structure) && view.scope !== 'toolhead') goTo('toolhead'); },
     print: async (f, clear) => {
-      if (clear) {
-        if (hands.busy) { ui.say(`${f.name} wasn't started: SIM ${which.id} is busy`); return; }
-        const on = which; ui.openControls(true); await hands.clearPlate();
-        if (hands.refused || on !== which) { ui.say(`${f.name} wasn't started: the last print is still on the plate`); return; }
-      }
-      ui.say(`Sending ${f.name}`, true); guard(printFile(which, f, (k) => ui.say(k < 1 ? `Sending ${f.name}, ${Math.round(k * 100)}%` : `Starting ${f.name}`, true)).then(() => { ui.say(`${f.name} is starting on SIM ${which.id}`); link.playback.live(); }));
+      if (uploading) return;
+      const target = which, session = link;
+      uploading = true;
+      try {
+        if (clear) {
+          if (hands.busy) { ui.say(`${f.name} wasn't started: SIM ${which.id} is busy`); return; }
+          const on = which; ui.openControls(true); await hands.clearPlate();
+          if (hands.refused || on !== which) { ui.say(`${f.name} wasn't started: the last print is still on the plate`); return; }
+        }
+        ui.say(`Sending ${f.name}`, true);
+        await printFile(target, f, (k) => ui.say(k < 1 ? `Sending ${f.name}, ${Math.round(k * 100)}%` : `Starting ${f.name}`, true));
+        ui.say(`${f.name} is starting on SIM ${target.id}`);
+        if (link === session && !quick) session.playback.live();
+      } catch (e) { ui.say(e instanceof Error ? e.message : String(e)); }
+      finally { uploading = false; }
     },
     halt: () => { guard(link.do('stop').then(() => { does = { ...NOTHING, down: 'Emergency stop' }; ui.say('Everything has stopped'); })); },
     restart: () => { restarting = performance.now(); does = NOTHING; quiet = 0; guard(restartKlipper(which).catch((e) => { restarting = 0; throw e; })); },

@@ -301,6 +301,7 @@ pub struct Layers {
     cfg: BeadConfig,
     map: HeightMap,
     store: BeadStore,
+    pub(crate) contacts: crate::collision::Contacts,
     last: P3,
     /// Plastic out since the last sample.
     pending: f64,
@@ -372,6 +373,7 @@ impl Layers {
             cfg,
             map,
             store: BeadStore::new(),
+            contacts: Default::default(),
             last: start,
             pending: 0.0,
             section: 0.0,
@@ -440,6 +442,7 @@ impl Layers {
         self.section = 0.0;
         self.store.clear();
         self.map.clear();
+        self.contacts = Default::default();
         (self.travel, self.loose_end, self.slide) = (None, None, None);
         self.on_print = false;
         self.sagged.clear();
@@ -498,6 +501,7 @@ impl Layers {
             t.path += d;
         }
         self.still_s = 0.0;
+        self.contacts.sweep(&self.map, &self.store, self.last, p, d, self.pending / d > STRING_MM2);
         self.sample(p, d, bed);
         self.last = p;
     }
@@ -881,6 +885,7 @@ impl Layers {
                 [start[2], end[2]] = s.asked.map(f64::from);
             }
             let number = self.store.len() as u32;
+            self.contacts.add(&bead, number);
             self.map.paint(start, end, bead.width_um as f64 * 1e-3, number, self.layer);
         }
         self.store.push(bead);
@@ -1103,6 +1108,9 @@ impl Layers {
             self.drop = volume;
             return;
         }
+        let number = self.store.len() as u32;
+        // What falls lies loose, and so does what lands on a heap of it.
+        let loose = gap > ball || self.contacts.is_loose(self.map.beads(x, y)[0]);
         let mut height = ball.min(gap.max(0.05));
         let mut width = (volume / (FRAC_PI_4 * height)).sqrt();
         if width > MAX_WIDTH_MM.max(ball) {
@@ -1113,9 +1121,9 @@ impl Layers {
         // It fills the gap under the nozzle, or drops, or climbs: always resting on what's below.
         let top = [x, y, if gap.is_finite() { z - gap + height } else { z }];
         self.begin_travel(top);
-        self.map.paint(top, top, width, self.store.len() as u32, self.layer);
+        self.map.paint(top, top, width, number, self.layer);
         self.total.in_beads += volume;
-        self.store.push(Bead {
+        let bead = Bead {
             start: single(top),
             end: single(top),
             width_um: thousandths(width, 1e3),
@@ -1123,7 +1131,12 @@ impl Layers {
             temp_c10: thousandths(self.temp_c, 10.0),
             tool: self.tool,
             kind: kind::PURGE,
-        });
+        };
+        match loose {
+            true => self.contacts.add_loose(number),
+            false => self.contacts.add(&bead, number),
+        }
+        self.store.push(bead);
     }
 
     /// Ends the open bead: the nozzle has stopped.
@@ -1181,6 +1194,44 @@ mod tests {
         }
     }
 
+    /// Stands still while this much plastic comes out.
+    fn push_out(l: &mut Layers, bed: &Bed, at: P3, mm3: f64) {
+        for _ in 0..1000 {
+            l.tick(at, Flow { mm3: mm3 / 1000.0, ..HOT }, TICK_S, bed);
+        }
+        l.rest(bed);
+    }
+
+    fn struck(l: &mut Layers) -> Option<&'static str> {
+        l.contacts.event.take().map(|e| match e {
+            crate::EventKind::Contact { part, .. } => part,
+            _ => unreachable!(),
+        })
+    }
+
+    #[test]
+    fn plastic_that_fell_is_not_struck() {
+        // Loading at the park spot, as `printers/ten-color` does before a print.
+        let (mut l, bed) = layers(true);
+        let park = [165.0, 5.0, 20.0];
+        l.jump(park);
+        push_out(&mut l, &bed, park, 300.0);
+        assert!(l.count() > 1, "it falls in several lumps");
+        let low = [165.0, 5.0, 0.4];
+        go(&mut l, &bed, park, low, 0.0);
+        assert_eq!(struck(&mut l), None);
+        go(&mut l, &bed, low, [200.0, 5.0, 0.4], 0.2);
+        assert_eq!(struck(&mut l), None);
+
+        // A lump squeezed out right under the nozzle stays where it is, and is in the way.
+        let (mut l, bed) = layers(true);
+        let near = [165.0, 5.0, 1.0];
+        l.jump(near);
+        push_out(&mut l, &bed, near, 20.0);
+        go(&mut l, &bed, near, [165.0, 5.0, 0.4], 0.0);
+        assert_eq!(struck(&mut l), Some("nozzle struck the print"));
+    }
+
     /// Six layers of 5 mm lines, on 200 mm of the plate. With `gaps`, every second layer has a gap
     /// for every line, so 22% of all lines hang in the air.
     fn print(perfect: bool, gaps: bool) -> (Duration, usize) {
@@ -1220,7 +1271,7 @@ mod tests {
             println!(
                 "{name}: {:.0} ns a bead without the effects ({few} beads), {:.0} with ({many})",
                 ns(plain, few),
-                ns(real, few),
+                ns(real, many),
             );
         }
     }

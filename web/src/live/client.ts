@@ -2,13 +2,15 @@
 import { BeadFeed, type BeadListener } from './bead-feed.ts';
 import { History, type HistoryOptions, type LiveState } from './history.ts';
 import { Playback } from './playback.ts';
-import type { Fault, Frame, Hello, PageMessage, Reply, ServerMessage, Tool } from './protocol.ts';
+import type { Simulation, Fault, Frame, Hello, PageMessage, Reply, ServerMessage, Tool } from './protocol.ts';
 import type { LinkStatus, PrintSource } from './source.ts';
 
 export interface LiveOptions extends Partial<BeadListener> {
   /** Default ws://127.0.0.1:28200/state. */
   url?: string;
   history?: HistoryOptions;
+  /** Status-only pages can leave the full print on the server. */
+  skipBeads?: boolean;
   /** Seconds of the past to fetch when first connecting, so there's something to rewind to. Default 60. */
   backfill?: number;
   /** Frames a second while the page is visible. Default 60. */
@@ -40,6 +42,7 @@ export class LiveClient implements PrintSource {
   pace = 1;
   /** What each tool number holds now, and what can be broken and is. */
   loaded: Record<string, Tool> = {};
+  simulation?: Simulation;
   faults: Fault[] = [];
   /** Connections made, frames and bytes received, and missed frames filled in afterwards. */
   readonly stats = { connections: 0, frames: 0, bytes: 0, caughtUp: 0 };
@@ -193,7 +196,7 @@ export class LiveClient implements PrintSource {
       this.history = new History(hello, this.options.history);
       this.playback.reset();
       this.beads.reset();
-      this.tools({}); this.mixed.clear(); this.parts = null; this.pace = 1; this.faults = [];
+      this.tools({}); this.mixed.clear(); this.parts = null; this.simulation = undefined; this.pace = 1; this.faults = [];
     }
     this.setStatus('live');
     this.options.onHello?.(hello, restarted);
@@ -206,7 +209,7 @@ export class LiveClient implements PrintSource {
       this.pendingSince = this.now();
       this.send({ frames_from: again && this.history && !this.history.empty ? this.history.newest : Math.max(0, hello.t - back) });
     }
-    this.beads.resume();
+    if (!this.options.skipBeads) this.beads.resume();
   }
 
   private tools(now: Record<string, Tool>): void {
@@ -223,6 +226,10 @@ export class LiveClient implements PrintSource {
   private frame(f: Frame): void {
     this.stats.frames++;
     if (f.pace !== undefined) this.pace = f.pace;
+    if (f.simulation) {
+      this.simulation = f.simulation;
+      this.playback.setRate(f.simulation.rate);
+    }
     if (f.faults) this.faults = f.faults;
     if (f.parts || this.parts === null) {
       const now = f.parts ?? {}, text = JSON.stringify(now);

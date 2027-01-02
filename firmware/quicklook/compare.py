@@ -164,6 +164,8 @@ def sagging(live, quick, off, lift):
 def compare(live, quick, off) -> list[tuple[str, bool | None, str]]:
     laid = [b[(b["kind"] != STRING) & (lengths(b) > 0.3)] for b in (live, quick)]
     # Without Moonraker, `simd` can't know the slicer's types
+    if any(not len(b) for b in laid):
+        raise SystemExit("No printable lines to compare. For a live capture, request beads_from 0 first.")
     typed = np.isin(live["kind"], FROM_SLICER).any()
     out = []
     v = [volume(b).sum() for b in laid]

@@ -216,3 +216,25 @@ test('a replay shows the tools as they were then, though frames only carry chang
   assert.deepEqual(h.sample(1.9).tools, at[0]);
   assert.deepEqual(h.sample(5).tools, at[240]);
 });
+
+test('live speed changes keep time moving forward and leave replay alone', () => {
+  const h = new History(names, { seconds: 60 }), p = new Playback(() => h);
+  let t = 0, now = 100;
+  function run(rate: number) {
+    p.setRate(rate);
+    for (let i = 0; i < 120; i++) {
+      now += 1 / 60; t += rate / 60;
+      h.push(frame(t)); p.arrived(t, now);
+      const before = p.t;
+      assert.ok(p.advance(now) >= before);
+    }
+  }
+  for (const rate of [1, 4, 16, 2, 1]) {
+    run(rate);
+    near(p.t, t, 0.55, 'stays near the latest frame');
+  }
+  p.pause(); const held = p.t;
+  run(4); assert.equal(p.t, held);
+  p.setSpeed(0.5); p.play(); run(2);
+  near(p.t, held + 1, 0.01, 'half-speed replay');
+});

@@ -29,7 +29,7 @@ import prepare  # noqa: E402
 import printer as printers  # noqa: E402
 import sim  # noqa: E402
 from printer import Printer, names  # noqa: E402
-from shared import (clean_name, dictionary_args, look_command, machine_sha256,  # noqa: E402
+from shared import (result_name, clean_name, dictionary_args, look_command, machine_sha256,  # noqa: E402
                     ready_config, write_index)  # fmt: skip
 
 # So a mistake ends the run and not the PC. Klipper itself needs 32 MB; the rest of its share is
@@ -121,7 +121,7 @@ def main() -> int:
     build_inside = f"/printers/{printer.name}/build.toml"  # simd takes the printer's id from here
     target = os.environ.get("DW_SIMD_TARGET", f"gg-target-{ROOT.name}")
     name = f"gg-fw-quicklook-{printer.id}"
-    result = clean_name(args.gcode.name, sha256) + ("-stock" if args.stock else "")
+    result = result_name(out, clean_name(args.gcode.name, sha256) + ("-stock" if args.stock else ""))
     klipper = {
         name: "/tmp",
         job: "/prepared:ro",

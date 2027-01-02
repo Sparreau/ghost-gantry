@@ -160,6 +160,7 @@ class Folders(unittest.TestCase):
         """start.cmd and start.sh write the same list, as neither may need more than Docker."""
         self.add("a-voron")
         self.add("b-voron")
+        self.add("123")
         shell = shutil.which("sh") or shutil.which("bash", path=r"C:\Program Files\Git\bin")
         ways = {"start.sh": [shell, "start.sh", "--list"] if shell else None,
                 "start.cmd": ["cmd", "/d", "/c", str(self.place / "start.cmd"), "--list"] if os.name == "nt" else None}  # fmt: skip
@@ -168,17 +169,17 @@ class Folders(unittest.TestCase):
                 continue
             with self.subTest(script, newline=newline):
                 (self.place / "printers/leave-out.txt").write_text("ten-color\nb-voron\n", newline=newline)
-                self.assertEqual(names(), ["a-voron", "voron-24"])
+                self.assertEqual(names(), ["123", "a-voron", "voron-24"])
                 shutil.copy(ROOT / script, self.place)
                 run = subprocess.run(command, cwd=self.place, capture_output=True, text=True, stdin=subprocess.DEVNULL)
                 self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
                 lines = (self.place / "local/printers.yaml").read_text("utf-8").splitlines()[1:]
                 wanted = ["services:"]
                 for p in names():
-                    wanted += [f"  {p}:", "    extends: { file: compose.yaml, service: printer }", "    profiles: !reset []",
-                               f"    hostname: SIM-{p}", f"    environment: {{ DW_PRINTER: {p} }}",
+                    wanted += [f'  "{p}":', "    extends: { file: compose.yaml, service: printer }", "    profiles: !reset []",
+                               f"    hostname: SIM-{p}", f'    environment: {{ DW_PRINTER: "{p}" }}',
                                f'    volumes: ["{p}:/home/dw/printer_data", "{p}-state:/data"]']  # fmt: skip
-                wanted += ["volumes:", *(line for p in names() for line in (f"  {p}:", f"  {p}-state:"))]
+                wanted += ["volumes:", *(line for p in names() for line in (f'  "{p}":', f'  "{p}-state":'))]
                 self.assertEqual([line.rstrip() for line in lines], wanted)
 
 

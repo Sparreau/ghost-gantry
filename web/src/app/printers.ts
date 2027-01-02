@@ -118,10 +118,10 @@ export async function filament(p: SimPrinter, way: 'LOAD' | 'UNLOAD') {
   return ['SAVE_GCODE_STATE NAME=hands', 'M83', ...(way === 'LOAD' ? ['G1 E50 F240', 'G1 E30 F180'] : ['G1 E-50 F1500']), 'RESTORE_GCODE_STATE NAME=hands'].join('\n');
 }
 /** What the heaters are asked for, in °C, and whether there's a print under way. */
-export interface Heaters { extruder: number; heater_bed: number; printing: boolean }
+export interface Heaters { fan?: number; extruder: number; heater_bed: number; printing: boolean }
 export async function heaters(p: SimPrinter): Promise<Heaters> {
-  const { status: s } = await ask(p, '/printer/objects/query?extruder=target&heater_bed=target&print_stats=state');
-  return { extruder: s.extruder?.target ?? 0, heater_bed: s.heater_bed?.target ?? 0, printing: /printing|paused/.test(s.print_stats?.state ?? '') };
+  const { status: s } = await ask(p, '/printer/objects/query?extruder=target&heater_bed=target&fan=speed&print_stats=state');
+  return { fan: s.fan?.speed, extruder: s.extruder?.target ?? 0, heater_bed: s.heater_bed?.target ?? 0, printing: /printing|paused/.test(s.print_stats?.state ?? '') };
 }
 
 /** What the simulated Klipper is busy with, in a word or two; its case light, 0 to 1; the print's layers;
@@ -146,4 +146,12 @@ export async function whatItDoes(p: SimPrinter): Promise<Doing> {
   } else if (!printing && (cold(s.extruder) || cold(s.heater_bed))) doing = 'Heating';
   const hooks = s.webhooks, down = hooks?.state === 'shutdown' || hooks?.state === 'error' ? String(hooks.state_message ?? '').split('\n')[0] : null;
   return { doing, caseLight: typeof light === 'number' ? light : null, layers: s.print_stats?.info?.total_layer ?? null, down };
+}
+
+/** A different simulator needs a fresh rig, link, controls and playback history. */
+export function printerUrl(href: string, id: string): string {
+  const u = new URL(href);
+  u.searchParams.set('printer', id);
+  for (const key of ['state', 'quick']) u.searchParams.delete(key);
+  return u.href;
 }
